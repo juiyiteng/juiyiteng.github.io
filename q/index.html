@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>換你了</title>
+<style>
+:root{--brand:#4EA8A0;--ink:#111;--gray:#555;--line:#d9d9d9;--pale:#F1F7F6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:40px 20px 48px}
+.bar{width:56px;height:6px;border-radius:3px;background:var(--brand);margin-bottom:20px}
+h1{font-size:26px;line-height:1.45;margin:0 0 28px;font-weight:800}
+label{display:block;font-size:16px;color:var(--gray);margin:0 0 8px}
+input,textarea{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;outline:none;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--brand)}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.field{margin-bottom:22px}
+button{width:100%;font:inherit;font-size:19px;font-weight:700;padding:16px;border:0;border-radius:14px;background:var(--brand);color:#fff}
+button:disabled{opacity:.5}
+.done{display:none;text-align:center;padding-top:40px}
+.done b{display:block;font-size:26px;margin-bottom:10px}
+.done span{font-size:17px;color:var(--gray)}
+.err{color:#b3261e;font-size:15px;margin-top:12px;min-height:1em}
+</style>
+</head>
+<body>
+<main>
+  <form id="f">
+    <div class="bar"></div>
+    <h1 id="q"></h1>
+    <div class="field"><label for="nick">暱稱</label><input id="nick" maxlength="20" autocomplete="off" required></div>
+    <div class="field"><label for="ans">你的回答</label><textarea id="ans" maxlength="300" required></textarea></div>
+    <button id="btn" type="submit">送出</button>
+    <p class="err" id="err"></p>
+  </form>
+  <div class="done" id="done"><b>收到了！</b><span>抬頭看投影片。</span></div>
+</main>
+<script>
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLScQwRHXDtQ5T0yoKQMqbTOSiuJHd6zwBU6-KfAXFXuzYf9gkw/formResponse";
+const QS = {
+  s0: ["一人創業｜序章", "你今天遇到的問題是什麼？"],
+  s1: ["一人創業｜第一章", "你想丟出去的第一個作品是什麼？"],
+  s2: ["一人創業｜第二章", "你現在最想放下的一件事是什麼？"],
+  s3: ["一人創業｜第三章", "接下來 30 天，你只留下哪一件事？"],
+  a1: ["AI｜第一章", "說到運動，你最在意的是什麼？"],
+  a2: ["AI｜第二章", "你想讓 AI 幫你做的第一件事是什麼？"],
+  a3: ["AI｜第三章", "你最想先拿回哪一段時間？"]
+};
+const key = new URLSearchParams(location.search).get("k");
+const q = QS[key] || QS.s0;
+document.getElementById("q").textContent = q[1];
+document.title = q[1];
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nick = document.getElementById("nick").value.trim();
+  const ans = document.getElementById("ans").value.trim();
+  if (!nick || !ans) return;
+  const btn = document.getElementById("btn");
+  btn.disabled = true; btn.textContent = "送出中…";
+  const body = new URLSearchParams();
+  body.append("entry.1473810512", q[0]);
+  body.append("entry.1446154740", nick);
+  body.append("entry.998469383", ans);
+  try {
+    await fetch(FORM, { method: "POST", mode: "no-cors", body });
+    document.getElementById("f").style.display = "none";
+    document.getElementById("done").style.display = "block";
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "送出";
+    document.getElementById("err").textContent = "網路好像斷了，再按一次送出。";
+  }
+});
+</script>
+</body>
+</html>
