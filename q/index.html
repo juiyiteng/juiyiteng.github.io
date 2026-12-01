@@ -24,6 +24,10 @@ button:disabled{opacity:.5}
 .done b{display:block;font-size:26px;margin-bottom:10px}
 .done span{font-size:17px;color:var(--gray)}
 .err{color:#b3261e;font-size:15px;margin-top:12px;min-height:1em}
+.opts{display:none}.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-size:17px;font-weight:500;padding:14px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.opt b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pale);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:16px}
+.opt.on{border-color:var(--brand)}.opt.on b{background:var(--brand);color:#fff}
+.grp{font-size:14px;color:var(--gray);margin:14px 0 8px}
 </style>
 </head>
 <body>
@@ -32,7 +36,8 @@ button:disabled{opacity:.5}
     <div class="bar"></div>
     <h1 id="q"></h1>
     <div class="field"><label for="nick">暱稱</label><input id="nick" maxlength="20" autocomplete="off" placeholder="取一個不會撞名的，等一下還會用到" required></div>
-    <div class="field"><label for="ans">你的回答</label><textarea id="ans" maxlength="300" required></textarea></div>
+    <div class="field" id="ansf"><label for="ans">你的回答</label><textarea id="ans" maxlength="300"></textarea></div>
+    <div class="field opts" id="opts"></div>
     <button id="btn" type="submit">送出</button>
     <p class="err" id="err"></p>
   </form>
@@ -47,18 +52,36 @@ const QS = {
   s2: ["一人創業｜第二章", "你現在最想放下的一件事是什麼？"],
   s3: ["一人創業｜第三章", "接下來 30 天，你只留下哪一件事？"],
   sr: ["一人創業｜備用1", "看完這兩份報告，你的想法是什麼？"],
+  ob: ["一人創業｜備用2", "阻礙你最大的三件事是什麼？依序點選第 1、2、3 名"],
   a1: ["AI｜第一章", "說到運動，你最在意的是什麼？"],
   a2: ["AI｜第二章", "你想讓 AI 幫你做的第一件事是什麼？"],
   a3: ["AI｜第三章", "你最想先拿回哪一段時間？"]
 };
 const key = new URLSearchParams(location.search).get("k");
+const OB = [["內在", ["冒牌者症候群", "完美主義", "害怕未知", "放不下面子和舊身分", "內心的拉扯"]], ["外在", ["真的沒人看", "被拒絕、被討厭", "家人朋友不支持", "時間和錢有限"]]];
+let picks = [];
+if (key === "ob") {
+  document.getElementById("ansf").style.display = "none";
+  const box = document.getElementById("opts"); box.style.display = "block";
+  OB.forEach(([g, items]) => {
+    const h = document.createElement("div"); h.className = "grp"; h.textContent = g + "的阻礙"; box.append(h);
+    items.forEach(t => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.dataset.t = t;
+      b.innerHTML = "<b></b><span></span>"; b.querySelector("span").textContent = t;
+      b.onclick = () => { const i = picks.indexOf(t); if (i >= 0) picks.splice(i, 1); else if (picks.length < 3) picks.push(t); draw(); };
+      box.append(b);
+    });
+  });
+  function draw(){ box.querySelectorAll(".opt").forEach(b => { const i = picks.indexOf(b.dataset.t); b.classList.toggle("on", i >= 0); b.querySelector("b").textContent = i >= 0 ? i + 1 : ""; }); }
+}
 const q = QS[key] || QS.s0;
 document.getElementById("q").textContent = q[1];
 document.title = q[1];
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const nick = document.getElementById("nick").value.trim();
-  const ans = document.getElementById("ans").value.trim();
+  const ans = key === "ob" ? picks.map((t, i) => (i + 1) + "." + t).join(" / ") : document.getElementById("ans").value.trim();
+  if (key === "ob" && picks.length < 3) { document.getElementById("err").textContent = "請點滿 3 個，依序是第 1、2、3 名。"; return; }
   if (!nick || !ans) return;
   const btn = document.getElementById("btn");
   btn.disabled = true; btn.textContent = "送出中…";
