@@ -60,6 +60,7 @@ const QS = {
 };
 const key = new URLSearchParams(location.search).get("k");
 if (key === "a4" || key === "a3") document.getElementById("ans").maxLength = 3000;  // AI 場：貼 AI 的整段答案
+if (key === "a2") { const n = document.getElementById("nick"); n.required = false; n.value = "匿名"; n.closest(".field").style.display = "none"; }  // AI 場：第一件事不用留名字
 const OB = [["內在", ["冒牌者症候群", "完美主義", "害怕未知", "放不下面子和舊身分", "內心的拉扯"]], ["外在", ["真的沒人看", "被拒絕、被討厭", "家人朋友不支持", "時間和錢有限"]]];
 let picks = [];
 if (key === "ob") {
