@@ -60,6 +60,26 @@ footer p{margin:4px 0}
 .ah h1 .l2{display:block;font-size:26px;font-weight:600;color:#3a4458;margin:6px 0}
 .ah h1 .l3{display:block;font-size:40px;color:var(--or)}
 .ah img{width:100%;max-width:440px;border-radius:50%;justify-self:center}
+.ah .lead2{font-size:17.5px;color:#3a4458;margin-top:20px;max-width:600px;line-height:1.9}
+.stats{background:var(--navy);color:#c7cfdd}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:30px;padding-bottom:30px}
+.stats .wrap>div{padding:0 22px;border-left:1px solid rgba(255,255,255,.15)}
+.stats .wrap>div:first-child{padding-left:0;border-left:0}
+.stats b{display:block;font-family:"Noto Serif TC";font-size:34px;color:#fff;line-height:1.2}
+.stats span{font-size:14.5px}
+.roles h3{margin:8px 0 10px}
+.roles p{margin-top:0;font-size:16px;color:#3a4458}
+.rlist{list-style:none;margin-top:26px;border-top:2px solid var(--navy);background:#fff}
+.rlist li{display:grid;grid-template-columns:90px 1fr;padding:18px 22px;border-bottom:1px solid var(--line)}
+.rlist b{font-family:"Noto Serif TC";font-size:20px;color:var(--or)}
+.rlist div{font-size:17px;color:var(--navy)}
+.rlist small{display:block;font-size:14px;color:var(--mute);font-style:italic;margin-top:2px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;border-top:2px solid var(--navy);padding-top:28px}
+.ph h3{font-family:"Noto Serif TC";font-size:24px;color:var(--navy);margin-bottom:12px}
+.ph p{font-size:17px;color:#3a4458;line-height:1.9}
+.story{display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:start;margin-top:26px}
+.story p{font-size:17.5px;color:#3a4458;line-height:1.95;margin-bottom:14px}
+
 .roles{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--navy);margin-top:36px}
 .roles article{padding:30px 26px 28px 0}
 .roles article+article{padding-left:26px;border-left:1px solid var(--line)}
@@ -74,8 +94,8 @@ footer p{margin:4px 0}
 .ch h3{font-family:"Noto Serif TC";font-size:30px;color:var(--navy);line-height:1.4;margin-bottom:16px}
 .ch p{font-size:17.5px;color:#3a4458;margin-bottom:14px;line-height:1.9;max-width:760px}
 .ch .quote{background:var(--paper);padding:22px 26px;font-size:17px;color:var(--navy);margin-top:6px;max-width:760px}
-.tv{margin:34px 0 10px}
-.tv img{width:100%;max-width:640px;aspect-ratio:786/690;object-fit:cover}
+.tv{margin:0}
+.tv img{width:100%;aspect-ratio:786/690;object-fit:cover}
 .tv figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
 .note{margin-top:30px;padding:30px 34px;background:var(--navy);color:#fff;font-family:"Noto Serif TC";font-size:22px;font-weight:700;line-height:1.7}
 .bg{background:var(--paper)}
@@ -90,98 +110,86 @@ footer p{margin:4px 0}
 .card .cur{font-weight:700;color:var(--navy);margin-bottom:6px}
 .contact{text-align:center}
 .contact p{color:var(--mute);margin:10px 0 24px}
-@media(max-width:900px){.ah .wrap{grid-template-columns:1fr}.ah h1 .l1,.ah h1 .l3{font-size:30px}.ah h1 .l2{font-size:20px}.ah img{max-width:260px}.roles,.cards{grid-template-columns:1fr}.roles article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}.ch{grid-template-columns:1fr;gap:10px}.ch .n{font-size:40px}.ch h3{font-size:24px}.note{font-size:18px}}
+@media(max-width:900px){.stats .wrap,.ph,.story{grid-template-columns:1fr 1fr}.ph,.story{grid-template-columns:1fr}.stats .wrap>div:nth-child(3){padding-left:0;border-left:0}.ah .wrap{grid-template-columns:1fr}.ah h1 .l1,.ah h1 .l3{font-size:30px}.ah h1 .l2{font-size:20px}.ah img{max-width:260px}.roles,.cards{grid-template-columns:1fr}.roles article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}.ch{grid-template-columns:1fr;gap:10px}.ch .n{font-size:40px}.ch h3{font-size:24px}.note{font-size:18px}}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="index.html">周建智<span>兒童運動與專注力</span></a>
 <nav><a href="index.html">首頁</a><a href="about.html" class="on">關於我</a><a href="courses.html">課程</a><a href="https://www.youtube.com/@%E9%81%8B%E5%8B%95%E8%85%A6%E5%AD%B8%E9%99%A2" target="_blank" rel="noopener">YouTube</a><a class="sub" href="ebook.html">免費電子書</a></nav></div></header>
 
 <div class="ah grid-bg"><div class="wrap">
   <div><div class="kicker">ABOUT・關於周建智</div>
-  <h1><span class="l1">讓孩子先動起來，</span><span class="l2">在玩的時候，把專注力一起練起來，</span><span class="l3">再坐下來好好學</span></h1></div>
+  <h1><span class="l1">周建智 教授</span><span class="l2">臺北市立大學 運動教育研究所｜兒童運動與認知研究</span><span class="l3">用運動科學，幫孩子練出專注力</span></h1>
+  <p class="lead2">周建智教授長期研究兒童運動與認知功能。他用隨機對照試驗，檢驗「需要動腦的動作遊戲」對孩子抑制控制、注意力與學業表現的影響，並在運動教育研究所培育體育師資。</p></div>
   <img src="img/chou.jpg" alt="周建智教授">
 </div></div>
 
+<div class="stats"><div class="wrap">
+  <div><b>Ph.D.</b><span>美國佛羅里達州立大學 體育博士</span></div>
+  <div><b>49</b><span>篇國內外期刊論文</span></div>
+  <div><b>1,200+</b><span>次 Google Scholar 引用</span></div>
+  <div><b>20+</b><span>年體育師資培育</span></div>
+</div></div>
+
 <section><div class="wrap">
-  <div class="kicker">IDENTITY</div><h2 style="margin-top:6px">現在的我，是這些角色</h2>
+  <div class="kicker">EXPERTISE</div><h2 style="margin-top:6px">專業領域</h2>
   <div class="roles">
-    <article><span>01</span><p>培養體育老師的</p><h3>運動教育研究所所長</h3><small>INSTITUTE DIRECTOR</small></article>
-    <article><span>02</span><p>研究孩子大腦與運動的</p><h3>兒童運動研究者</h3><small>RESEARCHER</small></article>
-    <article><span>03</span><p>把研究變成遊戲的</p><h3>運動腦學院 YouTube</h3><small>YOUTUBE CREATOR</small></article>
+    <article><span>01</span><h3>運動教育學與<br>體育師資培育</h3><p>在運動教育研究所授課並指導研究生，專長體育課程與教學、創意體育教學設計，也在國小推動「幸福體育課」。</p></article>
+    <article><span>02</span><h3>兒童運動<br>與認知功能</h3><p>研究動作遊戲、單次運動與協調性運動，對孩子抑制控制、持續注意力與學業表現的影響。</p></article>
+    <article><span>03</span><h3>特殊需求孩子的<br>運動介入</h3><p>研究對象包括 ADHD、學習障礙、智能障礙的孩子與青少年，並參與特殊奧運融合學校計畫。</p></article>
   </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="kicker">MY STORY</div>
-  <h2 style="margin-top:6px">從一堂體育課，<br>走到孩子的大腦</h2>
-  <div class="intro">
-    <p>我在屏東長大，家裡是做水電的。我靠著體育一路升學，也從運動裡學到一件事：跌倒了，再爬起來就好。</p>
-    <p>後來我想出國念書。為了申請學校，我前後拜訪美國中密西根大學的 Hornak 教授十二次，才終於拿到入學資格。念完碩士，我再到佛羅里達州立大學苦讀四年，拿到體育博士。</p>
-    <p>在美國當實習老師的時候，我親眼看到體育課可以教得很不一樣：孩子不只是跑跳，還要想策略、跟隊友合作、自己做決定。這件事影響了我後來二十多年的工作。</p>
-  </div>
-
-  <figure class="tv"><img src="img/teaching.jpg" alt="周建智教授在國小操場講解體育課"><figcaption>在國小操場談「幸福體育課」。畫面取自大愛電視《真情映台灣》（2014）<span class="todo">正式上線前需授權或換照片</span></figcaption></figure>
-
-  <div class="ch"><div class="n">01</div><div>
-    <h3>回到臺灣，<br>推動「幸福體育課」</h3>
-    <p>回國後，我在臺北市立體育學院（現在的臺北市立大學）運動教育研究所教書，也開始在國小推動「幸福體育課」。我的工作是培養體育老師，所以前十年的研究，大多在問一件事：體育課要怎麼教，孩子才學得會？</p>
-    <p>合作學習、概念構圖、回饋要怎麼給，我和研究生們都在國小、國高中的課堂上實際試過。</p>
-  </div></div>
-
-  <div class="ch"><div class="n">02</div><div>
-    <h3>把問題往前推一步：<br>運動能不能讓孩子更專心？</h3>
-    <p>後來我開始問另一個問題。我和研究團隊在臺北的國小做實驗：讓孩子放學後玩要動腦的動作遊戲，連續 10 週，再看他們的專注力測驗和國語、數學成績；也帶 ADHD、學習障礙的孩子練瑜伽和體適能。</p>
-    <p>結果讓我更確定：孩子動的時候有沒有用到腦，差別很大。</p>
-  </div></div>
-
-  <div class="ch"><div class="n">03</div><div>
-    <h3>專注力，<br>不是單獨練出來的</h3>
-    <p>常有家長問我：專注力、記憶力、判斷力，可不可以分開練？我的答案是沒辦法。</p>
-    <p>你看一個孩子運球上籃：他要盯著球和防守的人，要想起以前練過的動作，被擋住時還要判斷該傳球還是自己上。這些能力是在同一段時間裡一起用到的。所以我設計遊戲，不是挑一種能力來練，而是讓孩子在一個完整的任務裡，一次全部用到。</p>
-  </div></div>
-
-  <div class="ch"><div class="n">04</div><div>
-    <h3>沒有固定公式，<br>只有原則</h3>
-    <p>家長常希望我給一張照表操課的遊戲清單。老實說，目前沒有這種標準答案，只有原則：心跳要上來、規則會變、要停得住、要看別人。</p>
-    <div class="quote">像在運球投籃中間加幾下開合跳，阻力和心肺就一起練到了，不一定要上健身房。</div>
-  </div></div>
-
-  <div class="ch"><div class="n">05</div><div>
-    <h3>把研究，<br>交到家長和老師手上</h3>
-    <p>研究寫在期刊裡，看得到的人不多。所以我們開了「運動腦學院」YouTube 頻道，也把內容整理成免費電子書《動出專注力》。</p>
-    <p>接下來會開線上課程、工作坊和師資培訓，讓更多家長和老師把這些遊戲帶回家、帶進教室。</p>
-    <div class="note">專注力不是坐著練出來的，是孩子在玩的時候，一次一次練出來的。</div>
-  </div></div>
-  <p style="margin-top:20px"><span class="todo">本頁第一人稱文字為初稿，待周教授確認</span></p>
 </div></section>
 
 <section class="bg"><div class="wrap">
-  <div class="kicker">BACKGROUND</div><h2 style="margin-top:6px">專業背景</h2>
+  <div class="kicker">RESEARCH</div><h2 style="margin-top:6px">代表研究</h2>
+  <p class="sub">研究多以國小學童為對象，採隨機對照試驗與準實驗設計，在學校與課後時段實際執行運動方案，再以認知測驗與學業成績評估效果。</p>
+  <ul class="rlist">
+    <li><b>2023</b><div>放學後動作遊戲 10 週，提升過重孩子的抗干擾能力、心肺耐力與國語數學成績<small>Scandinavian Journal of Medicine & Science in Sports｜隨機對照試驗</small></div></li>
+    <li><b>2022</b><div>國小體育課的協調性運動，與孩子的持續注意力和知覺辨別<small>Research Quarterly for Exercise and Sport</small></div></li>
+    <li><b>2020</b><div>一次有氧運動對學習障礙與一般孩子執行功能的影響<small>Adapted Physical Activity Quarterly｜隨機對照試驗</small></div></li>
+    <li><b>2017</b><div>8 週瑜伽方案與 ADHD 孩子的持續注意力<small>PeerJ</small></div></li>
+    <li><b>2017</b><div>合作學習加概念構圖，提升國小學童批判思考與籃球技能<small>Thinking Skills and Creativity</small></div></li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">PHILOSOPHY</div><h2 style="margin-top:6px">研究與教學理念</h2>
+  <div class="ph">
+    <div><h3>專注力，不是單獨練出來的</h3><p>專注力、工作記憶、判斷與決策，在一次完整的運動任務裡會同時用到。孩子運球上籃時，要盯著球和防守者、提取過去的動作經驗，被阻擋時還要判斷傳球或出手。因此遊戲設計的重點，是讓孩子在完整任務中一次用到這些能力，而不是把能力拆開來練。</p></div>
+    <div><h3>沒有固定公式，只有原則</h3><p>目前沒有一套適用所有孩子的標準遊戲清單，但有可依循的原則：心跳要上來、規則會變、要停得住、要看別人。掌握原則，家長和老師就能依場地與孩子的狀況調整；在運球投籃之間加入開合跳，也能同時練到阻力與心肺。</p></div>
+  </div>
+  <div class="note">專注力不是坐著練出來的，是孩子在玩的時候，一次一次練出來的。</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="kicker">MY STORY</div><h2 style="margin-top:6px">從屏東操場，<br>走到兒童運動研究</h2>
+  <div class="story">
+    <div>
+      <p>我在屏東長大，家裡是做水電的。我靠著體育一路升學，也從運動裡學到：跌倒了，再爬起來就好。</p>
+      <p>為了出國念書，我前後拜訪美國中密西根大學的 Hornak 教授十二次，才拿到入學資格。念完碩士，再到佛羅里達州立大學苦讀四年，取得體育博士。</p>
+      <p>在美國當實習老師時，我親眼看到體育課可以讓孩子想策略、和隊友合作、自己做決定。回國後，我在運動教育研究所培育體育老師，也在國小推動「幸福體育課」。</p>
+      <p>後來我把問題再往前推一步：運動能不能讓孩子更專心、學得更好？這成了我近十年研究的主軸。現在，我們透過「運動腦學院」YouTube 頻道、免費電子書和課程，把研究交到家長和老師手上。</p>
+      <p><span class="todo">本頁文字為初稿，待周教授確認</span></p>
+    </div>
+    <figure class="tv"><img src="img/teaching.jpg" alt="周建智教授在國小操場講解體育課"><figcaption>在國小操場談「幸福體育課」。畫面取自大愛電視《真情映台灣》（2014）<span class="todo">正式上線前需授權或換照片</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bg"><div class="wrap">
+  <div class="kicker">BACKGROUND</div><h2 style="margin-top:6px">學經歷</h2>
   <div class="cards">
     <article class="card">
       <h3>學歷</h3>
-      <ul><li>美國佛羅里達州立大學 體育博士</li><li>美國中密西根大學 體育碩士</li><li>屏榮高中</li></ul>
+      <ul><li>美國佛羅里達州立大學 體育博士</li><li>美國中密西根大學 體育碩士</li></ul>
       <h3>專長</h3>
       <p>運動教育學・兒童運動與認知・體育課程與教學・創意體育教學設計</p>
-      <h3>其他嗜好</h3>
-      <ul><li>騎重型機車。</li><li>佛羅里達州立大學美式足球的老球迷，曾飛到邁阿密看橘子碗。</li></ul>
+      <h3>其他</h3>
+      <ul><li>騎重型機車；佛羅里達州立大學美式足球的老球迷。</li></ul>
     </article>
     <article class="card">
-      <h3>工作經歷</h3>
+      <h3>經歷</h3>
       <p class="cur">現職｜臺北市立大學 運動教育研究所 所長・教授 <span class="todo">所長／院長待確認</span></p>
-      <ul><li>運動教育研究所 助理教授、副教授、教授</li><li>推動國小「幸福體育課」</li><li>指導運動教育研究所碩士班、碩士在職專班</li></ul>
+      <ul><li>運動教育研究所 助理教授、副教授、教授</li><li>《運動研究》期刊 主編</li><li>推動國小「幸福體育課」</li></ul>
       <h3>媒體與分享</h3>
       <ul><li>研究曾獲《天下》《親子天下》《康健》《經典》報導</li><li>大愛電視《真情映台灣》專訪 <small>2014</small></li><li>導讀《幸福體育課，會玩又會讀書》<small>天下生活，2013</small></li><li>YouTube「運動腦學院」〈動出專注力〉系列</li></ul>
-    </article>
-    <article class="card" style="grid-column:1/3">
-      <h3>參與過的研究</h3>
-      <p style="margin-bottom:12px">在國內外期刊發表 49 篇論文，Google Scholar 引用超過 1,200 次。研究對象包括一般孩子、體重過重的孩子，以及 ADHD、學習障礙、智能障礙的孩子與青少年。代表研究：</p>
-      <ul>
-        <li>放學後動作遊戲 10 週，提升過重孩子的抗干擾能力與學科成績 <small>Scand J Med Sci Sports, 2023</small></li>
-        <li>8 週瑜伽與 ADHD 孩子的持續注意力 <small>PeerJ, 2017</small></li>
-        <li>國小體育課的協調性運動與持續注意力 <small>Res Q Exerc Sport, 2022</small></li>
-        <li>一次有氧運動對學習障礙孩子執行功能的影響 <small>Adapt Phys Activ Q, 2020</small></li>
-        <li>合作學習加概念構圖，提升國小學童批判思考與籃球技能 <small>Thinking Skills and Creativity, 2017</small></li>
-      </ul>
     </article>
   </div>
 </div></section>
