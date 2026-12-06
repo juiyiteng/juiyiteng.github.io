@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /q/
+Disallow: /chou/
 Sitemap: https://juiyiteng.github.io/sitemap.xml
