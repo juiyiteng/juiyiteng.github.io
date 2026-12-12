@@ -29,6 +29,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 nav{display:flex;gap:26px;align-items:center;font-size:16.5px;font-weight:500;color:var(--navy2)}
 nav a.on{color:var(--navy);font-weight:700;box-shadow:inset 0 -3px var(--or)}
 nav .btn{padding:9px 18px;font-size:15.5px}
+.ytl{display:inline-flex;align-items:center;gap:6px;color:var(--ord)!important;font-weight:700}@media(max-width:900px){.ytl span{display:none}}
 .ph{padding:72px 0 60px}.ph h1{font-size:46px;margin-top:10px}.ph p{font-size:19px;color:#3a4458;max-width:780px;margin-top:16px}
 /* 首頁 */
 .hero .wrap{display:grid;grid-template-columns:6fr 5fr;gap:52px;align-items:center;padding-top:80px;padding-bottom:80px}
@@ -123,6 +124,7 @@ table.ms{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px;back
 .pl .pz{display:block;margin-top:8px;background:var(--orl);padding:10px 14px;font-size:15.5px;border-radius:4px}
 .more-pubs{margin-top:14px}
 /* 課程、電子書 */
+.dl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}.dl small{flex-basis:100%;font-size:14px;color:var(--mute)}
 .det .wrap{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}
 .det h2{font-size:32px}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.meta span{background:var(--orl);padding:5px 12px;font-size:14.5px;border-radius:4px;color:var(--navy)}
@@ -195,7 +197,7 @@ footer .fn{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-end;col
 @media(max-width:900px){.art{padding:36px 20px 60px}.art h1{font-size:28px}.art h2{font-size:24px}.art p,.art li{font-size:18px}.alist{grid-template-columns:1fr}.art td:first-child{white-space:normal}}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="index.html"><img class="m" src="img/logo.svg" alt="" width="46" height="46"><span><b>運動腦學院</b><small>BRAIN IN MOTION</small></span></a>
-<nav><a href="index.html" class=on>首頁</a><a href="courses.html">課程</a><a href="about.html">關於我們</a><a href="articles.html">科普文章</a><a class="btn b-or" href="ebook.html">免費電子書</a></nav></div></header>
+<nav><a href="index.html" class=on>首頁</a><a href="courses.html">課程</a><a href="about.html">關於我們</a><a href="articles.html">科普文章</a><a class="ytl" href="https://www.youtube.com/@%E9%81%8B%E5%8B%95%E8%85%A6%E5%AD%B8%E9%99%A2" target="_blank" rel="noopener" aria-label="YouTube 頻道"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg><span>YouTube</span></a><a class="btn b-or" href="ebook.html">免費電子書</a></nav></div></header>
 
 <div class="hero grid-bg"><div class="wrap"><div>
 <div class="k">運動腦學院｜給 6–12 歲孩子的家長和老師</div>
@@ -223,15 +225,15 @@ footer .fn{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-end;col
 <section class="gray" id="free"><div class="wrap">
 <div class="free"><img src="ebook/cover.jpg" alt="《動出專注力》電子書封面"><div>
 <div class="k">免費資源｜電子書</div><h2>《動出專注力》</h2>
-<p class="sub">16 頁，教你用在家就能玩的運動和親子遊戲，陪孩子把專注力練起來。留下 Email，電子書直接寄給你。</p>
-<form class="lead"><input type="hidden" name="type" value="電子書_動出專注力"><input name="name" placeholder="怎麼稱呼你" required><input name="email" type="email" placeholder="你的 Email" required><button>寄給我</button><small>只用來寄電子書和課程消息，不會分享給別人。</small></form></div></div>
+<p class="sub">16 頁，教你用在家就能玩的運動和親子遊戲，陪孩子把專注力練起來。免登記，點了就能下載。</p>
+<div class="dl"><a class="btn b-or" href="ebook/動出專注力_電子書.pdf" target="_blank" download>免費下載 PDF</a><a class="btn b-ln" href="ebook/動出專注力_電子書.pdf" target="_blank">直接線上看</a><small>免登記、免 Email，直接下載。</small></div></div></div>
 <div style="margin-top:64px"><div class="k">免費資源｜YouTube</div><h2>〈動出專注力〉影片五集</h2>
 <p class="sub">從孩子的大腦講到在家就能玩的遊戲，邊看邊玩。<a href="https://www.youtube.com/@%E9%81%8B%E5%8B%95%E8%85%A6%E5%AD%B8%E9%99%A2" target="_blank" style="color:var(--ord);font-weight:700">訂閱頻道 →</a></p><div class="yt"><a href="https://www.youtube.com/watch?v=3A-zhwgqjoY" target="_blank"><div class="th"><img src="https://i.ytimg.com/vi/3A-zhwgqjoY/hqdefault.jpg" alt="" loading="lazy"></div><div class="ep">動出專注力｜第 1 集</div><h3>ADHD 小朋友，大腦真的跟別人不一樣</h3></a><a href="https://www.youtube.com/watch?v=wNc6v9W5aE8" target="_blank"><div class="th"><img src="https://i.ytimg.com/vi/wNc6v9W5aE8/hqdefault.jpg" alt="" loading="lazy"></div><div class="ep">動出專注力｜第 2 集</div><h3>該做什麼運動？這 2 類運動特別有幫助</h3></a><a href="https://www.youtube.com/watch?v=ZD1RHhbxSTA" target="_blank"><div class="th"><img src="https://i.ytimg.com/vi/ZD1RHhbxSTA/hqdefault.jpg" alt="" loading="lazy"></div><div class="ep">動出專注力｜第 3 集</div><h3>3 個步驟，簡單提升小朋友的大腦能力</h3></a><a href="https://www.youtube.com/watch?v=p4iheNWtec4" target="_blank"><div class="th"><img src="https://i.ytimg.com/vi/p4iheNWtec4/hqdefault.jpg" alt="" loading="lazy"></div><div class="ep">動出專注力｜第 4 集</div><h3>3 類互動小遊戲：專注力、情緒、親子關係</h3></a><a href="https://www.youtube.com/watch?v=36r3s6NWiP8" target="_blank"><div class="th"><img src="https://i.ytimg.com/vi/36r3s6NWiP8/hqdefault.jpg" alt="" loading="lazy"></div><div class="ep">動出專注力｜第 5 集</div><h3>你的小孩，擁有別人沒有的優勢</h3></a></div></div>
 </div></section>
 
 <section><div class="wrap">
 <div class="k">課程</div><h2>想更有系統地帶孩子？</h2><p class="sub">從自己在家帶，到成為能帶別人的老師，分三個層次。</p>
-<div class="tiers"><div><span class="t">入門｜線上課程</span><h3>親子專注力動作遊戲課</h3><p>4 週、每週 3 個遊戲影片，家長照著影片在家帶。</p><p class="for">適合：6–12 歲孩子的家長</p></div><div><span class="t">進階｜實體工作坊</span><h3>大腦運動遊戲實作工作坊</h3><p>半天現場玩一輪，再拆解遊戲怎麼設計、怎麼調難度。</p><p class="for">適合：家長、安親與才藝老師、兒童教練</p></div><div><span class="t">專業｜師資培訓（籌備中）</span><h3>兒童專注力運動遊戲師資培訓</h3><p>原理、遊戲設計、帶班到試教，完成後取得結業證書。</p><p class="for">適合：體育老師、兒童體能教練、特教人員</p></div></div><a class="go" href="courses.html">看課程內容 →</a>
+<div class="tiers"><div><span class="t">入門｜線上課程（籌備中）</span><h3>親子專注力動作遊戲課</h3><p>預錄影片課，家長在家照著影片帶，什麼時候看都可以。</p><p class="for">適合：6–12 歲孩子的家長</p></div><div><span class="t">進階｜實體工作坊（籌備中）</span><h3>大腦運動遊戲實作工作坊</h3><p>半天現場玩一輪，再拆解遊戲怎麼設計、怎麼調難度。</p><p class="for">適合：家長、安親與才藝老師、兒童教練</p></div><div><span class="t">專業｜師資培訓（籌備中）</span><h3>兒童專注力運動遊戲師資培訓</h3><p>原理、遊戲設計、帶班到試教，完成後取得結業證書。</p><p class="for">適合：體育老師、兒童體能教練、特教人員</p></div></div><a class="go" href="courses.html">看課程內容 →</a>
 </div></section>
 
 <section class="gray"><div class="wrap teamt">
@@ -244,11 +246,11 @@ footer .fn{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:flex-end;col
 
 <footer><div class="wrap"><div><p><b>運動腦學院</b>｜兒童運動與專注力研究團隊</p>
 <p>網站與課程由運動腦學院團隊經營；研究內容由周建智教授研究團隊提供指導。</p>
-<p>本站內容為運動教育與研究分享，不取代醫療診斷。孩子若有 ADHD 或其他發展問題，請與醫師討論。</p><p>©2026 運動腦學院</p></div>
+<p>本站內容為運動教育與研究分享，不取代醫療診斷。孩子若有 ADHD 或其他發展問題，請與醫師討論。</p><p>聯絡我們：<a href="mailto:afish1019@gmail.com">afish1019@gmail.com</a>｜<a href="https://www.youtube.com/@%E9%81%8B%E5%8B%95%E8%85%A6%E5%AD%B8%E9%99%A2" target="_blank" rel="noopener">YouTube 頻道</a></p><p>©2026 運動腦學院</p></div>
 <div class="fn"><a href="index.html">首頁</a><a href="courses.html">課程</a><a href="about.html">關於我們</a><a href="articles.html">科普文章</a><a href="ebook.html">免費電子書</a><a href="https://www.youtube.com/@%E9%81%8B%E5%8B%95%E8%85%A6%E5%AD%B8%E9%99%A2" target="_blank">YouTube</a></div></div></footer>
 <div class="note">網站預覽版｜內容待周教授確認</div><script>
 const SCRIPT_URL="";
 document.querySelectorAll('form.lead').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
  if(SCRIPT_URL){try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new FormData(f)})}catch(x){}}
- f.outerHTML='<div class="ok"><b>電子書已經寄到你的信箱。</b>幾分鐘內沒收到，請看「促銷內容」或垃圾郵件。</div>'}));
+ f.outerHTML='<div class="ok"><b>登記好了。</b>開課時間確定後，我們會寫信通知你。</div>'}));
 </script></body></html>
