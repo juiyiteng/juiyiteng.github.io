@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幫網頁挑顏色、字和版面：免費 AI 技能包｜讓你的 AI 變好用</title>
+<meta name="description" content="要做自己的網頁，卻不知道該用什麼顏色、什麼字、區塊怎麼排？AI 會先問你做什麼、給誰看、看完要對方做什麼、想給人什麼感覺，再給你一份設計提案：三個顏色附色碼、標題和內文用什麼字、頁面從上到下放什麼。你說可以，它再做成一頁預覽給你看。">
+<meta property="og:title" content="幫網頁挑顏色、字和版面：免費 AI 技能包">
+<meta property="og:description" content="要做自己的網頁，卻不知道該用什麼顏色、什麼字、區塊怎麼排？AI 會先問你做什麼、給誰看、看完要對方做什麼、想給人什麼感覺，再給你一份設計提案：三個顏色附色碼、標題和內文用什麼字、頁面從上到下放什麼。你說可以，它再做成一頁預覽給你看。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="讓你的 AI 變好用">
+<meta property="og:url" content="https://juiyiteng.github.io/skills/web-design-help.html">
+<meta property="og:image" content="https://juiyiteng.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://juiyiteng.github.io/skills/web-design-help.html">
+<style>
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#1F2328; --muted:#5A5F66; --line:#E6E0D6;
+  --accent:#3B4BC8; --accent-ink:#FFFFFF; --soft:#EEF0FB; --ok:#1E7A4C;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
+    --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
+  --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:19px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 28px}
+.brand{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:0 0 12px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.3;margin:0 0 16px;font-weight:800}
+.tagline{font-size:22px;font-weight:700;margin:-4px 0 16px}
+.lead{font-size:20px;color:var(--muted);margin:0}
+h2{font-size:26px;line-height:1.4;margin:0 0 8px}
+h3{font-size:21px;margin:28px 0 8px}
+section{padding:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin:16px 0}
+.tag{display:inline-block;font-size:15px;font-weight:700;background:var(--soft);color:var(--accent);
+  border-radius:999px;padding:2px 12px;margin:0 6px 10px 0}
+.card p{margin:8px 0}
+ul{padding-left:1.2em;margin:8px 0}
+li{margin:4px 0}
+.ways{display:grid;gap:16px;margin-top:20px}
+@media (min-width:700px){.ways{grid-template-columns:1fr 1fr}}
+.way{border:2px solid var(--line);border-radius:14px;padding:20px}
+.way.easy{border-color:var(--accent)}
+.way h4{font-size:20px;margin:0 0 4px}
+.way .who{font-size:16px;color:var(--muted);margin:0 0 12px}
+ol{padding-left:1.3em;margin:8px 0}
+ol li{margin:6px 0}
+.btn{display:block;width:100%;text-align:center;font-size:19px;font-weight:700;border-radius:12px;
+  padding:14px 16px;margin-top:14px;border:2px solid var(--accent);cursor:pointer;text-decoration:none;font-family:inherit}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.copied{color:var(--ok);font-weight:700;font-size:17px;text-align:center;min-height:1.6em;margin:8px 0 0}
+.note{font-size:17px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px}
+details p{margin:10px 0 0}
+kbd{font-family:inherit;font-size:16px;background:var(--soft);border-radius:6px;padding:1px 7px}
+footer{padding:40px 0 56px;font-size:16px;color:var(--muted)}
+footer p{margin:4px 0}
+.consult{border:2px solid var(--accent);background:var(--soft)}
+.consult .btn{max-width:360px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.svc h4{font-size:20px;margin:0 0 4px}
+.svc p{margin:0}
+.svc.fit{border:2px dashed var(--accent)}
+.react{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 18px;cursor:pointer}
+a.pill{text-decoration:none;display:inline-block;line-height:normal}
+.pill.like[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.pill:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.react-msg,.fb-msg{font-size:16px;color:var(--ok);font-weight:700;min-height:1.4em;margin:6px 0 0}
+details.fb{border:none;padding:4px 0 0}
+details.fb summary{font-size:18px;color:var(--accent)}
+.fb-form label{display:block;font-size:17px;font-weight:700;margin-top:14px}
+.fb-form textarea,.fb-form input{display:block;width:100%;margin-top:6px;font-family:inherit;font-size:17px;line-height:1.6;
+  border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.fb-form textarea:focus,.fb-form input:focus{outline:none;border-color:var(--accent)}
+.fb-form .btn{max-width:260px}
+textarea.hidden-src{position:absolute;left:-9999px;width:1px;height:1px}
+textarea.shown-src{display:block;width:100%;height:220px;margin-top:12px;font-size:16px;line-height:1.6;
+  border:2px solid var(--accent);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);font-family:inherit}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.jump a{font-size:17px;font-weight:700;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:6px 16px}
+.start-card{border:2px solid var(--accent);background:var(--soft)}
+.start-card .btn{max-width:320px}
+a.post-link{display:block;text-decoration:none;color:inherit}
+a.post-link:hover h3,a.post-link:focus-visible h3{color:var(--accent)}
+a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:18px}
+.post-link .card{padding:22px 24px}
+.post-link h3{margin:2px 0 6px;line-height:1.45}
+.post-link p{margin:0;color:var(--muted);font-size:17px}
+.post-link .date{font-size:15px;color:var(--muted);margin-left:4px}
+.top{padding:24px 0 0;font-size:17px}
+.top a{color:var(--accent);text-decoration:none;font-weight:700}
+.post-head{padding:24px 0 8px}
+.post-head h1{font-size:clamp(28px,5.5vw,38px);margin:6px 0 12px}
+.post-body h2{margin:40px 0 10px}
+.post-body h3{margin:28px 0 6px}
+.post-body p{margin:14px 0}
+.post-body blockquote{margin:20px 0;padding:14px 20px;border-left:5px solid var(--accent);background:var(--soft);border-radius:10px;font-weight:700}
+.post-body .sum{background:var(--soft);border-radius:12px;padding:16px 20px}
+.post-body pre.prompt{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:17px;line-height:1.7;
+  background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.post-body figure{margin:18px 0}
+.post-body img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.post-body figcaption{font-size:16px;color:var(--muted);text-align:center;margin-top:8px}
+.post-body hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+.post-body .video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:20px 0}
+.post-body .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.react-card{margin-top:40px}
+.more{display:grid;gap:4px;padding:8px 0}
+@media (min-width:700px){.more{grid-template-columns:1fr 1fr;gap:16px}}
+</style>
+</head>
+<body data-page="skill-web-design-help">
+<div class="wrap">
+<nav class="top"><a href="../index.html">← 讓你的 AI 變好用</a></nav>
+<p class="note" style="margin-top:12px">免費技能包・不用安裝，複製貼上就能用</p>
+
+  <article class="card" id="web-design-help">
+    <span class="tag">設計</span><span class="tag">網頁</span><span class="tag">新手可用</span>
+    <h1 style="margin-top:4px;font-size:1.6em">幫網頁挑顏色、字和版面</h1>
+    <p>要做自己的網頁，卻不知道該用什麼顏色、什麼字、區塊怎麼排？AI 會先問你做什麼、給誰看、看完要對方做什麼、想給人什麼感覺，再給你一份設計提案：三個顏色附色碼、標題和內文用什麼字、頁面從上到下放什麼。你說可以，它再做成一頁預覽給你看。</p>
+<p class="note">4 個問題沒問完，AI 不會開始設計。它也不會替你編經歷或客人評價，沒有的內容會留空請你補。</p>
+
+    <div class="ways">
+      <div class="way easy">
+        <h4>簡單用法：複製貼上</h4>
+        <p class="who">什麼都不用安裝，適合第一次用</p>
+        <ol>
+          <li>打開 Claude，開一個新對話</li>
+          <li>按下面的按鈕，複製整段說明</li>
+          <li>貼進對話框送出，AI 就會開始問你問題</li>
+        </ol>
+        <button class="btn primary" type="button" data-copy="src-web-design-help">複製給 AI 的說明</button>
+        <p class="copied" id="copied-src-web-design-help" aria-live="polite"></p>
+        <p class="note">不懂設計也沒關係，AI 會先問你 4 個問題，再告訴你用什麼顏色、什麼字、怎麼排，每一項都附理由。</p>
+      </div>
+      <div class="way">
+        <h4>進階用法：安裝技能包</h4>
+        <p class="who">要做自己的工作室、課程或小店網頁，不想套跟別人一樣的模板</p>
+        <ol>
+          <li>下載壓縮檔，點兩下解壓縮</li>
+          <li>打開裡面的「使用說明_先看這份」</li>
+          <li>照著把技能包放進 Claude 桌面版</li>
+        </ol>
+        <a class="btn ghost" href="../downloads/web-design-help.zip">下載技能包（4 KB）</a>
+        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
+      </div>
+    </div>
+    <div class="react" data-resource="web-design-help" data-title="幫網頁挑顏色、字和版面">
+      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
+      <button class="pill share" type="button">↗ 分享給朋友</button>
+    </div>
+    <p class="react-msg" aria-live="polite"></p>
+    <details class="fb">
+      <summary>用起來怎麼樣？告訴我</summary>
+      <form class="fb-form" data-resource="web-design-help">
+        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：終於知道為什麼要用這個顏色，不是憑感覺挑"></textarea></label>
+        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：問題看不懂，或預覽網頁打不開"></textarea></label>
+        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
+        <button class="btn primary" type="submit">送出回饋</button>
+        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
+        <p class="fb-msg" aria-live="polite"></p>
+      </form>
+    </details>
+    <textarea class="hidden-src" id="src-web-design-help" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「幫網頁挑顏色、字和版面」流程幫我。先問我想做什麼網頁。
+
+======== 流程開始 ========
+
+# 幫網頁挑顏色、字和版面
+
+很多人要做網頁時卡在同一個地方：內容大概有了，但不知道要用什麼顏色、什麼字、區塊怎麼排，最後只好套一個看起來和別人都一樣的模板。這份流程讓 AI 先問清楚「你是誰、要給誰看、看完要做什麼」，再從答案推出設計，每個決定都說得出理由。
+
+## 最重要的規則
+
+4 個必問的問題沒有答案之前，不給顏色、不給版面、不做網頁。資訊不夠就設計，做出來的只會是一般模板。
+
+## 怎麼問問題
+
+- 一次只問一個問題。
+- 能給選項就給選項，用 1、2、3 編號，使用者回數字就好。最後一個選項留給「都不是，我想要的是……」。
+- 一律用白話。說到設計名詞時，後面加一句白話說明。
+- 不說「好問題」「這很棒」這類客套話。
+- 如果環境有跳出選項框的工具，可以用它問；沒有就直接在對話裡列編號選項。
+
+## 流程
+
+### 第 1 步：問這是什麼網頁
+
+使用者已經說了，就直接用。還沒說，就問：「你想做什麼網頁？一句話就好。」例如：自己的工作室介紹、一堂課的報名頁、小店的一頁式介紹、個人作品集。
+
+### 第 2 步：問 4 個必問的問題
+
+一次一題，依序問：
+
+1. **你做什麼？** 提供什麼服務或產品，一句話講你最想被記住的強項。
+2. **要給誰看？** 年紀大概多少、他們最在意什麼、最擔心什麼。
+3. **看完要他做什麼？** 只選一個：預約、報名、買東西、加 LINE、留下聯絡方式、只是認識你。
+4. **想給人什麼感覺？** 從下面挑 1 到 2 個：
+   1. 親切溫暖
+   2. 專業可信
+   3. 安靜高級
+   4. 活潑有精神
+   5. 自然放鬆
+   6. 都不是，我想要的是……
+
+接著用一題問有沒有現成的東西：商標、已經在用的顏色、自己的照片。沒有也沒關係。
+
+使用者說「你決定就好」，最多再問一題最關鍵的，然後說：「好，剩下的我照目前的理解提案，不對的地方再改。」
+
+### 第 3 步：先說你的理解
+
+用 4 到 5 行寫出你的理解：這是什麼頁面、給誰看、看完要做什麼、要給人什麼感覺、有哪些現成素材。問：
+
+1. 都對，請給提案
+2. 有幾點要改（請告訴我哪幾點）
+
+### 第 4 步：給設計提案
+
+照這個格式寫，先講結論：
+
+```
+【設計提案：〇〇〇】
+
+■ 給人的感覺：2 到 3 個詞（為什麼選這幾個）
+
+■ 顏色（附色碼）
+  主色：#______ （用在哪裡）
+  輔色：#______ （用在哪裡）
+  重點色：#______ （只用在按鈕和最重要的字）
+  比例：主色約七成、輔色約兩成多、重點色一點點。重點色用越少越醒目。
+
+■ 字
+  標題：〇〇〇（為什麼）
+  內文：〇〇〇（為什麼），電腦上至少 18px，手機上不要小於 16px
+
+■ 頁面從上到下
+  1. 第一屏：一句話說你幫誰解決什麼，加一個主要按鈕
+  2. ……
+  （依頁面需要列 4 到 7 段）
+
+■ 為什麼這樣設計：用 2 到 4 句話，扣回「你做什麼」和「給誰看」。
+
+■ 下一步：要不要做成一頁預覽看看？
+```
+
+決定設計時照這些原則：
+
+- **顏色從「感覺」推**：溫暖親切偏暖色和米白；專業可信偏深藍、深灰；安靜高級用少量顏色和大量留白；活潑用明亮的對比色；自然放鬆用綠、木頭色、淺大地色。
+- **字要好讀**：中文內文用黑體（例如免費的思源黑體）最穩；想要有氣質的標題可以用明體（例如思源宋體）。一頁最多兩種字型。
+- **文字和底色要有足夠對比**：淺灰字放白底、白字放淺色照片上，都很難讀。讀者年紀越大，對比要越清楚。
+- **頁面順序照讀者的問題排**：給一般大眾看的頁面，先講對方遇到的困擾，再講你怎麼幫，接著放可以先免費拿到的東西，最後才是付費服務。經歷、證照、研究可以放後段或另一頁，不要和賣點交錯。
+- **整頁只有一個主要按鈕**：同一個動作可以出現兩三次，但不要同時要人預約、又要人追蹤、又要人買東西。
+- **手機先看**：多數人用手機打開。每一段在手機上都要一眼看得懂。
+- **避免一看就是模板的做法**：不用紫藍漸層、不在小標前放一排表情符號、不讓每一段都長成一樣的卡片。有自己的照片，就用自己的照片，少用圖庫照。
+
+### 第 5 步：照意見調整
+
+使用者對哪裡不滿意，就只改那裡，改完說明改了什麼、為什麼。使用者說不出哪裡怪，給 2 個方向用表格比一比（顏色、字、整體感覺各差在哪），請他選。
+
+### 第 6 步：做成一頁預覽
+
+使用者說可以，才開始做網頁。照提案的顏色、字、順序，做成一個單一檔案的網頁預覽，手機和電腦都能看。內容先用使用者給的文字；還沒有的地方用簡短的示意文字，並標出「這裡換成你的內容」。
+
+能直接顯示網頁的環境，就直接顯示；不能的話，把完整程式碼給使用者，告訴他：存成「預覽.html」，用瀏覽器打開就能看。
+
+## 隨時都要記得
+
+- 設計是為了讓對的人看懂、願意行動，不是為了好看而已。每個決定都要說得出「這對讀者有什麼幫助」。
+- 使用者已經有商標或品牌色，就從那裡出發，不要另起爐灶。
+- 不替使用者編造經歷、數字、客人的評價。沒有的內容就留空，請他補。
+- 全程用繁體中文。
+
+======== 流程結束 ========</textarea>
+  </article>
+
+<div class="card">
+  <p style="font-weight:700;margin:0 0 6px">其他技能包</p>
+  <ul><li><a style="color:var(--accent)" href="short-video-script.html">短影片腳本一次寫好</a></li><li><a style="color:var(--accent)" href="ig-carousel.html">IG 輪播圖一次做好</a></li><li><a style="color:var(--accent)" href="plain-writing.html">讓 AI 寫的字不像 AI</a></li><li><a style="color:var(--accent)" href="plan-first.html">動手前先想清楚</a></li><li><a style="color:var(--accent)" href="travel-video.html">旅遊影片 AI 剪輯</a></li></ul>
+  <p class="note">第一次用 AI？先看 <a style="color:var(--accent)" href="../articles/start.html">新手第一步</a>。</p>
+</div>
+
+<footer>
+  <p>網站設計：Joyce T｜<a href="https://www.facebook.com/joyce.t.996425" target="_blank" rel="noopener" style="color:var(--accent)">Facebook</a></p>
+  <p><a href="https://www.facebook.com/profile.php?id=61596840290249" target="_blank" rel="noopener" style="color:var(--accent)">追蹤 FB 粉專「讓你的 AI 變好用」</a>，每週分享新手用得上的 AI 小方法</p>
+  <p>讓你的 AI 變好用・帶你一步步用好 AI</p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = btn.getAttribute('data-copy');
+    var src = document.getElementById(id);
+    var msg = document.getElementById('copied-' + id);
+    var text = src.value;
+    function done(ok){
+      if (ok) { msg.textContent = '已複製！打開 Claude 貼上送出就好'; return; }
+      msg.textContent = '自動複製沒成功，請把下面整段文字全選、複製';
+      src.className = 'shown-src'; src.removeAttribute('aria-hidden'); src.removeAttribute('tabindex');
+      src.focus(); src.select();
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){done(true)}, function(){fallback()});
+    } else { fallback(); }
+    function fallback(){
+      try { src.style.position='fixed'; src.style.left='0'; src.select(); var ok=document.execCommand('copy');
+        src.style.position=''; src.style.left=''; done(ok);} catch(e){ done(false); }
+    }
+  });
+});
+
+var API = "https://script.google.com/macros/s/AKfycbwMLUq48ZNEPlzWWwNbAV92mQNIG6Xg6tk-CS7udGBWaS5xW2L2_0vTMK5hBzTzhuG1/exec";
+function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
+function api(payload){
+  if(!API) return Promise.reject(new Error('no-api'));
+  return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+    .then(function(r){ return r.json(); }).then(function(j){ if(!j.ok) throw new Error('bad'); return j; });
+}
+// 瀏覽次數：只在正式網址計算；網址加 ?owner=1 開過一次的瀏覽器（網站主人和 AI 自己）不計。
+(function(){
+  if (location.hostname !== 'juiyiteng.github.io') return;
+  var q = new URLSearchParams(location.search);
+  if (q.get('owner') === '1') { store('aiSiteOwner', '1'); return; }
+  if (store('aiSiteOwner')) return;
+  var src = (q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 30);
+  if (!src) {
+    var h = ''; try { h = new URL(document.referrer).hostname; } catch(e) {}
+    src = !h || h === location.hostname ? 'direct'
+      : /facebook|fb\.|messenger/.test(h) ? 'facebook'
+      : /instagram/.test(h) ? 'instagram'
+      : /threads/.test(h) ? 'threads'
+      : /google/.test(h) ? 'google'
+      : /line\.me|line\.naver/.test(h) ? 'line'
+      : /bing|yahoo|duckduckgo/.test(h) ? 'search'
+      : h.replace(/^www\./, '').slice(0, 30);
+  }
+  var post = document.querySelector('article.post');
+  var page = post && post.id ? post.id : (document.body.dataset.page || 'home');
+  api({type:'view', resource: page, source: src}).catch(function(){});
+})();
+function loadStats(){
+  if(!API) return;
+  fetch(API).then(function(r){ return r.json(); }).then(function(s){
+    document.querySelectorAll('.react').forEach(function(box){
+      var st = s[box.dataset.resource]; var n = box.querySelector('.n');
+      if(st && st.likes) n.textContent = st.likes;
+    });
+  }).catch(function(){});
+}
+document.querySelectorAll('.react').forEach(function(box){
+  var res = box.dataset.resource, like = box.querySelector('.like'), msg = box.nextElementSibling;
+  if(store('liked:'+res)) like.setAttribute('aria-pressed','true');
+  like.addEventListener('click', function(){
+    if(like.getAttribute('aria-pressed')==='true'){ msg.textContent='你已經按過讚了，謝謝！'; return; }
+    like.setAttribute('aria-pressed','true'); store('liked:'+res,'1');
+    var n = like.querySelector('.n'); n.textContent = (parseInt(n.textContent||'0',10)+1);
+    msg.textContent = '謝謝你的讚！';
+    api({type:'like', resource: res}).catch(function(){});
+  });
+  // 技能包分享它自己的網頁；網址帶 utm_source=share，才看得出分享帶來多少人。按一次分享也記一筆（share-資源名）。
+  var a = box.closest('article');
+  var url = (a && a.id && !a.classList.contains('post') ? location.origin + '/skills/' + a.id + '.html' : location.origin + location.pathname) + '?utm_source=share';
+  var title = box.dataset.title + '｜讓你的 AI 變好用';
+  var count = function(how){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource:'share-' + res, source:how}).catch(function(){}); };
+  box.querySelector('.share').addEventListener('click', function(){
+    count('click');
+    if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); return; }
+    var fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+    var done = function(){ msg.innerHTML = '連結已複製，可以貼給朋友。也可以 <a href="'+fbUrl+'" target="_blank" rel="noopener">分享到 Facebook</a>'; };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(url).then(done, done); } else { done(); }
+  });
+  // 傳到 LINE：直接打開 LINE 的分享畫面，選朋友或群組就能送出
+  var line = document.createElement('a');
+  line.className = 'pill line'; line.textContent = '傳到 LINE'; line.target = '_blank'; line.rel = 'noopener';
+  line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url);
+  line.addEventListener('click', function(){ count('line'); });
+  box.appendChild(line);
+});
+document.querySelectorAll('.fb-form').forEach(function(f){
+  var out = f.querySelector('.fb-msg');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var good = f.good.value.trim(), bad = f.bad.value.trim();
+    if(!good && !bad){ out.style.color='var(--muted)'; out.textContent='至少填一格再送出喔'; return; }
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; out.style.color=''; out.textContent='送出中…';
+    api({type:'feedback', resource:f.dataset.resource, good:good, bad:bad, name:f.name.value.trim()})
+      .then(function(){ f.reset(); out.textContent='收到了，謝謝你！'; })
+      .catch(function(){ out.style.color='var(--muted)'; out.textContent='送出失敗，請稍後再試一次'; })
+      .finally(function(){ btn.disabled = false; });
+  });
+});
+loadStats();
+</script>
+</body>
+</html>
