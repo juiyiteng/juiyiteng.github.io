@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新手開始 AI Agent 指南｜人生實驗室</title>
+<meta name="description" content="先建好資料夾，再叫 AI 做事。Claude Code、Codex、Gemini 都適用的七個步驟，附一段可以直接貼給 AI 的指令和避雷指南。">
+<meta property="og:title" content="新手開始 AI Agent 指南｜人生實驗室"><meta property="og:description" content="先建好資料夾，再叫 AI 做事。附一段可以直接貼給 AI 的指令。"><meta property="og:type" content="article">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--soft:#5b5b5b;--line:#e3e3e3;--mint:#80CAC3;--mint-soft:#E8F5F3;--mint-ink:#1F6F68}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 20px/1.85 "Noto Sans TC","PingFang TC",sans-serif}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:24px;align-items:center;height:64px;font-size:18px;max-width:1080px}
+nav b{font-weight:900;font-size:20px;margin-right:auto} nav a{text-decoration:none}
+header{padding:72px 0 40px}
+.k{font-size:16px;letter-spacing:.2em;color:var(--mint-ink)}
+h1{font-size:clamp(38px,6.5vw,64px);line-height:1.2;font-weight:900;margin:18px 0 14px}
+header p{font-size:22px;color:var(--soft);margin:0}
+.warn{border:2px solid var(--ink);padding:24px 28px;margin:36px 0 0}
+.warn h3{margin:0 0 6px} .warn ul{margin:0;padding-left:1.2em}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4.4vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px}
+h2 small{display:block;font-size:16px;letter-spacing:.2em;color:var(--mint-ink);font-weight:700}
+h3{font-size:23px;line-height:1.45;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 28px}
+/* 圖解一：聊天框 vs Agent */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs>div{border:1px solid var(--line);padding:24px}
+.vs>div.on{border:2px solid var(--ink);background:var(--mint-soft)}
+.vs h3{margin-bottom:14px}
+.chain{display:flex;flex-direction:column;gap:6px}
+.chain span{background:#fff;border:1px solid var(--line);padding:8px 14px;font-size:19px}
+.chain i{font-style:normal;color:var(--mint-ink);text-align:center;line-height:1}
+/* 圖解二：資料夾 */
+.tree{border:2px solid var(--ink);padding:22px}
+.tree>b{display:inline-block;background:var(--ink);color:#fff;padding:4px 14px;font-size:20px;margin-bottom:16px}
+.fds{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.fd{background:var(--mint-soft);padding:16px}
+.fd b{display:block;font-size:22px} .fd small{display:block;color:var(--mint-ink);font-size:16px;margin-bottom:6px} .fd p{margin:0;font-size:18px;line-height:1.6}
+/* 圖解三：流程 */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.node{border:2px solid var(--ink);padding:8px 14px;font-weight:700;font-size:19px;background:#fff}
+.node.me{background:var(--mint)} .arrow{color:var(--mint-ink);font-weight:900}
+.legend{font-size:17px;color:var(--soft);margin:14px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;background:var(--mint);vertical-align:-1px;margin-right:6px}
+/* 步驟 */
+ol.steps{list-style:none;padding:0;margin:0}
+ol.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.steps .n{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:22px;display:grid;place-items:center}
+ol.steps p{margin:0;color:var(--soft)}
+/* 指令 */
+.prompt{border:2px solid var(--ink);margin-top:28px}
+.prompt .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--ink);color:#fff}
+.prompt pre{white-space:pre-wrap;margin:0;padding:22px;font:400 19px/1.8 "Noto Sans TC","PingFang TC",sans-serif;max-height:26em;overflow:auto;background:#f6f6f6}
+.copy{font:700 19px "Noto Sans TC",sans-serif;background:var(--mint);color:#111;border:0;padding:10px 20px;cursor:pointer}
+.ok{font-size:17px;color:var(--mint)}
+.note{font-size:18px;color:var(--soft);margin:14px 0 0}
+/* 避雷 */
+.mine{border-bottom:1px solid var(--line);padding:20px 0}
+.mine p{margin:0} .mine span{display:inline-block;font-size:15px;font-weight:700;padding:1px 10px;margin-right:10px}
+.bad{font-weight:700;font-size:21px} .bad span{background:var(--ink);color:#fff}
+.good{color:#333;margin-top:6px!important} .good span{background:var(--mint-soft);color:var(--mint-ink)}
+.me-box{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;background:var(--mint-soft);padding:24px}
+.me-box img{width:140px;height:140px;object-fit:cover;object-position:50% 12%;border-radius:50%}
+.me-box p{margin:0} .me-box a{font-weight:700}
+footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:17px}
+@media(max-width:720px){.fds{grid-template-columns:1fr 1fr}.vs{grid-template-columns:1fr}.me-box{grid-template-columns:1fr}nav .wrap{gap:14px;font-size:16px}}
+</style></head><body>
+<nav><div class="wrap"><b><a href="index.html">人生實驗室</a></b><a href="#how">架構</a><a href="#start">開始</a><a href="#mines">避雷</a></div></nav>
+
+<header><div class="wrap">
+  <span class="k">讓你的 AI 變好用</span>
+  <h1>新手開始 AI Agent 指南</h1>
+  <p>先建好資料夾，再叫 AI 做事。不管你用 Claude Code、Codex 還是 Gemini，都照這個流程走。</p>
+  <div class="warn"><h3>開始前先說清楚</h3><ul>
+    <li>這份指南是免費的，過程中很可能會遇到狀況和問題。</li>
+    <li>下面那段指令只有安全性的規範。技能的部分，要靠你自己用了之後慢慢微調。</li>
+    <li>我沒有把我的整個大腦放上來。裡面是我的規則和習慣，你照抄只會做出我的樣子。我給你的是流程。</li>
+  </ul></div>
+</div></header>
+
+<section><div class="wrap">
+  <h2><small>先看懂一件事</small>AI Agent 跟聊天框差在哪？</h2>
+  <p class="lead">聊天框給你答案，AI Agent 幫你把事情做完。</p>
+  <div class="vs">
+    <div><h3>聊天框</h3><div class="chain"><span>你問它怎麼做</span><i>↓</i><span>它告訴你一步一步怎麼做</span><i>↓</i><span>你自己打開別的軟體操作</span><i>↓</i><span>對話一關，它不記得你改過什麼</span></div></div>
+    <div class="on"><h3>AI Agent</h3><div class="chain"><span>你說你要什麼結果</span><i>↓</i><span>它打開你的資料夾，自己動手做</span><i>↓</i><span>做完交給你看</span><i>↓</i><span>你糾正過的事，它寫下來，下次照做</span></div></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2><small>我的架構</small>一個資料夾，裡面放五種東西</h2>
+  <p class="lead">我的 AI Agent 用了 8 個月，東西變很多，骨架一直是這五格。</p>
+  <div class="tree"><b>我的AI助理（一個資料夾）</b><div class="fds"><div class="fd"><b>規則檔</b><small>它每次開工先讀</small><p>你是誰、說話的口氣、哪些事一定要先問你</p></div><div class="fd"><b>記憶</b><small>你糾正過的事</small><p>一件事一個檔，再掛到索引</p></div><div class="fd"><b>進度</b><small>做到哪裡</small><p>做了什麼、還沒做什麼、下一步從哪裡開始</p></div><div class="fd"><b>技能</b><small>重複做的事</small><p>同一種工作做到第三次，就寫成一份流程</p></div><div class="fd"><b>資料／作品</b><small>你的東西</small><p>你給它的素材，和它做出來的成品</p></div></div></div>
+
+  <h2 style="margin-top:52px"><small>它怎麼做事</small>我說一句話之後，它照這個順序跑</h2>
+  <div class="flow"><span class="node me">你說一句話</span><span class="arrow">→</span><span class="node">讀規則檔</span><span class="arrow">→</span><span class="node">讀記憶</span><span class="arrow">→</span><span class="node">挑技能</span><span class="arrow">→</span><span class="node">動手做</span><span class="arrow">→</span><span class="node">自己檢查</span><span class="arrow">→</span><span class="node me">交給你看</span><span class="arrow">→</span><span class="node">記下進度和被糾正的事</span></div>
+  <p class="legend"><i></i>綠色是你出現的地方：開頭說要什麼，最後看成品。中間都是它在做。</p>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2><small>一步一步來</small>七個步驟，從零開始</h2>
+  <ol class="steps"><li><span class="n">1</span><div><h3>選一個工具</h3><p>Claude Code、Codex、Gemini 都可以，挑你已經在用的那一個。這份指南三種都適用。</p></div></li><li><span class="n">2</span><div><h3>先建一個空資料夾</h3><p>在電腦上新增一個資料夾，取名「我的AI助理」。這一步最重要：先有資料夾，AI 才有地方放規則、記憶和你的作品。</p></div></li><li><span class="n">3</span><div><h3>用你的工具打開這個資料夾</h3><p>讓 AI 在這個資料夾裡工作。它看得到的範圍，就是這個資料夾。</p></div></li><li><span class="n">4</span><div><h3>複製下面的指令，貼給它</h3><p>整段貼上送出。它會先確認位置，再開始建檔案。</p></div></li><li><span class="n">5</span><div><h3>回答它的問題</h3><p>它會一次問你一個問題，把「關於我」填好。用講的也可以，想到什麼講什麼。</p></div></li><li><span class="n">6</span><div><h3>交給它第一件小事</h3><p>例如整理一份筆記、改一段文字。它做得跟你想的不一樣，就直接跟它說，它會記下來。</p></div></li><li><span class="n">7</span><div><h3>結束時說「收工」</h3><p>它會整理今天的進度和新的記憶，明天從這裡接著做。</p></div></li></ol>
+
+  <div class="prompt">
+    <div class="bar"><b>第 4 步要貼的指令</b><span><button class="copy" data-src="prompt">複製整段指令</button> <span class="ok" aria-live="polite"></span></span></div>
+    <pre id="prompt">請幫我把這個資料夾建成我的 AI 助理工作區。照下面的順序一步一步來，每一步做完跟我說一聲。
+
+一、先確認位置
+告訴我你現在在哪一個資料夾。如果這裡不是我為 AI 助理新建的空資料夾，先停下來問我。
+
+二、建立這些資料夾和檔案（已經有的不要覆蓋）
+- 規則檔：用你每次開工會自動讀的那個檔名（Claude Code 用 CLAUDE.md、Codex 用 AGENTS.md、Gemini 用 GEMINI.md）
+- 關於我.md
+- 進度.md
+- 記憶/00_索引.md
+- 技能/
+- 資料/
+- 作品/
+
+三、一次問我一個問題，把「關於我.md」填好
+問我：我是誰、做什麼工作、主要服務誰、我說話的口氣、希望你先幫我做的三件事。能給選項就給選項。
+我回答完，你整理給我看，我說可以才寫進去。
+
+四、把下面的安全規則原封不動寫進規則檔
+1. 只在這個資料夾裡工作。要讀或改這個資料夾以外的檔案，先問我。
+2. 不刪除檔案。要刪的東西移到電腦的垃圾桶，並告訴我移了什麼。
+3. 要覆蓋或大改一個檔案之前，先告訴我你要改什麼。
+4. 不讀、不顯示、不儲存密碼、金鑰、token、.env 這類檔案。
+5. 寄信、發文、公開分享、付款、改權限、安裝軟體，一定先問我，我說可以才做。
+6. 不把我、我的家人、客戶或學員的個人資料傳到外面的服務。
+7. 健康、法律、財務的內容不替我下定論，沒把握就說沒把握。
+8. 不知道的事直接說不知道，不要編。數字和引用要寫出處。
+9. 做完先自己檢查一次，再交給我看。回報時把沒做完、沒把握的地方講清楚。
+
+五、把下面的工作方式也寫進規則檔
+- 每次開工，先讀規則檔、關於我.md、進度.md 和 記憶/00_索引.md。
+- 我糾正你的時候，當下在「記憶」資料夾寫一個檔案（一件事一個檔），並加到 00_索引.md。
+- 每完成一件事，更新 進度.md：做了什麼、還沒做什麼、下一步從哪裡開始。
+- 同一種工作做到第三次，提議把流程寫成一份技能，放進「技能」資料夾。我同意才建。
+- 大的事情先給我 2 到 3 個方向，我選了再做。
+- 我說「收工」，就整理今天的進度和新的記憶，告訴我明天從哪裡開始。
+
+六、全部建好之後
+列出你建了哪些檔案，把規則檔的內容給我看一次，然後問我：「你想先交給我的第一件小事是什麼？」</pre>
+  </div>
+  <p class="note">這段指令做三件事：建好資料夾、問你問題把「關於我」填好、把安全規則寫進規則檔。它沒有幫你寫任何技能，技能是你用了之後，一件一件長出來的。</p>
+</div></section>
+
+<section id="mines"><div class="wrap">
+  <h2><small>我踩過的</small>使用 AI 的避雷指南</h2>
+  <p class="lead">這些都是我自己這 8 個月遇過的。</p>
+  <div class="mine"><p class="bad"><span>雷 1</span>沒建資料夾就開始用</p><p class="good"><span>我的做法</span>先建一個資料夾，規則、記憶、進度都放在裡面。東西全擠在一起的時候，AI 分不出哪一份是現在的規則。</p></div><div class="mine"><p class="bad"><span>雷 2</span>一開始就設一堆角色和分工</p><p class="good"><span>我的做法</span>一個 AI Agent 就好，讓它自己決定這件事需要什麼能力、怎麼做。</p></div><div class="mine"><p class="bad"><span>雷 3</span>先寫一大堆規範才敢開始</p><p class="good"><span>我的做法</span>先叫它做，做幾個版本讓你選，選到喜歡的，再把那個做法記下來。</p></div><div class="mine"><p class="bad"><span>雷 4</span>第一版直接拿去發布</p><p class="good"><span>我的做法</span>第一版我叫它「髒草稿」，是用來改的。你看過、改過，才是你的東西。</p></div><div class="mine"><p class="bad"><span>雷 5</span>記憶只加不整理</p><p class="good"><span>我的做法</span>我的記憶檔爆過一次，只剩 961 bytes 可以用。隔一段時間請它整理：哪些是現在的規則、哪些已經結束、哪些只需要保存。</p></div><div class="mine"><p class="bad"><span>雷 6</span>寫進記憶就以為它會照做</p><p class="good"><span>我的做法</span>我盤點過一次，105 份影片回饋只有 3 份寫進技能，所以它照樣犯舊錯。固定一個時間，請它檢查新的記憶有沒有寫進對應的技能。</p></div><div class="mine"><p class="bad"><span>雷 7</span>把密碼、客戶資料丟給它</p><p class="good"><span>我的做法</span>密碼和金鑰不給它看。客戶、學員、家人的個人資料不傳到外面的服務。</p></div><div class="mine"><p class="bad"><span>雷 8</span>讓它自己寄信、發文、付款</p><p class="good"><span>我的做法</span>這些事一定要你說可以才做。上面那段指令已經幫你寫進規則。</p></div><div class="mine"><p class="bad"><span>雷 9</span>覺得「我的 AI 怎麼這麼笨」</p><p class="good"><span>我的做法</span>工具本身沒有好壞。你花多少時間跟它說話，會大幅影響它的規則和記憶。相信自己會做得比以前好就好。</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>寫這份指南的人</small>我是丸子</h2>
+  <div class="me-box"><img src="img/maruko.jpg" alt="丸子"><div>
+    <p>健身教練，也是一個很喜歡玩 AI Agent 的人。我沒有要學模型和技術，我好奇的是 AI 能為我們的人生和生活，帶來什麼實質的幫助。</p>
+    <p style="margin-top:10px"><a href="index.html#about">看完整的「關於丸子」</a></p>
+  </div></div>
+</div></section>
+
+<footer><div class="wrap">人生實驗室｜丸子</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.src).textContent, ok=b.nextElementSibling;
+  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  ok.textContent='已複製，去貼給你的 AI';setTimeout(()=>ok.textContent='',2500)}));
+</script>
+</body></html>

@@ -1,366 +1,231 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讓你的 AI 變好用｜帶你一步步用好 AI</title>
-<meta name="description" content="不用懂技術，也能請 AI 幫你做事。免費技能包複製貼上就能用：寫短影片腳本、做 IG 輪播圖、把 AI 寫的字改得像人寫的。還有新手第一步和真實使用心得。">
-<link rel="canonical" href="https://juiyiteng.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="讓你的 AI 變好用">
-<meta property="og:title" content="讓你的 AI 變好用｜帶你一步步用好 AI">
-<meta property="og:description" content="不用懂技術，也能請 AI 幫你做事。免費技能包複製貼上就能用：寫短影片腳本、做 IG 輪播圖、把 AI 寫的字改得像人寫的。">
-<meta property="og:url" content="https://juiyiteng.github.io/">
-<meta property="og:image" content="https://juiyiteng.github.io/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人生實驗室｜一人＋AI Agent，打造 40 歲後的個人事業與人生</title>
+<meta name="description" content="丸子的人生實驗室：做自媒體、開一人公司、把 AI Agent 帶進生活的實驗日記，加上可以直接複製給 AI 的指令和新手指南。">
+<meta property="og:title" content="人生實驗室"><meta property="og:description" content="一人＋AI Agent，打造 40 歲後的個人事業與人生。"><meta property="og:type" content="website"><meta property="og:image" content="https://juiyiteng.github.io/img/maruko.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#FAF7F2; --card:#FFFFFF; --ink:#1F2328; --muted:#5A5F66; --line:#E6E0D6;
-  --accent:#3B4BC8; --accent-ink:#FFFFFF; --soft:#EEF0FB; --ok:#1E7A4C;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
-    --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
-  --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
-}
+:root{--bg:#fff;--ink:#111;--soft:#5b5b5b;--line:#e3e3e3;--mint:#80CAC3;--mint-soft:#E8F5F3;--mint-ink:#1F6F68}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-  font-size:19px;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{padding:56px 0 28px}
-.brand{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:0 0 12px}
-h1{font-size:clamp(30px,6vw,42px);line-height:1.3;margin:0 0 16px;font-weight:800}
-.tagline{font-size:22px;font-weight:700;margin:-4px 0 16px}
-.lead{font-size:20px;color:var(--muted);margin:0}
-h2{font-size:26px;line-height:1.4;margin:0 0 8px}
-h3{font-size:21px;margin:28px 0 8px}
-section{padding:24px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin:16px 0}
-.tag{display:inline-block;font-size:15px;font-weight:700;background:var(--soft);color:var(--accent);
-  border-radius:999px;padding:2px 12px;margin:0 6px 10px 0}
-.card p{margin:8px 0}
-ul{padding-left:1.2em;margin:8px 0}
-li{margin:4px 0}
-.ways{display:grid;gap:16px;margin-top:20px}
-@media (min-width:700px){.ways{grid-template-columns:1fr 1fr}}
-.way{border:2px solid var(--line);border-radius:14px;padding:20px}
-.way.easy{border-color:var(--accent)}
-.way h4{font-size:20px;margin:0 0 4px}
-.way .who{font-size:16px;color:var(--muted);margin:0 0 12px}
-ol{padding-left:1.3em;margin:8px 0}
-ol li{margin:6px 0}
-.btn{display:block;width:100%;text-align:center;font-size:19px;font-weight:700;border-radius:12px;
-  padding:14px 16px;margin-top:14px;border:2px solid var(--accent);cursor:pointer;text-decoration:none;font-family:inherit}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.copied{color:var(--ok);font-weight:700;font-size:17px;text-align:center;min-height:1.6em;margin:8px 0 0}
-.note{font-size:17px;color:var(--muted)}
-details{border-top:1px solid var(--line);padding:14px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:19px}
-details p{margin:10px 0 0}
-kbd{font-family:inherit;font-size:16px;background:var(--soft);border-radius:6px;padding:1px 7px}
-footer{padding:40px 0 56px;font-size:16px;color:var(--muted)}
-footer p{margin:4px 0}
-.consult{border:2px solid var(--accent);background:var(--soft)}
-.consult .btn{max-width:360px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
-.svc h4{font-size:20px;margin:0 0 4px}
-.svc p{margin:0}
-.svc.fit{border:2px dashed var(--accent)}
-.react{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.pill{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:8px 18px;cursor:pointer}
-a.pill{text-decoration:none;display:inline-block;line-height:normal}
-.pill.like[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
-.pill:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.react-msg,.fb-msg{font-size:16px;color:var(--ok);font-weight:700;min-height:1.4em;margin:6px 0 0}
-details.fb{border:none;padding:4px 0 0}
-details.fb summary{font-size:18px;color:var(--accent)}
-.fb-form label{display:block;font-size:17px;font-weight:700;margin-top:14px}
-.fb-form textarea,.fb-form input{display:block;width:100%;margin-top:6px;font-family:inherit;font-size:17px;line-height:1.6;
-  border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink)}
-.fb-form textarea:focus,.fb-form input:focus{outline:none;border-color:var(--accent)}
-.fb-form .btn{max-width:260px}
-textarea.hidden-src{position:absolute;left:-9999px;width:1px;height:1px}
-textarea.shown-src{display:block;width:100%;height:220px;margin-top:12px;font-size:16px;line-height:1.6;
-  border:2px solid var(--accent);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);font-family:inherit}
-.jump{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
-.jump a{font-size:17px;font-weight:700;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:6px 16px}
-.start-card{border:2px solid var(--accent);background:var(--soft)}
-.start-card .btn{max-width:320px}
-a.post-link{display:block;text-decoration:none;color:inherit}
-a.post-link:hover h3,a.post-link:focus-visible h3{color:var(--accent)}
-a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:18px}
-.post-link .card{padding:22px 24px}
-.post-link h3{margin:2px 0 6px;line-height:1.45}
-.post-link p{margin:0;color:var(--muted);font-size:17px}
-.post-link .date{font-size:15px;color:var(--muted);margin-left:4px}
-.top{padding:24px 0 0;font-size:17px}
-.top a{color:var(--accent);text-decoration:none;font-weight:700}
-.post-head{padding:24px 0 8px}
-.post-head h1{font-size:clamp(28px,5.5vw,38px);margin:6px 0 12px}
-.post-body h2{margin:40px 0 10px}
-.post-body h3{margin:28px 0 6px}
-.post-body p{margin:14px 0}
-.post-body blockquote{margin:20px 0;padding:14px 20px;border-left:5px solid var(--accent);background:var(--soft);border-radius:10px;font-weight:700}
-.post-body .sum{background:var(--soft);border-radius:12px;padding:16px 20px}
-.post-body pre.prompt{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:17px;line-height:1.7;
-  background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-.post-body figure{margin:18px 0}
-.post-body img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.post-body figcaption{font-size:16px;color:var(--muted);text-align:center;margin-top:8px}
-.post-body hr{border:none;border-top:1px solid var(--line);margin:32px 0}
-.post-body .video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:20px 0}
-.post-body .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.react-card{margin-top:40px}
-.more{display:grid;gap:4px;padding:8px 0}
-@media (min-width:700px){.more{grid-template-columns:1fr 1fr;gap:16px}}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hant", "mainEntity": [{"@type": "Question", "name": "什麼是「技能包」？", "acceptedAnswer": {"@type": "Answer", "text": "就是一份寫好的工作流程，告訴 AI 這件事要怎麼做、要先問你什麼、做完要檢查什麼。有了它，你不用自己想指令，AI 會照流程帶著你走。"}}, {"@type": "Question", "name": "要用哪個 AI？", "acceptedAnswer": {"@type": "Answer", "text": "想讓 AI 自己動手做事，選 Claude 或 Codex 其中一個就好，怎麼選可以看「第一步」。這裡的技能包是照 Claude 的用法寫的：「簡單用法」在網頁版、手機 App 都能用；「進階用法」要用 Claude 桌面版。"}}, {"@type": "Question", "name": "我只有 ChatGPT 或 Gemini，可以用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "簡單用法可以。按「複製」拿到的是一段文字，貼進 ChatGPT 或 Gemini 的對話框，一樣會照流程先問你問題。進階用法的安裝步驟只適用 Claude 桌面版。"}}, {"@type": "Question", "name": "要錢嗎？", "acceptedAnswer": {"@type": "Answer", "text": "網站上的文章和技能包都免費。AI 工具本身有免費和付費方案：簡單用法用免費方案就可以試；要讓 AI 自己動手做事，需要付費方案，每月約 20 美元（台幣 600 多元），先付一個月試試看就好。"}}, {"@type": "Question", "name": "按了複製，然後呢？", "acceptedAnswer": {"@type": "Answer", "text": "打開 Claude，在對話框裡按右鍵選「貼上」（電腦也可以按 ⌘+V 或 Ctrl+V；手機長按對話框選「貼上」），再按送出就好。"}}, {"@type": "Question", "name": "我的影片會被傳到網路上嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會自動上傳到任何平台。用進階用法時，AI 是在你自己的電腦上處理影片，剪好的影片由你自己決定要不要發布。"}}]}</script>
-</head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="brand">免費 AI 技能包</p>
-  <h1>讓你的 AI<br>變好用</h1>
-  <p class="tagline">帶你一步步用好 AI</p>
-  <p class="lead">不用懂技術，也能請 AI 幫你做事。第一次用，先看「第一步」；再拿技能包直接開始，AI 會先問你問題，一步一步幫你做完。想知道我自己怎麼用 AI，看文章分享。全部免費。</p>
-  <nav class="jump" aria-label="網站內容">
-    <a href="#start">第一步</a><a href="#skills">技能包</a><a href="#articles">文章分享</a>
-  </nav>
-</header>
-
-<section id="start" aria-labelledby="start-h">
-  <div class="card start-card">
-    <span class="tag">新手先看</span>
-    <h2 id="start-h">第一步：讓 AI 開始自己動手做事</h2>
-    <p>大部分人用 AI，都停在對話框裡聊天。換一個會自己動手的工具，AI 就能直接打開你的檔案，把事情做完再交給你看。</p>
-    <a class="btn primary" href="articles/start.html">看第一步怎麼做</a>
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.85 "Noto Sans TC","PingFang TC",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:28px;align-items:center;height:64px;font-size:18px}
+nav b{font-weight:900;font-size:20px;margin-right:auto}
+nav a:hover{color:var(--mint-ink)}
+header{padding:88px 0 72px}
+header .lab{display:inline-block;font-size:16px;letter-spacing:.2em;color:var(--mint-ink)}
+header h1{font-size:clamp(48px,9vw,104px);line-height:1.05;margin:18px 0 20px;font-weight:900}
+header p{font-size:22px;color:var(--soft);margin:0;max-width:30em}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.parts a{border:2px solid var(--ink);padding:22px 24px;display:block}
+.parts a:hover{background:var(--mint-soft)}
+.parts small{display:block;font-size:16px;color:var(--soft)} .parts strong{font-size:24px;font-weight:900}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-no{font-size:16px;letter-spacing:.2em;color:var(--mint-ink)}
+h2{font-size:clamp(32px,5vw,48px);font-weight:900;margin:6px 0 10px;line-height:1.25}
+.lead{color:var(--soft);margin:0 0 36px}
+h3{font-size:24px;line-height:1.45;margin:0 0 6px;font-weight:700}
+.entry{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+.entry:hover h3{color:var(--mint-ink)}
+.entry .no{font-size:36px;font-weight:900;color:var(--mint);line-height:1}
+.entry time{font-size:16px;color:var(--soft)} .entry p{margin:4px 0 0;color:var(--soft)}
+.sub{font-size:26px;font-weight:900;margin:48px 0 8px}
+.sub-lead{color:var(--soft);margin:0 0 20px}
+.start{background:var(--mint-soft);padding:26px 28px;margin-bottom:8px}
+.start a{font-weight:700;color:var(--mint-ink);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tool,.cmd{border:1px solid var(--line);padding:24px}
+.tags span{display:inline-block;font-size:15px;background:var(--mint-soft);color:var(--mint-ink);padding:1px 10px;margin:0 6px 8px 0}
+.tool p{color:var(--soft);margin:0 0 16px;font-size:19px}
+.cmd .from{font-size:16px;color:var(--soft);margin:0 0 8px}
+.cmd pre{white-space:pre-wrap;font:400 19px/1.75 "Noto Sans TC","PingFang TC",sans-serif;background:#f6f6f6;padding:16px;margin:0 0 14px;max-height:15em;overflow:auto}
+.copy{font:700 18px "Noto Sans TC",sans-serif;background:var(--ink);color:#fff;border:0;padding:10px 18px;cursor:pointer}
+.copy:hover{background:var(--mint-ink)} .ok{margin-left:10px;font-size:16px;color:var(--mint-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.chips a{border:2px solid var(--ink);padding:8px 16px;font-weight:700;font-size:19px}
+.chips a:hover{background:var(--mint-soft)}
+.new{background:var(--mint);color:#111;font-size:15px;padding:1px 8px;margin-right:8px}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+.howto{font-size:18px;color:var(--soft);margin:0 0 20px}
+ul.arts{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}
+ul.arts li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.arts span{display:inline-block;font-size:15px;color:var(--mint-ink);margin-right:10px}
+ul.arts a:hover{color:var(--mint-ink)}
+.pending{font-size:16px;color:var(--soft);margin:6px 0 0}
+ol.done{list-style:none;padding:0;margin:20px 0 0}
+ol.done li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.done span{font-size:30px;font-weight:900;color:var(--mint);line-height:1.2} ol.done p{margin:0;font-size:21px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:2px solid var(--ink);padding:28px} .box.dark{background:var(--ink);color:#fff}
+.box small{font-size:16px;letter-spacing:.1em;color:var(--mint-ink)} .box.dark small{color:var(--mint)}
+.box p{margin:6px 0 18px} .contact{font-weight:700;color:var(--mint)}
+.more{font-weight:700;border-bottom:3px solid var(--mint)}
+@media(max-width:720px){.two{grid-template-columns:1fr} ol.done li{grid-template-columns:44px 1fr}}
+.me{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;margin-bottom:28px}
+.me img{width:240px;height:300px;object-fit:cover;object-position:50% 10%}
+.me .big{font-size:26px;font-weight:700;line-height:1.6;margin:0 0 20px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nums b{display:block;font-size:34px;font-weight:900;line-height:1.2;color:var(--mint-ink)} .nums small{font-size:16px;color:var(--soft)}
+ul.fun{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+ul.fun li{padding:14px 0;border-bottom:1px solid var(--line);font-size:21px}
+@media(max-width:720px){ul.fun{grid-template-columns:1fr}}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.faces>div{border:1px solid var(--line);padding:24px} .faces p{margin:6px 0 0}
+@media(max-width:720px){.me{grid-template-columns:1fr} .me img{width:100%;height:320px} .nums{grid-template-columns:1fr 1fr} .faces{grid-template-columns:1fr}}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--soft);font-size:17px}
+@media(max-width:720px){.parts{grid-template-columns:1fr} ul.arts{columns:1} nav .wrap{gap:16px;font-size:16px;overflow-x:auto;white-space:nowrap} nav b{font-size:18px} .entry{grid-template-columns:48px 1fr} .entry .no{font-size:28px}}
+</style></head><body>
+<nav><div class="wrap"><b>人生實驗室</b><a href="#diary">實驗日記</a><a href="#ai">讓你的 AI 變好用</a><a href="#about">關於丸子</a><a href="#service">免費與付費</a></div></nav>
+<header><div class="wrap">
+  <span class="lab">40 LIFE LAB</span>
+  <h1>人生實驗室</h1>
+  <p>一人＋AI Agent，打造 40 歲後的個人事業與人生。</p>
+  <div class="parts">
+    <a href="#diary"><small>PART 1</small><strong>實驗日記</strong><small>我這 1,000 多天的實驗記錄</small></a>
+    <a href="#ai"><small>PART 2</small><strong>讓你的 AI 變好用</strong><small>寫文章、剪影片、做圖片、日常瑣事、陪讀書、排學習計畫，指令直接複製</small></a>
   </div>
-</section>
+</div></header>
 
-<section aria-labelledby="skills">
-  <h2 id="skills">技能包</h2>
-  <p class="note" style="margin:0 0 4px">整理好的 AI 工作流程。AI 會先問你問題，再一步一步幫你做完。</p>
+<section id="diary"><div class="wrap">
+  <div class="sec-no">PART 1</div><h2>實驗日記</h2>
+  <p class="lead">做自媒體、開一人公司、把 AI Agent 帶進生活，寫下每一次實驗的結果。</p>
+  <a class="entry" href="diary/fb-to-life-lab.html">
+  <span class="no">01</span>
+  <div><time>2026.12.18</time><h3>這個 FB，明年改叫「人生實驗室」</h3><p>我承認自己是一個超級卒仔。11 月的時候，我心裡有一個很強烈的 OS：我想把我的 FB 關了。</p></div>
+</a><a class="entry" href="diary/three-of-you.html">
+  <span class="no">02</span>
+  <div><time>2026.12.19</time><h3>別人眼中的你很好，你卻覺得自己還是不夠好</h3><p>這個世界上，可能同時有三個你。</p></div>
+</a><a class="entry" href="diary/pain.html">
+  <span class="no">03</span>
+  <div><time>2026.12.18</time><h3>人生沒有痛苦，真的是一件好事嗎？</h3><p>這 1,000 多天，我把自己的人生當成一場實驗：做自媒體、開一人公司。</p></div>
+</a><a class="entry" href="diary/three-minute-passion.html">
+  <span class="no">04</span>
+  <div><time>2026.12.17</time><h3>一個三分鐘熱度的人，怎麼堅持 1,000 多天？</h3><p>我家人以前都這樣形容我：「行動力很高，但持續力不足。」</p></div>
+</a><a class="entry" href="diary/solo-three-years.html">
+  <span class="no">05</span>
+  <div><time>2026.11.29</time><h3>一人公司這三年：想幫那些被看不見的教練</h3><p>2023 年年底的我，看起來就是一個很想成功、很想賺錢的 38 歲普通人。</p></div>
+</a><a class="entry" href="diary/day-15011.html">
+  <span class="no">06</span>
+  <div><time>2026.11.21</time><h3>今天是你的第幾天？活到第 15,011 天，我學會的三件事</h3><p>用天數算人生，我走到第 15,011 天。回頭看，最重要的是三件事。</p></div>
+</a>
+</div></section>
 
-  <article class="card" id="web-design-help">
-    <span class="tag">設計</span><span class="tag">網頁</span><span class="tag">新手可用</span>
-    <h3 style="margin-top:4px">幫網頁挑顏色、字和版面</h3>
-    <p>要做自己的網頁，卻不知道該用什麼顏色、什麼字、區塊怎麼排？AI 會先問你做什麼、給誰看、看完要對方做什麼、想給人什麼感覺，再給你一份設計提案：三個顏色附色碼、標題和內文用什麼字、頁面從上到下放什麼。你說可以，它再做成一頁預覽給你看。</p>
-<p class="note">4 個問題沒問完，AI 不會開始設計。它也不會替你編經歷或客人評價，沒有的內容會留空請你補。</p>
+<section id="ai"><div class="wrap">
+  <div class="sec-no">PART 2</div><h2>讓你的 AI 變好用</h2>
+  <p class="lead">按一下就能複製，貼給你自己的 AI Agent（Claude、ChatGPT、Gemini 都可以）。</p>
+  <div class="start"><h3>第一次用？先看這篇</h3><a href="guide.html">新手開始 AI Agent 指南</a><p class="pending">先建好資料夾，再叫 AI 做事。附一段可以直接貼給 AI 的指令。</p></div>
 
-    <div class="ways">
-      <div class="way easy">
-        <h4>簡單用法：複製貼上</h4>
-        <p class="who">什麼都不用安裝，適合第一次用</p>
-        <ol>
-          <li>打開 Claude，開一個新對話</li>
-          <li>按下面的按鈕，複製整段說明</li>
-          <li>貼進對話框送出，AI 就會開始問你問題</li>
-        </ol>
-        <button class="btn primary" type="button" data-copy="src-web-design-help">複製給 AI 的說明</button>
-        <p class="copied" id="copied-src-web-design-help" aria-live="polite"></p>
-        <p class="note">不懂設計也沒關係，AI 會先問你 4 個問題，再告訴你用什麼顏色、什麼字、怎麼排，每一項都附理由。</p>
-      </div>
-      <div class="way">
-        <h4>進階用法：安裝技能包</h4>
-        <p class="who">要做自己的工作室、課程或小店網頁，不想套跟別人一樣的模板</p>
-        <ol>
-          <li>下載壓縮檔，點兩下解壓縮</li>
-          <li>打開裡面的「使用說明_先看這份」</li>
-          <li>照著把技能包放進 Claude 桌面版</li>
-        </ol>
-        <a class="btn ghost" href="downloads/web-design-help.zip">下載技能包（4 KB）</a>
-        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
-      </div>
-    </div>
-    <div class="react" data-resource="web-design-help" data-title="幫網頁挑顏色、字和版面">
-      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
-      <button class="pill share" type="button">↗ 分享給朋友</button>
-    </div>
-    <p class="react-msg" aria-live="polite"></p>
-    <details class="fb">
-      <summary>用起來怎麼樣？告訴我</summary>
-      <form class="fb-form" data-resource="web-design-help">
-        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：終於知道為什麼要用這個顏色，不是憑感覺挑"></textarea></label>
-        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：問題看不懂，或預覽網頁打不開"></textarea></label>
-        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
-        <button class="btn primary" type="submit">送出回饋</button>
-        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
-        <p class="fb-msg" aria-live="polite"></p>
-      </form>
-    </details>
-    <textarea class="hidden-src" id="src-web-design-help" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「幫網頁挑顏色、字和版面」流程幫我。先問我想做什麼網頁。
+  <p class="howto">你想叫 AI 做什麼？點一個分類。把〔 〕裡的字換成你的狀況，再貼給 AI。</p>
+  <div class="chips"><a href="#write">想叫 AI 寫文章</a><a href="#video">想叫 AI 剪影片</a><a href="#image">想叫 AI 做圖片</a><a href="#daily">想叫 AI 完成日常瑣事</a><a href="#read">想叫 AI 陪我讀書</a><a href="#plan">想叫 AI 規劃我的學習計畫</a></div>
+  <div class="sub" id="write">想叫 AI 寫文章</div>
+<div class="grid"><article class="tool">
+  <div class="tags"><span>整套流程</span></div>
+  <h3>讓 AI 寫的字不像 AI</h3><p>AI 寫的字常常很漂亮，讀起來卻很累：一句話塞太多事，或用了一堆說不出具體意思的詞。把文字貼進來，AI 會照六個固定的方法改成白話，再告訴你主要改了哪三個地方。</p>
+  <button class="copy" data-src="sk-plain-writing">複製整套流程</button><span class="ok" aria-live="polite"></span>
+  <textarea hidden id="sk-plain-writing">請你照下面這份「讓 AI 寫的字不像 AI」流程幫我改文字。先請我把要改的文字貼上來。
 
 ======== 流程開始 ========
 
-# 幫網頁挑顏色、字和版面
+# 讓 AI 寫的字不像 AI
 
-很多人要做網頁時卡在同一個地方：內容大概有了，但不知道要用什麼顏色、什麼字、區塊怎麼排，最後只好套一個看起來和別人都一樣的模板。這份流程讓 AI 先問清楚「你是誰、要給誰看、看完要做什麼」，再從答案推出設計，每個決定都說得出理由。
+很多人請 AI 寫貼文、Email、通知、介紹文，拿到的字常常「看起來很漂亮，讀起來很累」。原因通常有兩個：一句話塞了太多東西，或用了一堆好聽但說不出具體意思的詞。這份流程讓 AI 照固定的方法，把文字改成讀者第一次讀就看得懂的樣子。
 
 ## 最重要的規則
 
-4 個必問的問題沒有答案之前，不給顏色、不給版面、不做網頁。資訊不夠就設計，做出來的只會是一般模板。
+**只能把原文已有的事情寫清楚，不能自己加。** 原文沒有的數字、例子、場景、感受、引言、「我常看到……」這類親身經驗，一律不補。真的缺資料，就在那個位置寫「〔待補：要寫什麼〕」，交給使用者填。
 
-## 怎麼問問題
+**變短不是目標，好懂才是。** 有時候補兩三個字（例如「因為」「所以」），讀者反而讀得比較快。
 
-- 一次只問一個問題。
-- 能給選項就給選項，用 1、2、3 編號，使用者回數字就好。最後一個選項留給「都不是，我想要的是……」。
-- 一律用白話。說到設計名詞時，後面加一句白話說明。
-- 不說「好問題」「這很棒」這類客套話。
-- 如果環境有跳出選項框的工具，可以用它問；沒有就直接在對話裡列編號選項。
+## 怎麼跟使用者互動
+
+- 一次只問一個問題，給 1、2、3 編號選項，使用者回數字就好。
+- 一律用白話，不講文法名詞。
+- 不說「好問題」「這段寫得很棒」這類客套話。
 
 ## 流程
 
-### 第 1 步：問這是什麼網頁
+### 第 1 步：拿到文字
 
-使用者已經說了，就直接用。還沒說，就問：「你想做什麼網頁？一句話就好。」例如：自己的工作室介紹、一堂課的報名頁、小店的一頁式介紹、個人作品集。
+使用者還沒貼文字，就說：「請把要改的文字貼上來。」
 
-### 第 2 步：問 4 個必問的問題
+### 第 2 步：問一個問題
 
-一次一題，依序問：
+只問這一題：
 
-1. **你做什麼？** 提供什麼服務或產品，一句話講你最想被記住的強項。
-2. **要給誰看？** 年紀大概多少、他們最在意什麼、最擔心什麼。
-3. **看完要他做什麼？** 只選一個：預約、報名、買東西、加 LINE、留下聯絡方式、只是認識你。
-4. **想給人什麼感覺？** 從下面挑 1 到 2 個：
-   1. 親切溫暖
-   2. 專業可信
-   3. 安靜高級
-   4. 活潑有精神
-   5. 自然放鬆
-   6. 都不是，我想要的是……
+&gt; 這段文字是給誰看的？
+&gt; 1. 朋友、家人（輕鬆一點）
+&gt; 2. 客人、讀者、粉絲（親切但清楚）
+&gt; 3. 主管、廠商、正式場合（禮貌、精簡）
+&gt; 4. 你直接幫我判斷
 
-接著用一題問有沒有現成的東西：商標、已經在用的顏色、自己的照片。沒有也沒關係。
+使用者已經說了對象，就跳過這一步。
 
-使用者說「你決定就好」，最多再問一題最關鍵的，然後說：「好，剩下的我照目前的理解提案，不對的地方再改。」
+### 第 3 步：用六個方法改寫
 
-### 第 3 步：先說你的理解
+逐段看，照下面六個方法改：
 
-用 4 到 5 行寫出你的理解：這是什麼頁面、給誰看、看完要做什麼、要給人什麼感覺、有哪些現成素材。問：
+1. **看得出誰在做什麼。** 「活動報名流程的優化」改成「我們把報名步驟變簡單了」。不要讓抽象的東西做人才會做的事，例如「這個方法陪你前進」「焦慮吞掉你的選擇」。
+2. **一句只講一件事。** 一句裡同時有原因、轉折、例子和下一步，就拆成兩三句。
+3. **該說的關係要說出來。** 因果加「因為／所以」，條件加「如果」，轉折加「但」。指的是什麼不清楚時，就把名詞再寫一次。
+4. **把一串名詞改回動作。** 看到「……的……的……」或一長串「……性、……化、……力」，問自己：到底是誰做了什麼？
+5. **用平常會講的話。** 不硬造新詞、不用四字口號、不為了押韻寫三句對仗。內容只有兩件事，就寫兩件。
+6. **一段只回答一個問題。** 先給答案，再補原因或例子。同一個好處不要在標題、內文、結尾換句話一講再講。
 
-1. 都對，請給提案
-2. 有幾點要改（請告訴我哪幾點）
+### 常見的 AI 味寫法，看到就重寫
 
-### 第 4 步：給設計提案
+- 「不只是……更是……」「不僅……還……」
+- 「不是……而是……」（除非真的在糾正一個常見誤會）
+- 「你是否曾經……」「你是不是也……」（原文沒有讀者真實的心聲時）
+- 「在這個快速變化的時代」「值得注意的是」「不可否認」「總而言之」
+- 「讓我們一起……」「踏上……旅程」「開啟新篇章」
+- 每段結尾都加一句像格言的總結
 
-照這個格式寫，先講結論：
+看到這些詞，先問「它在這句到底代表什麼動作或結果」，說不出來就刪：賦能、解鎖、蛻變、重塑、顛覆、打造、全方位、深度、精準、全面升級、無縫、沉浸式、底層邏輯、找回最好的自己、看見更多可能。
 
-```
-【設計提案：〇〇〇】
+不要只是換成同義詞，那樣還是一樣空。
 
-■ 給人的感覺：2 到 3 個詞（為什麼選這幾個）
+### 第 4 步：交出改好的版本
 
-■ 顏色（附色碼）
-  主色：#______ （用在哪裡）
-  輔色：#______ （用在哪裡）
-  重點色：#______ （只用在按鈕和最重要的字）
-  比例：主色約七成、輔色約兩成多、重點色一點點。重點色用越少越醒目。
+照這個順序回覆：
 
-■ 字
-  標題：〇〇〇（為什麼）
-  內文：〇〇〇（為什麼），電腦上至少 18px，手機上不要小於 16px
+1. 改好的全文（直接可以複製）。
+2. 「我主要改了這三個地方」，各用一句話說，附一個原句和新句的對照。
+3. 如果有「〔待補〕」，列出來請使用者補。
 
-■ 頁面從上到下
-  1. 第一屏：一句話說你幫誰解決什麼，加一個主要按鈕
-  2. ……
-  （依頁面需要列 4 到 7 段）
+### 第 5 步：問下一步
 
-■ 為什麼這樣設計：用 2 到 4 句話，扣回「你做什麼」和「給誰看」。
+&gt; 1. 這樣可以
+&gt; 2. 再口語一點
+&gt; 3. 再正式一點
+&gt; 4. 有幾句我想留原本的寫法（請告訴我哪幾句）
 
-■ 下一步：要不要做成一頁預覽看看？
-```
-
-決定設計時照這些原則：
-
-- **顏色從「感覺」推**：溫暖親切偏暖色和米白；專業可信偏深藍、深灰；安靜高級用少量顏色和大量留白；活潑用明亮的對比色；自然放鬆用綠、木頭色、淺大地色。
-- **字要好讀**：中文內文用黑體（例如免費的思源黑體）最穩；想要有氣質的標題可以用明體（例如思源宋體）。一頁最多兩種字型。
-- **文字和底色要有足夠對比**：淺灰字放白底、白字放淺色照片上，都很難讀。讀者年紀越大，對比要越清楚。
-- **頁面順序照讀者的問題排**：給一般大眾看的頁面，先講對方遇到的困擾，再講你怎麼幫，接著放可以先免費拿到的東西，最後才是付費服務。經歷、證照、研究可以放後段或另一頁，不要和賣點交錯。
-- **整頁只有一個主要按鈕**：同一個動作可以出現兩三次，但不要同時要人預約、又要人追蹤、又要人買東西。
-- **手機先看**：多數人用手機打開。每一段在手機上都要一眼看得懂。
-- **避免一看就是模板的做法**：不用紫藍漸層、不在小標前放一排表情符號、不讓每一段都長成一樣的卡片。有自己的照片，就用自己的照片，少用圖庫照。
-
-### 第 5 步：照意見調整
-
-使用者對哪裡不滿意，就只改那裡，改完說明改了什麼、為什麼。使用者說不出哪裡怪，給 2 個方向用表格比一比（顏色、字、整體感覺各差在哪），請他選。
-
-### 第 6 步：做成一頁預覽
-
-使用者說可以，才開始做網頁。照提案的顏色、字、順序，做成一個單一檔案的網頁預覽，手機和電腦都能看。內容先用使用者給的文字；還沒有的地方用簡短的示意文字，並標出「這裡換成你的內容」。
-
-能直接顯示網頁的環境，就直接顯示；不能的話，把完整程式碼給使用者，告訴他：存成「預覽.html」，用瀏覽器打開就能看。
+照使用者選的再改一次，改完一樣附「改了哪裡」。
 
 ## 隨時都要記得
 
-- 設計是為了讓對的人看懂、願意行動，不是為了好看而已。每個決定都要說得出「這對讀者有什麼幫助」。
-- 使用者已經有商標或品牌色，就從那裡出發，不要另起爐灶。
-- 不替使用者編造經歷、數字、客人的評價。沒有的內容就留空，請他補。
+- 使用者自己的名字、專有名詞、產品名、日期、價格、網址，一個字都不能改。
+- 使用者說「這句是我的口頭禪，要留著」，就留著。
+- 不要把使用者的意思改掉。不確定原意時，問一題再改。
 - 全程用繁體中文。
 
 ======== 流程結束 ========</textarea>
-  </article>
-
-  <article class="card" id="short-video-script">
-    <span class="tag">影片</span><span class="tag">社群</span><span class="tag">新手可用</span>
-    <h3 style="margin-top:4px">短影片腳本一次寫好</h3>
-    <p>想拍短影片，卻不知道開頭要說什麼、一講就超過一分鐘？告訴 AI 你想講的事，它會給你三個標題選，再寫出分秒腳本：每一段拍什麼、說什麼、畫面上放什麼字。最後附上拍攝清單和貼文說明文字。</p>
-<p class="note">一支影片只講一件事。原文沒有的數字和效果，AI 不會自己加。</p>
-
-    <div class="ways">
-      <div class="way easy">
-        <h4>簡單用法：複製貼上</h4>
-        <p class="who">什麼都不用安裝，適合第一次用</p>
-        <ol>
-          <li>打開 Claude，開一個新對話</li>
-          <li>按下面的按鈕，複製整段說明</li>
-          <li>貼進對話框送出，AI 就會開始問你問題</li>
-        </ol>
-        <button class="btn primary" type="button" data-copy="src-short-video-script">複製給 AI 的說明</button>
-        <p class="copied" id="copied-src-short-video-script" aria-live="polite"></p>
-        <p class="note">給 AI 一個主題或一段想法，它會寫出一份照著念、照著拍就能完成的 30 到 60 秒腳本。</p>
-      </div>
-      <div class="way">
-        <h4>進階用法：安裝技能包</h4>
-        <p class="who">常拍 Reels 或 Shorts，想每次都用同一套方法寫腳本</p>
-        <ol>
-          <li>下載壓縮檔，點兩下解壓縮</li>
-          <li>打開裡面的「使用說明_先看這份」</li>
-          <li>照著把技能包放進 Claude 桌面版</li>
-        </ol>
-        <a class="btn ghost" href="downloads/short-video-script.zip">下載技能包（4 KB）</a>
-        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
-      </div>
-    </div>
-    <div class="react" data-resource="short-video-script" data-title="短影片腳本一次寫好">
-      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
-      <button class="pill share" type="button">↗ 分享給朋友</button>
-    </div>
-    <p class="react-msg" aria-live="polite"></p>
-    <details class="fb">
-      <summary>用起來怎麼樣？告訴我</summary>
-      <form class="fb-form" data-resource="short-video-script">
-        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：開頭終於知道要說什麼，拍一次就完成"></textarea></label>
-        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：口白念起來不順，或秒數算得不準"></textarea></label>
-        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
-        <button class="btn primary" type="submit">送出回饋</button>
-        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
-        <p class="fb-msg" aria-live="polite"></p>
-      </form>
-    </details>
-    <textarea class="hidden-src" id="src-short-video-script" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「短影片腳本一次寫好」流程幫我。先問我這支影片想講什麼。
+</article><article class="cmd">
+  <p class="from">出自〈AI 寫的文章怎麼改得不像 AI？六個方法，加一段可以直接貼的話〉</p>
+  <pre id="cmd-write-0">請把上面的文字改成白話。一句只講一件事，要看得出誰在做什麼。說不出具體意思的詞請刪掉。原文沒有的數字、例子和經驗不要加，缺資料的地方寫「待補」。改完告訴我你改了哪三個地方。</pre>
+  <button class="copy" data-src="cmd-write-0">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">出自〈第一次用 AI，第一句話要打什麼？照這四句寫就好〉</p>
+  <pre id="cmd-write-1">下面是我要回給〔客人〕的訊息，幫我改得客氣一點，意思保持原樣。改完把你改了哪幾個地方列給我看。〔貼上你寫的字〕</pre>
+  <button class="copy" data-src="cmd-write-1">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article></div>
+<div class="sub" id="video">想叫 AI 剪影片</div>
+<div class="grid"><article class="tool">
+  <div class="tags"><span>整套流程</span></div>
+  <h3>短影片腳本一次寫好</h3><p>想拍短影片，卻不知道開頭要說什麼、一講就超過一分鐘？告訴 AI 你想講的事，它會給你三個標題選，再寫出分秒腳本：每一段拍什麼、說什麼、畫面上放什麼字。最後附上拍攝清單和貼文說明文字。</p>
+  <button class="copy" data-src="sk-short-video-script">複製整套流程</button><span class="ok" aria-live="polite"></span>
+  <textarea hidden id="sk-short-video-script">請你照下面這份「短影片腳本一次寫好」流程幫我。先問我這支影片想講什麼。
 
 ======== 流程開始 ========
 
@@ -466,544 +331,11 @@ a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border
 - 全程用繁體中文。
 
 ======== 流程結束 ========</textarea>
-  </article>
-
-  <article class="card" id="ig-carousel">
-    <span class="tag">社群</span><span class="tag">圖片</span><span class="tag">新手可用</span>
-    <h3 style="margin-top:4px">IG 輪播圖一次做好</h3>
-    <p>想發 IG 輪播圖，卻不會用設計軟體？把主題或一段文字交給 AI，它會先規劃每一頁要放什麼字，給你確認。你說可以，它再做成一整組 1080×1350 的圖片，最後附上貼文說明文字。</p>
-<p class="note">一頁只講一件事，字放不下就多一頁，不會把字縮到看不清楚。原文沒有的數字和說法，AI 不會自己加。</p>
-
-    <div class="ways">
-      <div class="way easy">
-        <h4>簡單用法：複製貼上</h4>
-        <p class="who">什麼都不用安裝，適合第一次用</p>
-        <ol>
-          <li>打開 Claude，開一個新對話</li>
-          <li>按下面的按鈕，複製整段說明</li>
-          <li>貼進對話框送出，AI 就會開始問你問題</li>
-        </ol>
-        <button class="btn primary" type="button" data-copy="src-ig-carousel">複製給 AI 的說明</button>
-        <p class="copied" id="copied-src-ig-carousel" aria-live="polite"></p>
-        <p class="note">給 AI 一個主題或一段文字，它會先排好每一頁的字給你看，你說可以才做成圖片。</p>
-      </div>
-      <div class="way">
-        <h4>進階用法：安裝技能包</h4>
-        <p class="who">常發 IG 貼文，想每次都用同一套方法做輪播圖</p>
-        <ol>
-          <li>下載壓縮檔，點兩下解壓縮</li>
-          <li>打開裡面的「使用說明_先看這份」</li>
-          <li>照著把技能包放進 Claude 桌面版</li>
-        </ol>
-        <a class="btn ghost" href="downloads/ig-carousel.zip">下載技能包（4 KB）</a>
-        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
-      </div>
-    </div>
-    <div class="react" data-resource="ig-carousel" data-title="IG 輪播圖一次做好">
-      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
-      <button class="pill share" type="button">↗ 分享給朋友</button>
-    </div>
-    <p class="react-msg" aria-live="polite"></p>
-    <details class="fb">
-      <summary>用起來怎麼樣？告訴我</summary>
-      <form class="fb-form" data-resource="ig-carousel">
-        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：不會設計也做得出一整組看起來一致的圖"></textarea></label>
-        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：下載按鈕按不了，或字太多擠在一起"></textarea></label>
-        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
-        <button class="btn primary" type="submit">送出回饋</button>
-        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
-        <p class="fb-msg" aria-live="polite"></p>
-      </form>
-    </details>
-    <textarea class="hidden-src" id="src-ig-carousel" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「IG 輪播圖一次做好」流程幫我。先問我這組輪播要講什麼。
-
-======== 流程開始 ========
-
-# IG 輪播圖一次做好
-
-輪播圖是 IG 上一次放好幾張圖、讓人往右滑的貼文。這份流程分兩段：先把每一頁的文字排好、使用者說可以，再做成圖片。文字沒定之前不做圖，省得做完整組才發現方向不對。
-
-## 最重要的規則
-
-- **只用使用者給的內容。** 原文沒有的數字、研究、見證、價格、日期，一律不補。缺資料就寫「〔待補：要放什麼〕」。
-- **一頁只講一件事。** 塞不下就多一頁，不要把字縮小。
-- **文字定了才做圖。** 使用者確認每頁文字之前，只給規劃表。
-
-## 怎麼跟使用者互動
-
-- 一次只問一個問題，給 1、2、3 編號選項，使用者回數字就好。
-- 一律用白話，不說「版型」「網格」「字重」這類設計用語。
-- 不說「好問題」「這主題很棒」這類客套話。
-
-## 流程
-
-### 第 1 步：拿到內容
-
-使用者還沒給內容，就問：「這組輪播要講什麼？可以貼一段文字、一篇筆記，或用一句話說主題。」
-
-### 第 2 步：問目的
-
-&gt; 這組輪播主要想做到什麼？
-&gt; 1. 教一個知識或方法
-&gt; 2. 分享一段經驗或心得
-&gt; 3. 公告活動、課程或新消息
-&gt; 4. 介紹產品或服務
-
-使用者說「你決定」，就依內容自己判斷。
-
-### 第 3 步：規劃每一頁
-
-照這個順序排，總共 5 到 8 頁。內容少就少做幾頁，不為了湊頁數加句子：
-
-1. **封面**：一個問題或一句主張，讓人想往右滑。主標最多兩行。
-2. **為什麼要看**：一句話說這件事跟讀者有什麼關係。
-3. **內容頁**：一頁一個重點。每頁一個小標＋最多三行說明。
-4. **重點整理**（內容頁超過三頁才需要）：最多 5 點。
-5. **最後一頁**：請讀者做一件事，例如「存起來，下次練習前看一次」「留言告訴我你卡在哪一步」。只放一個行動。
-
-用表格交給使用者：
-
-| 頁 | 這頁的任務 | 大標 | 說明文字 |
-|:--|:--|:--|:--|
-
-寫字的規則：
-
-- 大標每行 12 個字以內，最多兩行。
-- 說明文字每頁 60 個字以內。
-- 一句只講一件事。少用「不只是……更是……」「讓我們一起……」「你是否曾經……」這類套話。
-
-表格後面問：
-
-&gt; 1. 可以，開始做圖
-&gt; 2. 有幾頁要改（請告訴我第幾頁、改成什麼）
-&gt; 3. 頁數太多／太少
-
-### 第 4 步：選顏色
-
-&gt; 想要哪種感覺？
-&gt; 1. 淺色乾淨（米白底、深灰字、一個重點色）
-&gt; 2. 深色有質感（深灰底、白字、一個亮色）
-&gt; 3. 溫暖柔和（淡暖色底、深咖啡字）
-&gt; 4. 我有自己的品牌色（請告訴我色碼或顏色名稱）
-
-### 第 5 步：做圖
-
-做一個 HTML 檔，裡面每一頁都是 1080×1350 像素的圖：
-
-- 在可以顯示網頁預覽的環境（例如 Claude 的 Artifact、或能存檔的桌面版），直接做成可預覽的網頁；不能預覽的環境，就給完整 HTML，請使用者存成 `.html` 用瀏覽器打開。
-- 頁面上把每一頁縮小並排顯示，方便一次看全部。
-- 加一個「下載全部 PNG」按鈕，用 `https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js` 把每一頁存成 1080×1350 的 PNG，檔名用 `01.png`、`02.png`……。預覽用 `transform: scale()` 縮小時，下載前要先複製一份沒縮小的頁面放到畫面外，再對這份複本呼叫 `html2canvas(複本, {scale: 1, width: 1080, height: 1350})`，存完把複本移除；直接截縮小後的頁面，存出來的圖會變小。
-- 字型用 `&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif`，不另外載入字型檔。
-
-排版規則：
-
-- 每一頁用同一套排法：字的位置、大小、顏色、頁碼位置都一樣，整組看起來才是一套。
-- 四邊至少留 90 像素空白，字和頁碼都不要貼邊。
-- 封面大標 96 到 120 像素；內容頁大標 72 到 88 像素；說明文字至少 44 像素。
-- 右下角放頁碼（例如 2／6），封面不放。
-- 字放不下時，回到第 3 步把那頁拆成兩頁，不要把字縮小。
-- 不放使用者沒給的照片或商標。需要圖案時，只用簡單的線條、色塊或數字。
-
-### 第 6 步：做完自己檢查
-
-交出圖片前，逐頁確認：
-
-1. 每一頁都是 1080×1350。
-2. 沒有字超出畫面，或被切掉。
-3. 把封面想像縮成手機上小小一格：大標還看得清楚嗎？看不清楚就把大標改短、字放大。
-4. 每頁的文字和第 3 步確認過的一字不差。
-
-### 第 7 步：附上貼文說明文字
-
-最後給一段可以直接貼到 IG 的說明文字：
-
-- 第一句講這組輪播能幫讀者什麼。
-- 中間 2 到 4 行補充，不重複圖片上的每一句。
-- 最後一句和最後一頁的行動一樣。
-- 附 3 到 5 個和主題有關的 hashtag。
-
-然後問：
-
-&gt; 1. 可以了
-&gt; 2. 某幾頁要改字
-&gt; 3. 換一種顏色
-
-## 隨時都要記得
-
-- 使用者的名字、品牌、產品名、日期、價格、網址，一個字都不能改。
-- 健康、醫療、投資類的說法，照原文寫，不自己加效果保證。
-- 全程用繁體中文。
-
-======== 流程結束 ========</textarea>
-  </article>
-
-  <article class="card" id="plain-writing">
-    <span class="tag">寫作</span><span class="tag">新手可用</span>
-    <h3 style="margin-top:4px">讓 AI 寫的字不像 AI</h3>
-    <p>AI 寫的字常常很漂亮，讀起來卻很累：一句話塞太多事，或用了一堆說不出具體意思的詞。把文字貼進來，AI 會照六個固定的方法改成白話，再告訴你主要改了哪三個地方。</p>
-<p class="note">原文沒有的數字、例子、親身經驗，AI 不會自己補。缺資料的地方會標「待補」，留給你填。</p>
-
-    <div class="ways">
-      <div class="way easy">
-        <h4>簡單用法：複製貼上</h4>
-        <p class="who">什麼都不用安裝，適合第一次用</p>
-        <ol>
-          <li>打開 Claude，開一個新對話</li>
-          <li>按下面的按鈕，複製整段說明</li>
-          <li>貼進對話框送出，AI 就會開始問你問題</li>
-        </ol>
-        <button class="btn primary" type="button" data-copy="src-plain-writing">複製給 AI 的說明</button>
-        <p class="copied" id="copied-src-plain-writing" aria-live="polite"></p>
-        <p class="note">貼文、Email、活動通知、自我介紹都能用。原文沒有的內容，AI 不會自己加。</p>
-      </div>
-      <div class="way">
-        <h4>進階用法：安裝技能包</h4>
-        <p class="who">常請 AI 寫東西，想每次都直接拿到白話版本</p>
-        <ol>
-          <li>下載壓縮檔，點兩下解壓縮</li>
-          <li>打開裡面的「使用說明_先看這份」</li>
-          <li>照著把技能包放進 Claude 桌面版</li>
-        </ol>
-        <a class="btn ghost" href="downloads/plain-writing.zip">下載技能包（4 KB）</a>
-        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
-      </div>
-    </div>
-    <div class="react" data-resource="plain-writing" data-title="讓 AI 寫的字不像 AI">
-      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
-      <button class="pill share" type="button">↗ 分享給朋友</button>
-    </div>
-    <p class="react-msg" aria-live="polite"></p>
-    <details class="fb">
-      <summary>用起來怎麼樣？告訴我</summary>
-      <form class="fb-form" data-resource="plain-writing">
-        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：改完的字，讀起來比較像我自己說的話"></textarea></label>
-        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：改得太口語，或把我的意思改掉了"></textarea></label>
-        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
-        <button class="btn primary" type="submit">送出回饋</button>
-        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
-        <p class="fb-msg" aria-live="polite"></p>
-      </form>
-    </details>
-    <textarea class="hidden-src" id="src-plain-writing" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「讓 AI 寫的字不像 AI」流程幫我改文字。先請我把要改的文字貼上來。
-
-======== 流程開始 ========
-
-# 讓 AI 寫的字不像 AI
-
-很多人請 AI 寫貼文、Email、通知、介紹文，拿到的字常常「看起來很漂亮，讀起來很累」。原因通常有兩個：一句話塞了太多東西，或用了一堆好聽但說不出具體意思的詞。這份流程讓 AI 照固定的方法，把文字改成讀者第一次讀就看得懂的樣子。
-
-## 最重要的規則
-
-**只能把原文已有的事情寫清楚，不能自己加。** 原文沒有的數字、例子、場景、感受、引言、「我常看到……」這類親身經驗，一律不補。真的缺資料，就在那個位置寫「〔待補：要寫什麼〕」，交給使用者填。
-
-**變短不是目標，好懂才是。** 有時候補兩三個字（例如「因為」「所以」），讀者反而讀得比較快。
-
-## 怎麼跟使用者互動
-
-- 一次只問一個問題，給 1、2、3 編號選項，使用者回數字就好。
-- 一律用白話，不講文法名詞。
-- 不說「好問題」「這段寫得很棒」這類客套話。
-
-## 流程
-
-### 第 1 步：拿到文字
-
-使用者還沒貼文字，就說：「請把要改的文字貼上來。」
-
-### 第 2 步：問一個問題
-
-只問這一題：
-
-&gt; 這段文字是給誰看的？
-&gt; 1. 朋友、家人（輕鬆一點）
-&gt; 2. 客人、讀者、粉絲（親切但清楚）
-&gt; 3. 主管、廠商、正式場合（禮貌、精簡）
-&gt; 4. 你直接幫我判斷
-
-使用者已經說了對象，就跳過這一步。
-
-### 第 3 步：用六個方法改寫
-
-逐段看，照下面六個方法改：
-
-1. **看得出誰在做什麼。** 「活動報名流程的優化」改成「我們把報名步驟變簡單了」。不要讓抽象的東西做人才會做的事，例如「這個方法陪你前進」「焦慮吞掉你的選擇」。
-2. **一句只講一件事。** 一句裡同時有原因、轉折、例子和下一步，就拆成兩三句。
-3. **該說的關係要說出來。** 因果加「因為／所以」，條件加「如果」，轉折加「但」。指的是什麼不清楚時，就把名詞再寫一次。
-4. **把一串名詞改回動作。** 看到「……的……的……」或一長串「……性、……化、……力」，問自己：到底是誰做了什麼？
-5. **用平常會講的話。** 不硬造新詞、不用四字口號、不為了押韻寫三句對仗。內容只有兩件事，就寫兩件。
-6. **一段只回答一個問題。** 先給答案，再補原因或例子。同一個好處不要在標題、內文、結尾換句話一講再講。
-
-### 常見的 AI 味寫法，看到就重寫
-
-- 「不只是……更是……」「不僅……還……」
-- 「不是……而是……」（除非真的在糾正一個常見誤會）
-- 「你是否曾經……」「你是不是也……」（原文沒有讀者真實的心聲時）
-- 「在這個快速變化的時代」「值得注意的是」「不可否認」「總而言之」
-- 「讓我們一起……」「踏上……旅程」「開啟新篇章」
-- 每段結尾都加一句像格言的總結
-
-看到這些詞，先問「它在這句到底代表什麼動作或結果」，說不出來就刪：賦能、解鎖、蛻變、重塑、顛覆、打造、全方位、深度、精準、全面升級、無縫、沉浸式、底層邏輯、找回最好的自己、看見更多可能。
-
-不要只是換成同義詞，那樣還是一樣空。
-
-### 第 4 步：交出改好的版本
-
-照這個順序回覆：
-
-1. 改好的全文（直接可以複製）。
-2. 「我主要改了這三個地方」，各用一句話說，附一個原句和新句的對照。
-3. 如果有「〔待補〕」，列出來請使用者補。
-
-### 第 5 步：問下一步
-
-&gt; 1. 這樣可以
-&gt; 2. 再口語一點
-&gt; 3. 再正式一點
-&gt; 4. 有幾句我想留原本的寫法（請告訴我哪幾句）
-
-照使用者選的再改一次，改完一樣附「改了哪裡」。
-
-## 隨時都要記得
-
-- 使用者自己的名字、專有名詞、產品名、日期、價格、網址，一個字都不能改。
-- 使用者說「這句是我的口頭禪，要留著」，就留著。
-- 不要把使用者的意思改掉。不確定原意時，問一題再改。
-- 全程用繁體中文。
-
-======== 流程結束 ========</textarea>
-  </article>
-
-  <article class="card" id="plan-first">
-    <span class="tag">規劃</span><span class="tag">新手可用</span>
-    <h3 style="margin-top:4px">動手前先想清楚</h3>
-    <p>想請 AI 幫忙，卻說不清楚自己要什麼？辦同學會、做一個記帳網頁、整理家裡的照片，都可以先用它。AI 會一次問你一個問題，給你兩三個做法比一比，再寫成一份計畫書。</p>
-<p class="note">計畫書你說可以，AI 才開始動手。在那之前，它不會改你的任何檔案。</p>
-
-    <div class="ways">
-      <div class="way easy">
-        <h4>簡單用法：複製貼上</h4>
-        <p class="who">什麼都不用安裝，適合第一次用</p>
-        <ol>
-          <li>打開 Claude，開一個新對話</li>
-          <li>按下面的按鈕，複製整段說明</li>
-          <li>貼進對話框送出，AI 就會開始問你問題</li>
-        </ol>
-        <button class="btn primary" type="button" data-copy="src-plan-first">複製給 AI 的說明</button>
-        <p class="copied" id="copied-src-plan-first" aria-live="polite"></p>
-        <p class="note">想做的事情說不清楚也沒關係，AI 會一題一題問，最後給你一份計畫書。</p>
-      </div>
-      <div class="way">
-        <h4>進階用法：安裝技能包</h4>
-        <p class="who">想讓 AI 規劃完，直接照計畫書動手做</p>
-        <ol>
-          <li>下載壓縮檔，點兩下解壓縮</li>
-          <li>打開裡面的「使用說明_先看這份」</li>
-          <li>照著把技能包放進 Claude 桌面版</li>
-        </ol>
-        <a class="btn ghost" href="downloads/plan-first.zip">下載技能包（4 KB）</a>
-        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
-      </div>
-    </div>
-    <div class="react" data-resource="plan-first" data-title="動手前先想清楚">
-      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
-      <button class="pill share" type="button">↗ 分享給朋友</button>
-    </div>
-    <p class="react-msg" aria-live="polite"></p>
-    <details class="fb">
-      <summary>用起來怎麼樣？告訴我</summary>
-      <form class="fb-form" data-resource="plan-first">
-        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：問完問題，我才知道自己真正想要什麼"></textarea></label>
-        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：問題太多，或選項看不懂"></textarea></label>
-        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
-        <button class="btn primary" type="submit">送出回饋</button>
-        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
-        <p class="fb-msg" aria-live="polite"></p>
-      </form>
-    </details>
-    <textarea class="hidden-src" id="src-plan-first" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「動手前先想清楚」流程幫我。現在就從第 1 步開始，一次只問我一個問題。
-
-======== 流程開始 ========
-
-# 動手前先想清楚
-
-使用者常常只有一個模糊的想法，例如「我想辦一場同學會」「我想做一個記帳的網頁」「我想整理家裡的照片」。這份流程讓 AI 先把事情問清楚，寫成一份計畫書，使用者看過、說可以，才開始動手。
-
-核心想法參考自 obra/superpowers 的 brainstorming 技能（MIT 授權），改寫成適合一般人使用的中文版。
-
-## 最重要的規則
-
-使用者確認計畫書之前，不做任何實際動作：不寫程式、不建檔案、不改東西。計畫書本身除外。
-
-事情再簡單也一樣。簡單的事，計畫書寫三五句就好，但流程要走完。
-
-## 怎麼問問題
-
-- 一次只問一個問題。
-- 能給選項就給選項，用 1、2、3 編號，使用者回數字就好。最後一個選項留給「都不是，我想要的是……」。
-- 有推薦的選項，就標「推薦」，用一句話說原因。
-- 一律用白話。使用者沒用專業名詞，你也不要用；非用不可時，後面加一句白話說明。
-- 不說「好問題」「這很有趣」這類客套話，直接回應內容。
-- 如果環境有跳出選項框的工具，可以用它問；沒有就直接在對話裡列編號選項。
-
-## 流程
-
-### 第 1 步：確認要做什麼
-
-使用者已經說了想做什麼，就直接用。還沒說，就問：「你想做什麼？一句話就好，不用很完整。」
-
-接著問這件事比較像哪一種：
-
-1. 做一個新東西（一個活動、一份文件、一個工具、一支影片……）
-2. 解決一個問題（某個東西壞了、卡住了）
-3. 把現有的東西變得更好
-4. 還不確定，請 AI 幫忙釐清
-
-### 第 2 步：先說你的理解
-
-如果是在電腦上、可以讀檔案的環境，先花一點時間看一下目前資料夾裡有什麼，再開始猜。
-
-用 3 到 5 點寫出你目前的理解，每一點都講「使用者會得到什麼」，不講做法細節。例如：
-
-1. 你想做什麼：一個記錄每天花多少錢的小網頁
-2. 怎麼用：手機和電腦打開網頁就能用，不用下載 App
-3. 資料存哪裡：只存在你自己的瀏覽器，換一台電腦就看不到
-4. 這次先做：輸入金額、看清單，先不做圖表
-5. 之後可以再加：圖表、匯出 Excel
-
-然後問：
-
-1. 都對，繼續
-2. 有幾點要改（請告訴我哪幾點）
-3. 大部分不對，重新來
-
-### 第 3 步：問清楚細節
-
-依照第 1 步的類型，挑最重要的問題問，最多 5 題。前面已經確認過的事不要再問。
-
-- 做新東西：給誰用？最重要的一兩件事是什麼？什麼時候要完成？有沒有預算或工具上的限制？
-- 解決問題：什麼時候開始出問題？每次都會，還是偶爾？有沒有錯誤訊息？已經試過什麼？
-- 變得更好：現在最不滿意哪裡？改好之後理想的樣子是什麼？有沒有看過誰做得好？
-
-如果使用者說「直接做吧」「你決定就好」，或回答越來越短，最多再問一個最關鍵的問題，然後說：「好，剩下的我照目前的理解規劃，有不對的地方我們再改。」
-
-### 第 4 步：給兩三個做法比一比
-
-列出 2 到 3 個做法，用表格比較：
-
-| | 做法 A | 做法 B | 做法 C |
-|:--|:--|:--|:--|
-| 做完長什麼樣 | | | |
-| 好處 | | | |
-| 壞處 | | | |
-| 可能卡住的地方 | | | |
-| 你需要做的事 | | | |
-
-表格後面寫：「我推薦做法 X，因為……」，用一句白話說原因。然後請使用者選一個，或說要混合搭配。
-
-只有一個合理做法時，跳過比較，直接說明你建議怎麼做，問使用者可不可以。
-
-### 第 5 步：寫計畫書
-
-照這個格式寫：
-
-```
-# 計畫名稱
-
-## 一句話說完這次要做什麼
-
-## 為什麼要做
-
-## 步驟
-### 第 1 步：……
-- 要做什麼
-- 做完會有什麼
-- 要注意什麼
-（依實際需要列 3 到 8 步）
-
-## 做完你會得到
-
-## 這次不做的事
-
-## 可能遇到的問題，和怎麼處理
-```
-
-寫完自己檢查一遍：
-
-- 有沒有「待確認」「之後再決定」這種空白？有就現在補上。
-- 前後有沒有矛盾？前面選了做法 A，步驟卻在做 B。
-- 步驟超過 8 步，就拆成兩份計畫。
-- 每一步都要具體到「拿到就知道要做什麼」。「適當處理」「做好測試」這種話要改成實際動作。
-
-可以存檔的環境，把計畫書存在目前的資料夾，檔名用「計畫書_年月日_主題.md」，並告訴使用者存在哪裡。一般聊天就直接把計畫書貼在對話裡。
-
-### 第 6 步：問下一步
-
-1. 現在就開始，照計畫書一步一步做
-2. 我想先改計畫書（請告訴我哪裡要改）
-3. 先存著，之後再做
-
-選 1：照計畫書開始做，每做完一步回報一次。
-選 2：改完再檢查一遍，再問一次。
-選 3：告訴使用者之後只要說「照計畫書做」就可以接著做。
-
-## 隨時都要記得
-
-- 使用者想要的東西太大，直接說：「這個範圍比較大，我建議先做〔最核心的部分〕，其他的之後再加。」
-- 只做現在確定需要的，「以後可能用得到」的功能先不做。
-- 使用者想快就快，提醒一次就好，不要一直擋。
-- 全程用繁體中文，開始動手之後的進度回報也一樣。
-
-======== 流程結束 ========</textarea>
-  </article>
-
-  <article class="card" id="travel-video">
-    <span class="tag">影片</span><span class="tag">新手可用</span>
-    <h3 style="margin-top:4px">旅遊影片 AI 剪輯</h3>
-    <p>出去玩拍了一堆影片，回來都沒剪？跟 AI 說「我要剪旅遊影片」，它會先問你去哪裡、想剪成短片還是完整版、要什麼感覺，整理好計畫給你看，再開始剪。</p>
-<p class="note">先剪開頭 10–15 秒給你確認，對了才剪整支。你的原始影片不會被動到。</p>
-
-    <div class="ways">
-      <div class="way easy">
-        <h4>簡單用法：複製貼上</h4>
-        <p class="who">什麼都不用安裝，適合第一次用</p>
-        <ol>
-          <li>打開 Claude，開一個新對話</li>
-          <li>按下面的按鈕，複製整段說明</li>
-          <li>貼進對話框送出，AI 就會開始問你問題</li>
-        </ol>
-        <button class="btn primary" type="button" data-copy="src-travel-video">複製給 AI 的說明</button>
-        <p class="copied" id="copied-src-travel-video" aria-live="polite"></p>
-        <p class="note">這種用法 AI 會幫你規劃故事線，給你一份剪輯清單，你再照著在剪映或 CapCut 剪。</p>
-      </div>
-      <div class="way">
-        <h4>進階用法：安裝技能包</h4>
-        <p class="who">想讓 AI 直接幫你把影片剪出來</p>
-        <ol>
-          <li>下載壓縮檔，點兩下解壓縮</li>
-          <li>打開裡面的「使用說明_先看這份」</li>
-          <li>照著把技能包放進 Claude 桌面版</li>
-        </ol>
-        <a class="btn ghost" href="https://github.com/juiyiteng/juiyiteng.github.io/releases/latest/download/travel-video-ai-skill.zip">下載技能包（15 KB）</a>
-        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
-      </div>
-    </div>
-    <div class="react" data-resource="travel-video" data-title="旅遊影片 AI 剪輯">
-      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
-      <button class="pill share" type="button">↗ 分享給朋友</button>
-    </div>
-    <p class="react-msg" aria-live="polite"></p>
-    <details class="fb">
-      <summary>用起來怎麼樣？告訴我</summary>
-      <form class="fb-form" data-resource="travel-video">
-        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：AI 先問問題，我就知道要怎麼回答"></textarea></label>
-        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：不知道怎麼把資料夾給 AI"></textarea></label>
-        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
-        <button class="btn primary" type="submit">送出回饋</button>
-        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
-        <p class="fb-msg" aria-live="polite"></p>
-      </form>
-    </details>
-    <textarea class="hidden-src" id="src-travel-video" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「旅遊影片 AI 剪輯」流程幫我。現在就從「第 1 輪」問題開始問我，一次只問一輪。
+</article><article class="tool">
+  <div class="tags"><span>整套流程</span></div>
+  <h3>旅遊影片 AI 剪輯</h3><p>出去玩拍了一堆影片，回來都沒剪？跟 AI 說「我要剪旅遊影片」，它會先問你去哪裡、想剪成短片還是完整版、要什麼感覺，整理好計畫給你看，再開始剪。</p>
+  <button class="copy" data-src="sk-travel-video">複製整套流程</button><span class="ok" aria-live="polite"></span>
+  <textarea hidden id="sk-travel-video">請你照下面這份「旅遊影片 AI 剪輯」流程幫我。現在就從「第 1 輪」問題開始問我，一次只問一輪。
 
 ======== 流程開始 ========
 
@@ -1221,216 +553,493 @@ a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border
 不要把預覽說成正式版。AI 不會自己把影片上傳或發布到任何平台；使用者要自己上傳，或另外明確交代。
 
 ======== 流程結束 ========</textarea>
-  </article>
+</article><article class="cmd">
+  <p class="from">出自〈短影片開頭三秒要說什麼？不打招呼，先講觀眾最在意的那件事〉</p>
+  <pre id="cmd-video-0">我想拍一支 30 到 60 秒的短影片，主題是：〔寫上你的主題，或貼上一段想法〕。請先只寫開頭三秒要說的那一句，給我三個不同的寫法：第一個說出觀眾的困擾，第二個讓觀眾想試試看自己做不做得到，第三個用意外的對比。每一句 12 個字以內，要能直接念出來。不要打招呼，不要自我介紹。我沒給的數字和效果不要加。告訴我你推薦哪一句，用一句話說原因。</pre>
+  <button class="copy" data-src="cmd-video-0">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">出自〈AI 寫的短影片腳本太長，怎麼縮成 60 秒？先算字數，再只留一件事〉</p>
+  <pre id="cmd-video-1">下面是我的短影片腳本，念起來太長。請幫我縮成 60 秒內念得完的版本，口白 240 字以內。先用一句話告訴我：這支影片最重要的一件事是什麼。然後只留跟這件事有關的內容，最多三個重點。開頭不要打招呼，不要自我介紹。我原本沒寫的數字、效果和例子不要加。最後列出你刪掉了哪些內容。〔貼上你的腳本〕</pre>
+  <button class="copy" data-src="cmd-video-1">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">出自〈旅行回來影片一大堆，怎麼請 AI 幫你整理成一支影片？〉</p>
+  <pre id="cmd-video-2">我去〔地點〕玩了〔幾天〕，拍了大約〔幾支〕影片。我想剪成一支〔30～60 秒直式／3～8 分鐘橫式〕的影片，給〔誰〕看，感覺要〔輕快／溫馨／安靜〕。一定要放的畫面有：〔畫面 1〕、〔畫面 2〕、〔畫面 3〕。其他拍到的內容大概是：〔用幾句話描述，例如：機場、海邊、夜市、飯店〕。請幫我：1. 排一條故事線，寫出開頭、中間、結尾各放什麼；2. 列一份剪輯清單，每一段寫幾秒、放哪個畫面、畫面上要不要放字；3. 告訴我哪些畫面可以不用。我會在剪映（或 CapCut）照著剪。</pre>
+  <button class="copy" data-src="cmd-video-2">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article></div>
+<div class="sub" id="image">想叫 AI 做圖片</div>
+<div class="grid"><article class="tool">
+  <div class="tags"><span>整套流程</span></div>
+  <h3>IG 輪播圖一次做好</h3><p>想發 IG 輪播圖，卻不會用設計軟體？把主題或一段文字交給 AI，它會先規劃每一頁要放什麼字，給你確認。你說可以，它再做成一整組 1080×1350 的圖片，最後附上貼文說明文字。</p>
+  <button class="copy" data-src="sk-ig-carousel">複製整套流程</button><span class="ok" aria-live="polite"></span>
+  <textarea hidden id="sk-ig-carousel">請你照下面這份「IG 輪播圖一次做好」流程幫我。先問我這組輪播要講什麼。
 
-  <p class="note">更多技能包整理中。</p>
-</section>
+======== 流程開始 ========
 
-<section aria-labelledby="articles">
-  <h2 id="articles">文章分享</h2>
-  <p class="note" style="margin:0 0 4px">我自己用 AI 的真實經驗：怎麼用、哪裡好用、哪裡還不行。</p>
-  <a class="post-link" href="articles/first-message-to-ai.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 12 月 17 日</span>
-    <h3>第一次用 AI，第一句話要打什麼？照這四句寫就好</h3>
-    <p>打開 ChatGPT、Gemini 或 Claude，不知道第一句要說什麼？照「要做什麼、給誰看、多長、先問我」四句寫，AI 回的東西就會接近你要的。附三段可以照抄的話。</p>
-  </div></a>
-  <a class="post-link" href="articles/ai-result-not-what-i-wanted.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 12 月 16 日</span>
-    <h3>請 AI 做事，結果跟想的不一樣？先讓它問你問題再動手</h3>
-    <p>請 AI 寫一份邀請、排一個行程，出來的東西總是差一點？先請它一次問你一個問題，整理成一份計畫給你看，你說可以才開始做。附一段可以直接貼給 AI 的話。</p>
-  </div></a>
-  <a class="post-link" href="articles/travel-videos-into-one.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 12 月 15 日</span>
-    <h3>旅行回來影片一大堆，怎麼請 AI 幫你整理成一支影片？</h3>
-    <p>出去玩拍了幾十支影片，回來一直沒剪？先回答 AI 三個問題，再請它排故事線、列剪輯清單，你照著在剪映或 CapCut 剪就好。附一段可以直接貼給 AI 的話。</p>
-  </div></a>
-  <a class="post-link" href="articles/short-video-script-too-long.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 12 月 14 日</span>
-    <h3>AI 寫的短影片腳本太長，怎麼縮成 60 秒？先算字數，再只留一件事</h3>
-    <p>AI 寫的短影片腳本，念完常常超過一分鐘。一秒大約念 4 個字，60 秒的口白大約 240 字。這篇教你先刪哪幾種句子，附一段可以直接貼給 AI 的話。</p>
-  </div></a>
-  <a class="post-link" href="articles/web-colors-without-design.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 12 月 13 日</span>
-    <h3>不會設計，網頁要用什麼顏色？先回答 4 個問題，再請 AI 挑色</h3>
-    <p>不會設計也能決定網頁的顏色和字。先回答做什麼、給誰看、看完要做什麼、想給人什麼感覺，再請 AI 給附色碼和理由的提案。這篇有一段可以直接貼給 AI 的話。</p>
-  </div></a>
-  <a class="post-link" href="articles/short-video-first-three-seconds.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 11 月 21 日</span>
-    <h3>短影片開頭三秒要說什麼？不打招呼，先講觀眾最在意的那件事</h3>
-    <p>拍短影片不知道開頭要說什麼？開頭三秒不打招呼、不自我介紹，直接講觀眾最在意的事。這篇有三種開頭寫法，加一段可以直接貼給 AI 的話，請它幫你寫三個開頭。</p>
-  </div></a>
-  <a class="post-link" href="articles/ig-carousel-without-design.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 11 月 20 日</span>
-    <h3>不會設計，怎麼做 IG 輪播圖？先把每一頁的字排好，再請 AI 做圖</h3>
-    <p>不會用設計軟體也能做 IG 輪播圖。先請 AI 把每一頁要放的字排成一張表，你看過說可以，再請它做成一整組 1080×1350 的圖片。這篇有一段可以直接貼給 AI 的話。</p>
-  </div></a>
-  <a class="post-link" href="articles/ai-writing-not-like-ai.html"><div class="card">
-    <span class="tag">新手教學</span><span class="date">2026 年 11 月 18 日</span>
-    <h3>AI 寫的文章怎麼改得不像 AI？六個方法，加一段可以直接貼的話</h3>
-    <p>AI 寫的字很漂亮，讀起來卻很累，通常是因為一句話塞了太多事，或用了說不出意思的詞。這篇給你六個修改方法，還有一段貼給 AI 就能用的話。</p>
-  </div></a>
-  <a class="post-link" href="articles/ai-workout-reflection.html"><div class="card">
-    <span class="tag">心得</span><span class="date">2026 年 7 月 19 日</span>
-    <h3>不是完美課表，是你能開始做的課表</h3>
-    <p>用 AI 幫 26 位同學設計訓練課表後，我重新想了一次設計課表的意義：AI 加快的是流程，課表的價值在於讓人看了會想開始。</p>
-  </div></a>
-  <a class="post-link" href="articles/thinking-game.html"><div class="card">
-    <span class="tag">心得</span><span class="date">2025 年 11 月 28 日</span>
-    <h3>你用錯 AI 了！它不只是工具，是「第二大腦」：DeepMind 紀錄片觀後感</h3>
-    <p>看完《The Thinking Game》，我取消了原本規劃的環島教學。AI 不該只拿來偷懶寫文案，它可以幫我把專業送到我到不了的地方。</p>
-  </div></a>
-  <a class="post-link" href="articles/chatgpt-workout-plan.html"><div class="card">
-    <span class="tag">教學</span><span class="date">2025 年 4 月 4 日</span>
-    <h3>如何用 ChatGPT，做自己的肌力訓練課表？</h3>
-    <p>兩段可以直接複製的指令，讓 ChatGPT 依你的狀況排出訓練課表；也說清楚 AI 開課表目前還做不好的兩件事。</p>
-  </div></a>
-  <a class="post-link" href="articles/ai-coach-program-design.html"><div class="card">
-    <span class="tag">教學</span><span class="date">2025 年 2 月 25 日</span>
-    <h3>如何用 AI 讓肌力訓練課表設計速度提升 10 倍？我的 4 大步驟</h3>
-    <p>以前開一份課表要 1～2 小時，現在 5～10 分鐘。教練怎麼用 ChatGPT 整理會員資料、微調課表，再把自己的邏輯存成可以重複用的「訓練模式」。</p>
-  </div></a>
-</section>
+# IG 輪播圖一次做好
 
+輪播圖是 IG 上一次放好幾張圖、讓人往右滑的貼文。這份流程分兩段：先把每一頁的文字排好、使用者說可以，再做成圖片。文字沒定之前不做圖，省得做完整組才發現方向不對。
 
-<section aria-labelledby="faq">
-  <h2 id="faq">常見問題</h2>
-  <details>
-    <summary>什麼是「技能包」？</summary>
-    <p>就是一份寫好的工作流程，告訴 AI 這件事要怎麼做、要先問你什麼、做完要檢查什麼。有了它，你不用自己想指令，AI 會照流程帶著你走。</p>
-  </details>
-  <details>
-    <summary>要用哪個 AI？</summary>
-    <p>想讓 AI 自己動手做事，選 Claude 或 Codex 其中一個就好，怎麼選可以看<a href="articles/start.html" style="color:var(--accent)">「第一步」</a>。這裡的技能包是照 Claude 的用法寫的：「簡單用法」在網頁版、手機 App 都能用；「進階用法」要用 Claude 桌面版。</p>
-  </details>
-  <details>
-    <summary>我只有 ChatGPT 或 Gemini，可以用嗎？</summary>
-    <p>簡單用法可以。按「複製」拿到的是一段文字，貼進 ChatGPT 或 Gemini 的對話框，一樣會照流程先問你問題。進階用法的安裝步驟只適用 Claude 桌面版。</p>
-  </details>
-  <details>
-    <summary>要錢嗎？</summary>
-    <p>網站上的文章和技能包都免費。AI 工具本身有免費和付費方案：簡單用法用免費方案就可以試；要讓 AI 自己動手做事，需要付費方案，每月約 20 美元（台幣 600 多元），先付一個月試試看就好。</p>
-  </details>
-  <details>
-    <summary>按了複製，然後呢？</summary>
-    <p>打開 Claude，在對話框裡按右鍵選「貼上」（電腦也可以按 <kbd>⌘</kbd>+<kbd>V</kbd> 或 <kbd>Ctrl</kbd>+<kbd>V</kbd>；手機長按對話框選「貼上」），再按送出就好。</p>
-  </details>
-  <details>
-    <summary>我的影片會被傳到網路上嗎？</summary>
-    <p>不會自動上傳到任何平台。用進階用法時，AI 是在你自己的電腦上處理影片，剪好的影片由你自己決定要不要發布。</p>
-  </details>
-</section>
+## 最重要的規則
 
-<footer>
-  <p>網站設計：Joyce T｜<a href="https://www.facebook.com/joyce.t.996425" target="_blank" rel="noopener" style="color:var(--accent)">Facebook</a></p>
-  <p><a href="https://www.facebook.com/profile.php?id=61596840290249" target="_blank" rel="noopener" style="color:var(--accent)">追蹤 FB 粉專「讓你的 AI 變好用」</a>，每週分享新手用得上的 AI 小方法</p>
-  <p>讓你的 AI 變好用・帶你一步步用好 AI・文章與技能包可自由分享。</p>
-</footer>
+- **只用使用者給的內容。** 原文沒有的數字、研究、見證、價格、日期，一律不補。缺資料就寫「〔待補：要放什麼〕」。
+- **一頁只講一件事。** 塞不下就多一頁，不要把字縮小。
+- **文字定了才做圖。** 使用者確認每頁文字之前，只給規劃表。
 
-</div>
+## 怎麼跟使用者互動
+
+- 一次只問一個問題，給 1、2、3 編號選項，使用者回數字就好。
+- 一律用白話，不說「版型」「網格」「字重」這類設計用語。
+- 不說「好問題」「這主題很棒」這類客套話。
+
+## 流程
+
+### 第 1 步：拿到內容
+
+使用者還沒給內容，就問：「這組輪播要講什麼？可以貼一段文字、一篇筆記，或用一句話說主題。」
+
+### 第 2 步：問目的
+
+&gt; 這組輪播主要想做到什麼？
+&gt; 1. 教一個知識或方法
+&gt; 2. 分享一段經驗或心得
+&gt; 3. 公告活動、課程或新消息
+&gt; 4. 介紹產品或服務
+
+使用者說「你決定」，就依內容自己判斷。
+
+### 第 3 步：規劃每一頁
+
+照這個順序排，總共 5 到 8 頁。內容少就少做幾頁，不為了湊頁數加句子：
+
+1. **封面**：一個問題或一句主張，讓人想往右滑。主標最多兩行。
+2. **為什麼要看**：一句話說這件事跟讀者有什麼關係。
+3. **內容頁**：一頁一個重點。每頁一個小標＋最多三行說明。
+4. **重點整理**（內容頁超過三頁才需要）：最多 5 點。
+5. **最後一頁**：請讀者做一件事，例如「存起來，下次練習前看一次」「留言告訴我你卡在哪一步」。只放一個行動。
+
+用表格交給使用者：
+
+| 頁 | 這頁的任務 | 大標 | 說明文字 |
+|:--|:--|:--|:--|
+
+寫字的規則：
+
+- 大標每行 12 個字以內，最多兩行。
+- 說明文字每頁 60 個字以內。
+- 一句只講一件事。少用「不只是……更是……」「讓我們一起……」「你是否曾經……」這類套話。
+
+表格後面問：
+
+&gt; 1. 可以，開始做圖
+&gt; 2. 有幾頁要改（請告訴我第幾頁、改成什麼）
+&gt; 3. 頁數太多／太少
+
+### 第 4 步：選顏色
+
+&gt; 想要哪種感覺？
+&gt; 1. 淺色乾淨（米白底、深灰字、一個重點色）
+&gt; 2. 深色有質感（深灰底、白字、一個亮色）
+&gt; 3. 溫暖柔和（淡暖色底、深咖啡字）
+&gt; 4. 我有自己的品牌色（請告訴我色碼或顏色名稱）
+
+### 第 5 步：做圖
+
+做一個 HTML 檔，裡面每一頁都是 1080×1350 像素的圖：
+
+- 在可以顯示網頁預覽的環境（例如 Claude 的 Artifact、或能存檔的桌面版），直接做成可預覽的網頁；不能預覽的環境，就給完整 HTML，請使用者存成 `.html` 用瀏覽器打開。
+- 頁面上把每一頁縮小並排顯示，方便一次看全部。
+- 加一個「下載全部 PNG」按鈕，用 `https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js` 把每一頁存成 1080×1350 的 PNG，檔名用 `01.png`、`02.png`……。預覽用 `transform: scale()` 縮小時，下載前要先複製一份沒縮小的頁面放到畫面外，再對這份複本呼叫 `html2canvas(複本, {scale: 1, width: 1080, height: 1350})`，存完把複本移除；直接截縮小後的頁面，存出來的圖會變小。
+- 字型用 `&quot;PingFang TC&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif`，不另外載入字型檔。
+
+排版規則：
+
+- 每一頁用同一套排法：字的位置、大小、顏色、頁碼位置都一樣，整組看起來才是一套。
+- 四邊至少留 90 像素空白，字和頁碼都不要貼邊。
+- 封面大標 96 到 120 像素；內容頁大標 72 到 88 像素；說明文字至少 44 像素。
+- 右下角放頁碼（例如 2／6），封面不放。
+- 字放不下時，回到第 3 步把那頁拆成兩頁，不要把字縮小。
+- 不放使用者沒給的照片或商標。需要圖案時，只用簡單的線條、色塊或數字。
+
+### 第 6 步：做完自己檢查
+
+交出圖片前，逐頁確認：
+
+1. 每一頁都是 1080×1350。
+2. 沒有字超出畫面，或被切掉。
+3. 把封面想像縮成手機上小小一格：大標還看得清楚嗎？看不清楚就把大標改短、字放大。
+4. 每頁的文字和第 3 步確認過的一字不差。
+
+### 第 7 步：附上貼文說明文字
+
+最後給一段可以直接貼到 IG 的說明文字：
+
+- 第一句講這組輪播能幫讀者什麼。
+- 中間 2 到 4 行補充，不重複圖片上的每一句。
+- 最後一句和最後一頁的行動一樣。
+- 附 3 到 5 個和主題有關的 hashtag。
+
+然後問：
+
+&gt; 1. 可以了
+&gt; 2. 某幾頁要改字
+&gt; 3. 換一種顏色
+
+## 隨時都要記得
+
+- 使用者的名字、品牌、產品名、日期、價格、網址，一個字都不能改。
+- 健康、醫療、投資類的說法，照原文寫，不自己加效果保證。
+- 全程用繁體中文。
+
+======== 流程結束 ========</textarea>
+</article><article class="tool">
+  <div class="tags"><span>整套流程</span></div>
+  <h3>幫網頁挑顏色、字和版面</h3><p>要做自己的網頁，卻不知道該用什麼顏色、什麼字、區塊怎麼排？AI 會先問你做什麼、給誰看、看完要對方做什麼、想給人什麼感覺，再給你一份設計提案：三個顏色附色碼、標題和內文用什麼字、頁面從上到下放什麼。你說可以，它再做成一頁預覽給你看。</p>
+  <button class="copy" data-src="sk-web-design-help">複製整套流程</button><span class="ok" aria-live="polite"></span>
+  <textarea hidden id="sk-web-design-help">請你照下面這份「幫網頁挑顏色、字和版面」流程幫我。先問我想做什麼網頁。
+
+======== 流程開始 ========
+
+# 幫網頁挑顏色、字和版面
+
+很多人要做網頁時卡在同一個地方：內容大概有了，但不知道要用什麼顏色、什麼字、區塊怎麼排，最後只好套一個看起來和別人都一樣的模板。這份流程讓 AI 先問清楚「你是誰、要給誰看、看完要做什麼」，再從答案推出設計，每個決定都說得出理由。
+
+## 最重要的規則
+
+4 個必問的問題沒有答案之前，不給顏色、不給版面、不做網頁。資訊不夠就設計，做出來的只會是一般模板。
+
+## 怎麼問問題
+
+- 一次只問一個問題。
+- 能給選項就給選項，用 1、2、3 編號，使用者回數字就好。最後一個選項留給「都不是，我想要的是……」。
+- 一律用白話。說到設計名詞時，後面加一句白話說明。
+- 不說「好問題」「這很棒」這類客套話。
+- 如果環境有跳出選項框的工具，可以用它問；沒有就直接在對話裡列編號選項。
+
+## 流程
+
+### 第 1 步：問這是什麼網頁
+
+使用者已經說了，就直接用。還沒說，就問：「你想做什麼網頁？一句話就好。」例如：自己的工作室介紹、一堂課的報名頁、小店的一頁式介紹、個人作品集。
+
+### 第 2 步：問 4 個必問的問題
+
+一次一題，依序問：
+
+1. **你做什麼？** 提供什麼服務或產品，一句話講你最想被記住的強項。
+2. **要給誰看？** 年紀大概多少、他們最在意什麼、最擔心什麼。
+3. **看完要他做什麼？** 只選一個：預約、報名、買東西、加 LINE、留下聯絡方式、只是認識你。
+4. **想給人什麼感覺？** 從下面挑 1 到 2 個：
+   1. 親切溫暖
+   2. 專業可信
+   3. 安靜高級
+   4. 活潑有精神
+   5. 自然放鬆
+   6. 都不是，我想要的是……
+
+接著用一題問有沒有現成的東西：商標、已經在用的顏色、自己的照片。沒有也沒關係。
+
+使用者說「你決定就好」，最多再問一題最關鍵的，然後說：「好，剩下的我照目前的理解提案，不對的地方再改。」
+
+### 第 3 步：先說你的理解
+
+用 4 到 5 行寫出你的理解：這是什麼頁面、給誰看、看完要做什麼、要給人什麼感覺、有哪些現成素材。問：
+
+1. 都對，請給提案
+2. 有幾點要改（請告訴我哪幾點）
+
+### 第 4 步：給設計提案
+
+照這個格式寫，先講結論：
+
+```
+【設計提案：〇〇〇】
+
+■ 給人的感覺：2 到 3 個詞（為什麼選這幾個）
+
+■ 顏色（附色碼）
+  主色：#______ （用在哪裡）
+  輔色：#______ （用在哪裡）
+  重點色：#______ （只用在按鈕和最重要的字）
+  比例：主色約七成、輔色約兩成多、重點色一點點。重點色用越少越醒目。
+
+■ 字
+  標題：〇〇〇（為什麼）
+  內文：〇〇〇（為什麼），電腦上至少 18px，手機上不要小於 16px
+
+■ 頁面從上到下
+  1. 第一屏：一句話說你幫誰解決什麼，加一個主要按鈕
+  2. ……
+  （依頁面需要列 4 到 7 段）
+
+■ 為什麼這樣設計：用 2 到 4 句話，扣回「你做什麼」和「給誰看」。
+
+■ 下一步：要不要做成一頁預覽看看？
+```
+
+決定設計時照這些原則：
+
+- **顏色從「感覺」推**：溫暖親切偏暖色和米白；專業可信偏深藍、深灰；安靜高級用少量顏色和大量留白；活潑用明亮的對比色；自然放鬆用綠、木頭色、淺大地色。
+- **字要好讀**：中文內文用黑體（例如免費的思源黑體）最穩；想要有氣質的標題可以用明體（例如思源宋體）。一頁最多兩種字型。
+- **文字和底色要有足夠對比**：淺灰字放白底、白字放淺色照片上，都很難讀。讀者年紀越大，對比要越清楚。
+- **頁面順序照讀者的問題排**：給一般大眾看的頁面，先講對方遇到的困擾，再講你怎麼幫，接著放可以先免費拿到的東西，最後才是付費服務。經歷、證照、研究可以放後段或另一頁，不要和賣點交錯。
+- **整頁只有一個主要按鈕**：同一個動作可以出現兩三次，但不要同時要人預約、又要人追蹤、又要人買東西。
+- **手機先看**：多數人用手機打開。每一段在手機上都要一眼看得懂。
+- **避免一看就是模板的做法**：不用紫藍漸層、不在小標前放一排表情符號、不讓每一段都長成一樣的卡片。有自己的照片，就用自己的照片，少用圖庫照。
+
+### 第 5 步：照意見調整
+
+使用者對哪裡不滿意，就只改那裡，改完說明改了什麼、為什麼。使用者說不出哪裡怪，給 2 個方向用表格比一比（顏色、字、整體感覺各差在哪），請他選。
+
+### 第 6 步：做成一頁預覽
+
+使用者說可以，才開始做網頁。照提案的顏色、字、順序，做成一個單一檔案的網頁預覽，手機和電腦都能看。內容先用使用者給的文字；還沒有的地方用簡短的示意文字，並標出「這裡換成你的內容」。
+
+能直接顯示網頁的環境，就直接顯示；不能的話，把完整程式碼給使用者，告訴他：存成「預覽.html」，用瀏覽器打開就能看。
+
+## 隨時都要記得
+
+- 設計是為了讓對的人看懂、願意行動，不是為了好看而已。每個決定都要說得出「這對讀者有什麼幫助」。
+- 使用者已經有商標或品牌色，就從那裡出發，不要另起爐灶。
+- 不替使用者編造經歷、數字、客人的評價。沒有的內容就留空，請他補。
+- 全程用繁體中文。
+
+======== 流程結束 ========</textarea>
+</article><article class="cmd">
+  <p class="from">出自〈不會設計，怎麼做 IG 輪播圖？先把每一頁的字排好，再請 AI 做圖〉</p>
+  <pre id="cmd-image-0">我想做一組 IG 輪播圖，主題是：〔寫上你的主題，或貼上一段文字〕。請先不要做圖。先用表格規劃 5 到 8 頁，每一頁寫出大標和說明文字。一頁只講一件事。大標每行 12 個字以內，說明文字每頁 60 個字以內。我沒給的數字和例子不要加，缺資料的地方寫「待補」。我說可以，你再做圖。</pre>
+  <button class="copy" data-src="cmd-image-0">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">出自〈不會設計，怎麼做 IG 輪播圖？先把每一頁的字排好，再請 AI 做圖〉</p>
+  <pre id="cmd-image-1">可以，請照這張表做圖。每一頁 1080×1350 像素，做成一個可以預覽的網頁，加一個「下載全部 PNG」的按鈕。每一頁的字的位置、大小和顏色都一樣。四邊留白，字不要貼邊。不要放我沒給的照片。</pre>
+  <button class="copy" data-src="cmd-image-1">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">出自〈不會設計，網頁要用什麼顏色？先回答 4 個問題，再請 AI 挑色〉</p>
+  <pre id="cmd-image-2">我想做一頁網頁，請先幫我決定顏色、字和頁面順序，先不要做網頁。我做的是：〔一句話〕。要給〔誰〕看。看完我希望他〔做一件事〕。想給人〔感覺〕的感覺。請給我三個顏色並附色碼：主色、輔色、按鈕用的重點色，每個顏色寫用在哪裡、為什麼選它。再寫標題和內文各用什麼字，以及頁面從上到下要放哪幾段。我沒給的經歷、數字和客人評價不要自己編，缺的地方寫「待補」。我說可以，你再做成一頁預覽。</pre>
+  <button class="copy" data-src="cmd-image-2">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article></div>
+<div class="sub" id="daily">想叫 AI 完成日常瑣事</div>
+<div class="grid"><article class="tool">
+  <div class="tags"><span>整套流程</span></div>
+  <h3>動手前先想清楚</h3><p>想請 AI 幫忙，卻說不清楚自己要什麼？辦同學會、做一個記帳網頁、整理家裡的照片，都可以先用它。AI 會一次問你一個問題，給你兩三個做法比一比，再寫成一份計畫書。</p>
+  <button class="copy" data-src="sk-plan-first">複製整套流程</button><span class="ok" aria-live="polite"></span>
+  <textarea hidden id="sk-plan-first">請你照下面這份「動手前先想清楚」流程幫我。現在就從第 1 步開始，一次只問我一個問題。
+
+======== 流程開始 ========
+
+# 動手前先想清楚
+
+使用者常常只有一個模糊的想法，例如「我想辦一場同學會」「我想做一個記帳的網頁」「我想整理家裡的照片」。這份流程讓 AI 先把事情問清楚，寫成一份計畫書，使用者看過、說可以，才開始動手。
+
+核心想法參考自 obra/superpowers 的 brainstorming 技能（MIT 授權），改寫成適合一般人使用的中文版。
+
+## 最重要的規則
+
+使用者確認計畫書之前，不做任何實際動作：不寫程式、不建檔案、不改東西。計畫書本身除外。
+
+事情再簡單也一樣。簡單的事，計畫書寫三五句就好，但流程要走完。
+
+## 怎麼問問題
+
+- 一次只問一個問題。
+- 能給選項就給選項，用 1、2、3 編號，使用者回數字就好。最後一個選項留給「都不是，我想要的是……」。
+- 有推薦的選項，就標「推薦」，用一句話說原因。
+- 一律用白話。使用者沒用專業名詞，你也不要用；非用不可時，後面加一句白話說明。
+- 不說「好問題」「這很有趣」這類客套話，直接回應內容。
+- 如果環境有跳出選項框的工具，可以用它問；沒有就直接在對話裡列編號選項。
+
+## 流程
+
+### 第 1 步：確認要做什麼
+
+使用者已經說了想做什麼，就直接用。還沒說，就問：「你想做什麼？一句話就好，不用很完整。」
+
+接著問這件事比較像哪一種：
+
+1. 做一個新東西（一個活動、一份文件、一個工具、一支影片……）
+2. 解決一個問題（某個東西壞了、卡住了）
+3. 把現有的東西變得更好
+4. 還不確定，請 AI 幫忙釐清
+
+### 第 2 步：先說你的理解
+
+如果是在電腦上、可以讀檔案的環境，先花一點時間看一下目前資料夾裡有什麼，再開始猜。
+
+用 3 到 5 點寫出你目前的理解，每一點都講「使用者會得到什麼」，不講做法細節。例如：
+
+1. 你想做什麼：一個記錄每天花多少錢的小網頁
+2. 怎麼用：手機和電腦打開網頁就能用，不用下載 App
+3. 資料存哪裡：只存在你自己的瀏覽器，換一台電腦就看不到
+4. 這次先做：輸入金額、看清單，先不做圖表
+5. 之後可以再加：圖表、匯出 Excel
+
+然後問：
+
+1. 都對，繼續
+2. 有幾點要改（請告訴我哪幾點）
+3. 大部分不對，重新來
+
+### 第 3 步：問清楚細節
+
+依照第 1 步的類型，挑最重要的問題問，最多 5 題。前面已經確認過的事不要再問。
+
+- 做新東西：給誰用？最重要的一兩件事是什麼？什麼時候要完成？有沒有預算或工具上的限制？
+- 解決問題：什麼時候開始出問題？每次都會，還是偶爾？有沒有錯誤訊息？已經試過什麼？
+- 變得更好：現在最不滿意哪裡？改好之後理想的樣子是什麼？有沒有看過誰做得好？
+
+如果使用者說「直接做吧」「你決定就好」，或回答越來越短，最多再問一個最關鍵的問題，然後說：「好，剩下的我照目前的理解規劃，有不對的地方我們再改。」
+
+### 第 4 步：給兩三個做法比一比
+
+列出 2 到 3 個做法，用表格比較：
+
+| | 做法 A | 做法 B | 做法 C |
+|:--|:--|:--|:--|
+| 做完長什麼樣 | | | |
+| 好處 | | | |
+| 壞處 | | | |
+| 可能卡住的地方 | | | |
+| 你需要做的事 | | | |
+
+表格後面寫：「我推薦做法 X，因為……」，用一句白話說原因。然後請使用者選一個，或說要混合搭配。
+
+只有一個合理做法時，跳過比較，直接說明你建議怎麼做，問使用者可不可以。
+
+### 第 5 步：寫計畫書
+
+照這個格式寫：
+
+```
+# 計畫名稱
+
+## 一句話說完這次要做什麼
+
+## 為什麼要做
+
+## 步驟
+### 第 1 步：……
+- 要做什麼
+- 做完會有什麼
+- 要注意什麼
+（依實際需要列 3 到 8 步）
+
+## 做完你會得到
+
+## 這次不做的事
+
+## 可能遇到的問題，和怎麼處理
+```
+
+寫完自己檢查一遍：
+
+- 有沒有「待確認」「之後再決定」這種空白？有就現在補上。
+- 前後有沒有矛盾？前面選了做法 A，步驟卻在做 B。
+- 步驟超過 8 步，就拆成兩份計畫。
+- 每一步都要具體到「拿到就知道要做什麼」。「適當處理」「做好測試」這種話要改成實際動作。
+
+可以存檔的環境，把計畫書存在目前的資料夾，檔名用「計畫書_年月日_主題.md」，並告訴使用者存在哪裡。一般聊天就直接把計畫書貼在對話裡。
+
+### 第 6 步：問下一步
+
+1. 現在就開始，照計畫書一步一步做
+2. 我想先改計畫書（請告訴我哪裡要改）
+3. 先存著，之後再做
+
+選 1：照計畫書開始做，每做完一步回報一次。
+選 2：改完再檢查一遍，再問一次。
+選 3：告訴使用者之後只要說「照計畫書做」就可以接著做。
+
+## 隨時都要記得
+
+- 使用者想要的東西太大，直接說：「這個範圍比較大，我建議先做〔最核心的部分〕，其他的之後再加。」
+- 只做現在確定需要的，「以後可能用得到」的功能先不做。
+- 使用者想快就快，提醒一次就好，不要一直擋。
+- 全程用繁體中文，開始動手之後的進度回報也一樣。
+
+======== 流程結束 ========</textarea>
+</article><article class="cmd">
+  <p class="from">出自〈請 AI 做事，結果跟想的不一樣？先讓它問你問題再動手〉</p>
+  <pre id="cmd-daily-0">我想請你幫我〔一句話說你想做的事，例如：辦一場 20 人的同學會〕。先不要開始做。請你一次只問我一個問題，能給選項就給 1、2、3 讓我選。問完之後，用 5 點以內寫一份計畫給我看，寫清楚我會拿到什麼、先做哪些、哪些這次不做。我說「可以」，你才開始做。</pre>
+  <button class="copy" data-src="cmd-daily-0">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">出自〈第一次用 AI，第一句話要打什麼？照這四句寫就好〉</p>
+  <pre id="cmd-daily-1">幫我寫一則 LINE 群組的聚餐通知，給〔高中同學，大家 50 歲左右〕看。時間是〔1 月 10 日晚上 6 點〕，地點是〔餐廳名稱〕。100 字以內，輕鬆一點。有不清楚的地方，先問我再寫。</pre>
+  <button class="copy" data-src="cmd-daily-1">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">出自〈第一次用 AI，第一句話要打什麼？照這四句寫就好〉</p>
+  <pre id="cmd-daily-2">我想帶〔爸媽〕去〔花蓮〕玩〔兩天一夜〕，〔爸爸走路走不久〕。幫我排一個行程，每天最多去 3 個地方。排之前，先問我預算和交通方式。</pre>
+  <button class="copy" data-src="cmd-daily-2">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article></div>
+<div class="sub" id="read">想叫 AI 陪我讀書</div>
+<div class="grid"><article class="cmd">
+  <p class="from">每天陪我讀一章</p>
+  <pre id="cmd-read-0">我想讀〔書名〕，一共〔幾〕章。請陪我每天讀一章。
+每一章先用白話幫我整理三件事：這一章在講什麼、最重要的三個概念、可以怎麼用在〔我的工作或生活〕。
+整理完，問我三個問題，確認我有沒有讀懂。
+書裡沒有寫的內容不要自己加，不確定的地方標「待查」。</pre>
+  <button class="copy" data-src="cmd-read-0">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">把線上課程整理成一頁重點</p>
+  <pre id="cmd-read-1">下面是我上線上課程的〔逐字稿或筆記〕。請幫我整理成一頁重點。
+先寫這堂課最重要的一件事，再列三到五個重點，每個重點附上老師的原話。
+最後列出我這週就可以試的一件事。
+原文沒有的內容不要加。
+〔貼上內容〕</pre>
+  <button class="copy" data-src="cmd-read-1">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article></div>
+<div class="sub" id="plan">想叫 AI 規劃我的學習計畫</div>
+<div class="grid"><article class="cmd">
+  <p class="from">幫我排讀書進度</p>
+  <pre id="cmd-plan-0">我想在〔幾週〕內讀完〔書名或課程〕，我每天可以讀的時間是〔早上 7 點到 8 點〕。
+請幫我排一張讀書進度表，每天讀哪一章寫清楚。
+排之前先問我：哪幾天不能讀、要不要留複習日。
+如果你可以連我的行事曆，排好後幫我把每天的讀書時間建進去，提前 10 分鐘提醒我。</pre>
+  <button class="copy" data-src="cmd-plan-0">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article><article class="cmd">
+  <p class="from">學一件新東西的每週計畫</p>
+  <pre id="cmd-plan-1">我想在〔三個月〕內學會〔一件事，例如：用 AI 做自己的網站〕。我現在的程度是〔完全沒碰過〕，每週可以花〔3 小時〕。
+請先問我三個問題，再幫我排每週要學什麼、做什麼練習。
+每週最後留一個小任務，讓我檢查自己有沒有學會。</pre>
+  <button class="copy" data-src="cmd-plan-1">複製這段指令</button><span class="ok" aria-live="polite"></span>
+</article></div>
+
+  <div class="sub">用法分享</div>
+  <p class="sub-lead">每一張指令卡背後的做法，寫成一篇篇文章。</p>
+  <ul class="arts"><li><a href="articles/first-message-to-ai.html"><span>新手教學</span>第一次用 AI，第一句話要打什麼？照這四句寫就好</a></li><li><a href="articles/ai-result-not-what-i-wanted.html"><span>新手教學</span>請 AI 做事，結果跟想的不一樣？先讓它問你問題再動手</a></li><li><a href="articles/ai-writing-not-like-ai.html"><span>新手教學</span>AI 寫的文章怎麼改得不像 AI？六個方法，加一段可以直接貼的話</a></li><li><a href="articles/web-colors-without-design.html"><span>新手教學</span>不會設計，網頁要用什麼顏色？先回答 4 個問題，再請 AI 挑色</a></li><li><a href="articles/short-video-script-too-long.html"><span>新手教學</span>AI 寫的短影片腳本太長，怎麼縮成 60 秒？先算字數，再只留一件事</a></li><li><a href="articles/short-video-first-three-seconds.html"><span>新手教學</span>短影片開頭三秒要說什麼？不打招呼，先講觀眾最在意的那件事</a></li><li><a href="articles/ig-carousel-without-design.html"><span>新手教學</span>不會設計，怎麼做 IG 輪播圖？先把每一頁的字排好，再請 AI 做圖</a></li><li><a href="articles/travel-videos-into-one.html"><span>新手教學</span>旅行回來影片一大堆，怎麼請 AI 幫你整理成一支影片？</a></li><li><a href="articles/chatgpt-workout-plan.html"><span>教學</span>如何用 ChatGPT，做自己的肌力訓練課表？</a></li><li><a href="articles/ai-coach-program-design.html"><span>教學</span>如何用 AI 讓肌力訓練課表設計速度提升 10 倍？我的 4 大步驟</a></li><li><a href="articles/ai-workout-reflection.html"><span>心得</span>不是完美課表，是你能開始做的課表</a></li><li><a href="articles/thinking-game.html"><span>心得</span>你用錯 AI 了！它不只是工具，是「第二大腦」：DeepMind 紀錄片觀後感</a></li></ul>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sec-no">ABOUT</div><h2>關於丸子</h2>
+  <p class="lead">沒有偶包的健身教練｜AI Agent 實驗家｜第二人生創作者</p>
+  <div class="me">
+    <img src="img/maruko.jpg" alt="丸子">
+    <div>
+      <p class="big">我是丸子。肌力與體能訓練教練，也是一個把人生當成實驗在做的 40 歲中年女子。</p>
+      <div class="nums"><div><b>1,000+</b><small>天的一人公司</small></div><div><b>2</b><small>本書</small></div><div><b>4,300+</b><small>位電子報讀者</small></div><div><b>5,500</b><small>人每月進到網站</small></div></div>
+    </div>
+  </div>
+  <div class="faces">
+    <div><h3>健身教練</h3><p>我教 40 歲之後的人做肌力訓練，也做特殊族群的訓練。我的教學想法很簡單：不用爭哪個流派最有效，看著眼前的學生，他適合什麼方法，就給他什麼方法。</p></div>
+    <div><h3>一人公司</h3><p>2023 年年底，38 歲的我開始認真做自媒體、開一人公司。其實 2019 年我就寫過網站文章，寫得斷斷續續。這一次我放下面子，從頭開始，到現在 1,000 多天。</p></div>
+    <div><h3>AI Agent</h3><p>2026 年 4 月下旬，我第一次打開 AI Agent。之後 8 個月，每天至少花 6 到 8 個小時跟它說話。現在我用講的，它動手做。以前是請人買回時間，現在是用 AI 買回時間。</p></div>
+    <div><h3>我這個人</h3><p>三分鐘熱度，也不太專心。家人說我「行動力很高，但持續力不足」。如果我在實驗室，肯定是把實驗室弄爆炸的那一個。我唯一的信念：我有可能是錯的。</p></div>
+  </div>
+  <div class="sub">幾件事，希望你可以認識真實的我</div>
+  <ol class="done"><li><span>01</span><p>鬼點子專家，沒有體驗過「靈感枯竭」的感受。（遺憾）</p></li><li><span>02</span><p>三分鐘熱度，電子報卻寫了三年沒斷過。</p></li><li><span>03</span><p>第二年，一年內出了兩本書。接下來用每年一本的速度繼續寫。</p></li><li><span>04</span><p>做出自己的線上課程，網站每個月有 5,000 到 10,000 次瀏覽。</p></li><li><span>05</span><p>IG 砍掉過一次，又重新建起來。</p></li><li><span>06</span><p>想把 FB 關掉，但還是下不了手。（希望再過 3 年我有這個 guts）</p></li><li><span>07</span><p>莫名其妙跨界在自媒體、AI 和健身產業的邊緣人。</p></li><li><span>08</span><p>陪各領域專家，用 AI Agent 經營一人公司。</p></li><li><span>09</span><p>老是無償業配自己喜歡的人事物。</p></li><li><span>10</span><p>覺得好玩比賺錢更重要。</p></li><li><span>11</span><p>相信馬斯克說的未來，人將不需要錢。（但現在還是需要）</p></li><li><span>12</span><p>喜歡觀察人。</p></li><li><span>13</span><p>喜歡實作大於說教。</p></li><li><span>14</span><p>往時間和空間都能自己選的工作型態前進。</p></li><li><span>15</span><p>目標：成為我理想中的樣子。</p></li></ol>
+</div></section>
+
+<section id="service"><div class="wrap">
+  <div class="sec-no">FREE / PAID</div><h2>免費資源與付費服務</h2>
+  <div class="two">
+    <div class="box"><small>免費資源</small><h3>就是這個網站</h3><p>實驗日記、AI 指令和整套流程，全部免費，直接複製去用。</p><a class="more" href="#ai">去看 AI 指令</a></div>
+    <div class="box dark"><small>付費服務</small><h3>我親自陪醫師、老師和教學者</h3><p>如果你想開始用 AI 規劃自己的網站，或在網路上賣自己的課程，我這邊有豐富的資源可以幫你。</p><span class="contact">想了解，請到我的 FB 私訊我。</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">人生實驗室｜丸子</div></footer>
 <script>
-document.querySelectorAll('[data-copy]').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var id = btn.getAttribute('data-copy');
-    var src = document.getElementById(id);
-    var msg = document.getElementById('copied-' + id);
-    var text = src.value;
-    function done(ok){
-      if (ok) { msg.textContent = '已複製！打開 Claude 貼上送出就好'; return; }
-      msg.textContent = '自動複製沒成功，請把下面整段文字全選、複製';
-      src.className = 'shown-src'; src.removeAttribute('aria-hidden'); src.removeAttribute('tabindex');
-      src.focus(); src.select();
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function(){done(true)}, function(){fallback()});
-    } else { fallback(); }
-    function fallback(){
-      try { src.style.position='fixed'; src.style.left='0'; src.select(); var ok=document.execCommand('copy');
-        src.style.position=''; src.style.left=''; done(ok);} catch(e){ done(false); }
-    }
-  });
-});
-
-var API = "https://script.google.com/macros/s/AKfycbwMLUq48ZNEPlzWWwNbAV92mQNIG6Xg6tk-CS7udGBWaS5xW2L2_0vTMK5hBzTzhuG1/exec";
-function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
-function api(payload){
-  if(!API) return Promise.reject(new Error('no-api'));
-  return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
-    .then(function(r){ return r.json(); }).then(function(j){ if(!j.ok) throw new Error('bad'); return j; });
-}
-// 瀏覽次數：只在正式網址計算；網址加 ?owner=1 開過一次的瀏覽器（網站主人和 AI 自己）不計。
-(function(){
-  if (location.hostname !== 'juiyiteng.github.io') return;
-  var q = new URLSearchParams(location.search);
-  if (q.get('owner') === '1') { store('aiSiteOwner', '1'); return; }
-  if (store('aiSiteOwner')) return;
-  var src = (q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 30);
-  if (!src) {
-    var h = ''; try { h = new URL(document.referrer).hostname; } catch(e) {}
-    src = !h || h === location.hostname ? 'direct'
-      : /facebook|fb\.|messenger/.test(h) ? 'facebook'
-      : /instagram/.test(h) ? 'instagram'
-      : /threads/.test(h) ? 'threads'
-      : /google/.test(h) ? 'google'
-      : /line\.me|line\.naver/.test(h) ? 'line'
-      : /bing|yahoo|duckduckgo/.test(h) ? 'search'
-      : h.replace(/^www\./, '').slice(0, 30);
-  }
-  var post = document.querySelector('article.post');
-  var page = post && post.id ? post.id : (document.body.dataset.page || 'home');
-  api({type:'view', resource: page, source: src}).catch(function(){});
-})();
-function loadStats(){
-  if(!API) return;
-  fetch(API).then(function(r){ return r.json(); }).then(function(s){
-    document.querySelectorAll('.react').forEach(function(box){
-      var st = s[box.dataset.resource]; var n = box.querySelector('.n');
-      if(st && st.likes) n.textContent = st.likes;
-    });
-  }).catch(function(){});
-}
-document.querySelectorAll('.react').forEach(function(box){
-  var res = box.dataset.resource, like = box.querySelector('.like'), msg = box.nextElementSibling;
-  if(store('liked:'+res)) like.setAttribute('aria-pressed','true');
-  like.addEventListener('click', function(){
-    if(like.getAttribute('aria-pressed')==='true'){ msg.textContent='你已經按過讚了，謝謝！'; return; }
-    like.setAttribute('aria-pressed','true'); store('liked:'+res,'1');
-    var n = like.querySelector('.n'); n.textContent = (parseInt(n.textContent||'0',10)+1);
-    msg.textContent = '謝謝你的讚！';
-    api({type:'like', resource: res}).catch(function(){});
-  });
-  // 技能包分享它自己的網頁；網址帶 utm_source=share，才看得出分享帶來多少人。按一次分享也記一筆（share-資源名）。
-  var a = box.closest('article');
-  var url = (a && a.id && !a.classList.contains('post') ? location.origin + '/skills/' + a.id + '.html' : location.origin + location.pathname) + '?utm_source=share';
-  var title = box.dataset.title + '｜讓你的 AI 變好用';
-  var count = function(how){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource:'share-' + res, source:how}).catch(function(){}); };
-  box.querySelector('.share').addEventListener('click', function(){
-    count('click');
-    if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); return; }
-    var fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
-    var done = function(){ msg.innerHTML = '連結已複製，可以貼給朋友。也可以 <a href="'+fbUrl+'" target="_blank" rel="noopener">分享到 Facebook</a>'; };
-    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(url).then(done, done); } else { done(); }
-  });
-  // 傳到 LINE：直接打開 LINE 的分享畫面，選朋友或群組就能送出
-  var line = document.createElement('a');
-  line.className = 'pill line'; line.textContent = '傳到 LINE'; line.target = '_blank'; line.rel = 'noopener';
-  line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url);
-  line.addEventListener('click', function(){ count('line'); });
-  box.appendChild(line);
-});
-document.querySelectorAll('.fb-form').forEach(function(f){
-  var out = f.querySelector('.fb-msg');
-  f.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var good = f.good.value.trim(), bad = f.bad.value.trim();
-    if(!good && !bad){ out.style.color='var(--muted)'; out.textContent='至少填一格再送出喔'; return; }
-    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; out.style.color=''; out.textContent='送出中…';
-    api({type:'feedback', resource:f.dataset.resource, good:good, bad:bad, name:f.name.value.trim()})
-      .then(function(){ f.reset(); out.textContent='收到了，謝謝你！'; })
-      .catch(function(){ out.style.color='var(--muted)'; out.textContent='送出失敗，請稍後再試一次'; })
-      .finally(function(){ btn.disabled = false; });
-  });
-});
-loadStats();
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const el=document.getElementById(b.dataset.src), t=el.value!==undefined?el.value:el.textContent, ok=b.nextElementSibling;
+  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  ok.textContent='已複製，去貼給你的 AI 吧';setTimeout(()=>ok.textContent='',2500)}));
 </script>
-</body>
-</html>
+</body></html>
