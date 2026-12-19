@@ -124,7 +124,7 @@ th{color:var(--gd);font-weight:700;white-space:nowrap}
 .brand h2{color:#f7f1e3}
 .brand p{color:#cfd6d1;margin-top:14px}
 
-footer{background:#0d1512;color:#b9c4be;padding:52px 0 80px;font-size:17px}
+footer{background:#0d1512;color:#b9c4be;padding:52px 0 44px;font-size:17px}
 footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
 footer h4{color:#fff;font-size:18px;margin-bottom:10px}
 footer a:hover{color:#fff;text-decoration:underline}

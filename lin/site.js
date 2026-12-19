@@ -10,7 +10,7 @@
       var v=f.querySelector('input').value.trim();
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){f.querySelector('input').focus();return;}
       var d=document.createElement('div');d.className='ok';
-      d.innerHTML='<b>訂閱成功</b>歡迎信會寄到 '+v.replace(/</g,'&lt;')+'。<br><span style="font-size:16px;color:#5a6963">這是預覽版，沒有真的寄信，也沒有存下 Email。</span>';
+      d.innerHTML='<b>訂閱成功</b>歡迎信會寄到 '+v.replace(/</g,'&lt;')+'。';
       var s=f.parentNode.querySelector('small');if(s)s.remove();
       f.replaceWith(d);
     });
@@ -49,7 +49,7 @@
   }
 
   // 報名視窗（預覽版：三步驟示範，不送出資料）
-  var m=document.querySelector('.modal');
+  var m=document.querySelector('.modal:not(.nmodal)');
   if(m){
     var step=1,course='';
     function show(s){step=s;m.querySelectorAll('[data-step]').forEach(function(p){p.style.display=(+p.dataset.step===s)?'block':'none';});
@@ -67,6 +67,22 @@
       er.style.display='none';m.querySelector('.cmail').textContent=em;show(2);});
     m.querySelector('[data-next="3"]').addEventListener('click',function(){show(3);});
     m.querySelector('[data-back]').addEventListener('click',function(){show(1);});
+  }
+
+  // 開課通知
+  var nm=document.querySelector('.nmodal');
+  if(nm){
+    document.querySelectorAll('[data-notify]').forEach(function(bn){bn.addEventListener('click',function(){
+      nm.querySelectorAll('.nname').forEach(function(x){x.textContent=bn.dataset.notify;});
+      nm.querySelector('.nform').style.display='';nm.querySelector('.ndone').style.display='none';
+      nm.classList.add('open');nm.querySelector('input').focus();});});
+    nm.addEventListener('click',function(ev){if(ev.target===nm||ev.target.hasAttribute('data-close'))nm.classList.remove('open');});
+    document.addEventListener('keydown',function(ev){if(ev.key==='Escape')nm.classList.remove('open');});
+    nm.querySelector('[data-send]').addEventListener('click',function(){
+      var em=nm.querySelector('#nt-email').value.trim(),er=nm.querySelector('.err');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.style.display='block';return;}
+      er.style.display='none';nm.querySelector('.nmail').textContent=em;
+      nm.querySelector('.nform').style.display='none';nm.querySelector('.ndone').style.display='';});
   }
 
   // 專家名錄篩選
