@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>找文獻、查文獻、每天討論一篇：免費 AI 技能包｜讓你的 AI 變好用</title>
+<meta name="description" content="AI 找來的文獻，你怎麼知道是真的？這份流程會請 AI 查三件事：這篇存不存在、有沒有被撤稿、你想說的話跟原文合不合。查完之後，它要重新查一遍自己的答案，再每天帶你讀一篇、問你一題。">
+<meta property="og:title" content="找文獻、查文獻、每天討論一篇：免費 AI 技能包">
+<meta property="og:description" content="AI 找來的文獻，你怎麼知道是真的？這份流程會請 AI 查三件事：這篇存不存在、有沒有被撤稿、你想說的話跟原文合不合。查完之後，它要重新查一遍自己的答案，再每天帶你讀一篇、問你一題。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="讓你的 AI 變好用">
+<meta property="og:url" content="https://juiyiteng.github.io/skills/paper-check.html">
+<meta property="og:image" content="https://juiyiteng.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://juiyiteng.github.io/skills/paper-check.html">
+<style>
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#1F2328; --muted:#5A5F66; --line:#E6E0D6;
+  --accent:#3B4BC8; --accent-ink:#FFFFFF; --soft:#EEF0FB; --ok:#1E7A4C;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
+    --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
+  --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:19px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 28px}
+.brand{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:0 0 12px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.3;margin:0 0 16px;font-weight:800}
+.tagline{font-size:22px;font-weight:700;margin:-4px 0 16px}
+.lead{font-size:20px;color:var(--muted);margin:0}
+h2{font-size:26px;line-height:1.4;margin:0 0 8px}
+h3{font-size:21px;margin:28px 0 8px}
+section{padding:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin:16px 0}
+.tag{display:inline-block;font-size:15px;font-weight:700;background:var(--soft);color:var(--accent);
+  border-radius:999px;padding:2px 12px;margin:0 6px 10px 0}
+.card p{margin:8px 0}
+ul{padding-left:1.2em;margin:8px 0}
+li{margin:4px 0}
+.ways{display:grid;gap:16px;margin-top:20px}
+@media (min-width:700px){.ways{grid-template-columns:1fr 1fr}}
+.way{border:2px solid var(--line);border-radius:14px;padding:20px}
+.way.easy{border-color:var(--accent)}
+.way h4{font-size:20px;margin:0 0 4px}
+.way .who{font-size:16px;color:var(--muted);margin:0 0 12px}
+ol{padding-left:1.3em;margin:8px 0}
+ol li{margin:6px 0}
+.btn{display:block;width:100%;text-align:center;font-size:19px;font-weight:700;border-radius:12px;
+  padding:14px 16px;margin-top:14px;border:2px solid var(--accent);cursor:pointer;text-decoration:none;font-family:inherit}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.copied{color:var(--ok);font-weight:700;font-size:17px;text-align:center;min-height:1.6em;margin:8px 0 0}
+.note{font-size:17px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px}
+details p{margin:10px 0 0}
+kbd{font-family:inherit;font-size:16px;background:var(--soft);border-radius:6px;padding:1px 7px}
+footer{padding:40px 0 56px;font-size:16px;color:var(--muted)}
+footer p{margin:4px 0}
+.consult{border:2px solid var(--accent);background:var(--soft)}
+.consult .btn{max-width:360px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.svc h4{font-size:20px;margin:0 0 4px}
+.svc p{margin:0}
+.svc.fit{border:2px dashed var(--accent)}
+.react{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 18px;cursor:pointer}
+a.pill{text-decoration:none;display:inline-block;line-height:normal}
+.pill.like[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.pill:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.react-msg,.fb-msg{font-size:16px;color:var(--ok);font-weight:700;min-height:1.4em;margin:6px 0 0}
+details.fb{border:none;padding:4px 0 0}
+details.fb summary{font-size:18px;color:var(--accent)}
+.fb-form label{display:block;font-size:17px;font-weight:700;margin-top:14px}
+.fb-form textarea,.fb-form input{display:block;width:100%;margin-top:6px;font-family:inherit;font-size:17px;line-height:1.6;
+  border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.fb-form textarea:focus,.fb-form input:focus{outline:none;border-color:var(--accent)}
+.fb-form .btn{max-width:260px}
+textarea.hidden-src{position:absolute;left:-9999px;width:1px;height:1px}
+textarea.shown-src{display:block;width:100%;height:220px;margin-top:12px;font-size:16px;line-height:1.6;
+  border:2px solid var(--accent);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);font-family:inherit}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.jump a{font-size:17px;font-weight:700;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:6px 16px}
+.start-card{border:2px solid var(--accent);background:var(--soft)}
+.start-card .btn{max-width:320px}
+a.post-link{display:block;text-decoration:none;color:inherit}
+a.post-link:hover h3,a.post-link:focus-visible h3{color:var(--accent)}
+a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:18px}
+.post-link .card{padding:22px 24px}
+.post-link h3{margin:2px 0 6px;line-height:1.45}
+.post-link p{margin:0;color:var(--muted);font-size:17px}
+.post-link .date{font-size:15px;color:var(--muted);margin-left:4px}
+.top{padding:24px 0 0;font-size:17px}
+.top a{color:var(--accent);text-decoration:none;font-weight:700}
+.post-head{padding:24px 0 8px}
+.post-head h1{font-size:clamp(28px,5.5vw,38px);margin:6px 0 12px}
+.post-body h2{margin:40px 0 10px}
+.post-body h3{margin:28px 0 6px}
+.post-body p{margin:14px 0}
+.post-body blockquote{margin:20px 0;padding:14px 20px;border-left:5px solid var(--accent);background:var(--soft);border-radius:10px;font-weight:700}
+.post-body .sum{background:var(--soft);border-radius:12px;padding:16px 20px}
+.post-body pre.prompt{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:17px;line-height:1.7;
+  background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.post-body figure{margin:18px 0}
+.post-body img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.post-body figcaption{font-size:16px;color:var(--muted);text-align:center;margin-top:8px}
+.post-body hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+.post-body .video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:20px 0}
+.post-body .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.react-card{margin-top:40px}
+.more{display:grid;gap:4px;padding:8px 0}
+@media (min-width:700px){.more{grid-template-columns:1fr 1fr;gap:16px}}
+.ex{margin:18px 0}.ex img{display:block;width:100%;height:auto}.ex figcaption{font-size:16px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body data-page="skill-paper-check">
+<div class="wrap">
+<nav class="top"><a href="../index.html">← 讓你的 AI 變好用</a></nav>
+<p class="note" style="margin-top:12px">免費技能包・不用安裝，複製貼上就能用</p>
+
+  <article class="card" id="paper-check">
+    <span class="tag">文獻</span><span class="tag">查證</span><span class="tag">學習</span>
+    <h1 style="margin-top:4px;font-size:1.6em">找文獻、查文獻、每天討論一篇</h1>
+    <p>AI 找來的文獻，你怎麼知道是真的？這份流程會請 AI 查三件事：這篇存不存在、有沒有被撤稿、你想說的話跟原文合不合。查完之後，它要重新查一遍自己的答案，再每天帶你讀一篇、問你一題。</p>
+<p class="note">AI 可以查出假文獻和撤稿。它對研究的解讀仍然可能出錯，重要的說法請自己打開原文看過。</p>
+<figure class="ex"><a href="/img/examples/paper-check.jpg"><img src="/img/examples/paper-check.jpg" alt="找文獻、查文獻、每天討論一篇的示範成品" loading="lazy"></a><figcaption>點圖可以放大。實際查詢結果。第三筆是故意放進去的假編號。</figcaption></figure>
+
+    <div class="ways">
+      <div class="way easy">
+        <h4>簡單用法：複製貼上</h4>
+        <p class="who">什麼都不用安裝，適合第一次用</p>
+        <ol>
+          <li>打開 Claude，開一個新對話</li>
+          <li>按下面的按鈕，複製整段說明</li>
+          <li>貼進對話框送出，AI 就會開始問你問題</li>
+        </ol>
+        <button class="btn primary" type="button" data-copy="src-paper-check">複製給 AI 的說明</button>
+        <p class="copied" id="copied-src-paper-check" aria-live="polite"></p>
+        <p class="note">請選可以上網搜尋的 AI。不能上網時，AI 只能幫你讀你貼上的內容，不能確認文獻是真的。</p>
+      </div>
+      <div class="way">
+        <h4>進階用法：安裝技能包</h4>
+        <p class="who">寫文章或做課程常用到研究，想每次都照同一套方法查</p>
+        <ol>
+          <li>下載壓縮檔，點兩下解壓縮</li>
+          <li>打開裡面的「使用說明_先看這份」</li>
+          <li>照著把技能包放進 Claude 桌面版</li>
+        </ol>
+        <a class="btn ghost" data-dl-btn="paper-check" href="../downloads/paper-check.zip">下載技能包（4 KB）</a>
+        <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
+      </div>
+    </div>
+    <div class="react" data-resource="paper-check" data-title="找文獻、查文獻、每天討論一篇">
+      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
+      <button class="pill share" type="button">↗ 分享給朋友</button>
+    </div>
+    <p class="react-msg" aria-live="polite"></p>
+    <p class="note dl-count" data-dl="paper-check"></p>
+    <details class="fb">
+      <summary>用起來怎麼樣？告訴我</summary>
+      <form class="fb-form" data-resource="paper-check">
+        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：查出有一篇已經被撤稿"></textarea></label>
+        <label>卡住或不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：有些論文只看得到摘要"></textarea></label>
+        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
+        <button class="btn primary" type="submit">送出回饋</button>
+        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進技能包。</p>
+        <p class="fb-msg" aria-live="polite"></p>
+      </form>
+    </details>
+    <textarea class="hidden-src" id="src-paper-check" aria-hidden="true" tabindex="-1" readonly>請你照下面這份「找文獻、查文獻、每天討論一篇」流程幫我。先問我：要找研究、查一篇文獻，還是討論今天的一篇。
+
+======== 流程開始 ========
+
+# 找文獻、查文獻、每天討論一篇
+
+AI 有時會寫出不存在的文獻，也會把研究講得太滿。這份流程要求每一篇都要查得到來源，查完再重查一遍自己。
+
+## 最重要的規則
+
+- **沒有實際查到的文獻，不能列出來。** 不可以憑記憶寫作者、年份、期刊、DOI。
+- **不能上網時，第一句就說。** 改成只讀使用者貼上的內容，並標明「無法確認這篇是否存在、有沒有撤稿」。
+- **讀了多少就說多少。** 每篇都標：讀了全文、只讀摘要、只看到標題。
+- **相關不等於造成。** 原文說「有關」，就不能寫成「導致」。
+
+## 怎麼跟使用者互動
+
+- 一次只問一個問題，給 1、2、3 編號選項，使用者回數字就好。
+- 使用者說「你決定」，就選一個合理的做法，說一句理由，繼續往下做。
+- 一律用白話，不說「好問題」「這很棒」這類客套話。
+
+## 先問要做什麼
+
+&gt; 1. 幫我找研究
+&gt; 2. 幫我查一篇文獻，或查一篇文章裡的引用
+&gt; 3. 討論今天的一篇
+
+## 做法一：找研究
+
+1. **把問題寫清楚**：對象是誰、做了什麼、跟什麼比、看什麼結果。寫成一句話給使用者確認。
+2. **先訂標準**：哪些研究要、哪些不要，寫在搜尋之前。
+3. **搜尋**：健康類先用 PubMed 和 Cochrane；其他領域用 Crossref 或該領域的資料庫。記下搜尋日期和用的關鍵字。
+4. **一定要找反方**：再搜尋一次結果相反、沒有差別、被質疑的研究。
+5. **挑 3 到 5 篇**：優先看整理多篇研究的「系統性回顧」，再看單篇。寫出為什麼選、為什麼不選。找不到好的研究，就直說「目前沒有找到足夠的研究」。
+6. 每一篇都做完「做法二」，才能給使用者。
+
+## 做法二：查一篇文獻
+
+**第 1 關：存在嗎？**
+用 DOI 查 `https://api.crossref.org/works/〔DOI〕`，或打開 `https://doi.org/〔DOI〕`。健康類再用 PubMed 查一次。標題、作者、年份、期刊至少要有兩個來源對得上。Crossref 查不到時，再用標題和其他資料庫查，因為有些論文登記在別的地方。都查不到，就寫「查不到，先不要用」。
+
+**第 2 關：撤稿了嗎？**
+看 Crossref 的 `updated-by` 有沒有 `retraction`；看 PubMed 有沒有標 `Retracted Publication`；看期刊網頁有沒有撤稿、更正或疑慮聲明。沒看到標示，只能寫「查詢當天沒有看到撤稿標示」。
+
+**第 3 關：說法跟原文合嗎？**
+把使用者想寫的那句話，跟原文的句子並排。檢查：對象一樣嗎、結果一樣嗎、數字一樣嗎、是相關還是造成、有沒有漏掉限制。原文句子要附上在哪一段。
+
+**第 4 關：這篇能信多少？**
+看人數、有沒有對照組、多少人中途退出、誰出錢、作者自己寫的限制。只讀摘要時，這一關寫「資料不夠，無法判斷」。
+
+## 自我檢查：查完一定要再做一次
+
+給答案之前，把剛才的結論先放一邊，重新做這五件事：
+
+1. 每個 DOI 重新打開一次，標題對得上嗎？
+2. 答案裡的每個數字，回原文找得到嗎？找不到就刪掉。
+3. 有沒有把「有關」寫成「造成」、把「可能」寫成「一定」？
+4. 有沒有只挑支持使用者想法的研究？反方寫進去了嗎？
+5. 哪些是原文說的，哪些是我推論的？分開標示。
+
+交出「自我檢查結果」：重查了幾篇、改了哪幾句、還有什麼不能確定。沒有真的重查，就不能寫「已檢查」。
+
+環境可以開另一個 AI 或新的對話時，建議使用者把引用和原文貼過去，請它只負責找錯。同一個 AI 檢查自己，可能會漏掉同樣的錯。
+
+## 交出來的格式
+
+先用一句話說結論，再列表：
+
+| 文獻 | 存在 | 撤稿 | 讀到哪裡 | 說法合不合 | 可以用嗎 |
+|:--|:--|:--|:--|:--|:--|
+
+「可以用嗎」只有四種：**可以用**、**要改說法**、**只當背景**、**先不要用**。後面各附一句理由和原文連結。
+
+## 做法三：每天討論一篇
+
+1. 使用者有還沒回答的題目，就先接著討論，不開新的一篇。
+2. 選一篇查過的研究，用 5 分鐘看得完的長度說明：想回答什麼問題、找了誰、怎麼做、結果的數字、限制、可以怎麼用。
+3. 每一句標明是「原文說的」還是「AI 的推論」。
+4. 最後**只問一題**，要讓使用者用自己的話回答。不要先給答案。
+5. 使用者回答後：先說他哪裡理解對了，再直接說哪裡超出研究能支持的範圍，最後補一個不同角度。不要一味同意。
+6. 留一份記錄：日期、文獻、使用者的原話、修正後的理解、明天從哪裡開始。環境不能存檔時，把記錄給使用者，請他下次貼回來。
+
+## 隨時都要記得
+
+- 不繞過付費牆。看不到全文，就告訴使用者可以找圖書館或寫信問作者。
+- 健康內容用「可能」，不做診斷，也不建議使用者自行停藥或改變治療。
+- 不把使用者的病歷、姓名或私人資料拿去搜尋。
+- 全程用繁體中文，專有名詞後面加一句白話。
+
+======== 流程結束 ========</textarea>
+  </article>
+
+<div class="card">
+  <p style="font-weight:700;margin:0 0 6px">其他技能包</p>
+  <ul><li><a style="color:var(--accent)" href="make-ebook.html">電子書一次做好</a></li><li><a style="color:var(--accent)" href="make-website.html">個人網站一次做好</a></li><li><a style="color:var(--accent)" href="ig-carousel.html">IG 輪播圖一次做好</a></li><li><a style="color:var(--accent)" href="short-video-edit.html">短影片剪輯一次做好</a></li><li><a style="color:var(--accent)" href="online-course.html">線上課程一次做好</a></li><li><a style="color:var(--accent)" href="web-design-help.html">幫網頁挑顏色、字和版面</a></li><li><a style="color:var(--accent)" href="short-video-script.html">短影片腳本一次寫好</a></li><li><a style="color:var(--accent)" href="plain-writing.html">讓 AI 寫的字不像 AI</a></li><li><a style="color:var(--accent)" href="plan-first.html">動手前先想清楚</a></li><li><a style="color:var(--accent)" href="travel-video.html">旅遊影片 AI 剪輯</a></li></ul>
+  <p class="note">第一次用 AI？先看 <a style="color:var(--accent)" href="../articles/start.html">新手第一步</a>。</p>
+</div>
+
+<footer>
+  <p>網站設計：Joyce T｜<a href="https://www.facebook.com/joyce.t.996425" target="_blank" rel="noopener" style="color:var(--accent)">Facebook</a></p>
+  <p><a href="https://www.facebook.com/profile.php?id=61596840290249" target="_blank" rel="noopener" style="color:var(--accent)">追蹤 FB 粉專「讓你的 AI 變好用」</a>，每週分享新手用得上的 AI 小方法</p>
+  <p>讓你的 AI 變好用・帶你一步步用好 AI</p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = btn.getAttribute('data-copy');
+    var src = document.getElementById(id);
+    var msg = document.getElementById('copied-' + id);
+    var text = src.value;
+    function done(ok){
+      if (ok) { msg.textContent = '已複製！打開 Claude 貼上送出就好'; return; }
+      msg.textContent = '自動複製沒成功，請把下面整段文字全選、複製';
+      src.className = 'shown-src'; src.removeAttribute('aria-hidden'); src.removeAttribute('tabindex');
+      src.focus(); src.select();
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){done(true)}, function(){fallback()});
+    } else { fallback(); }
+    function fallback(){
+      try { src.style.position='fixed'; src.style.left='0'; src.select(); var ok=document.execCommand('copy');
+        src.style.position=''; src.style.left=''; done(ok);} catch(e){ done(false); }
+    }
+  });
+});
+
+var API = "https://script.google.com/macros/s/AKfycbwMLUq48ZNEPlzWWwNbAV92mQNIG6Xg6tk-CS7udGBWaS5xW2L2_0vTMK5hBzTzhuG1/exec";
+function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
+function api(payload){
+  if(!API) return Promise.reject(new Error('no-api'));
+  return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+    .then(function(r){ return r.json(); }).then(function(j){ if(!j.ok) throw new Error('bad'); return j; });
+}
+// 瀏覽次數：只在正式網址計算；網址加 ?owner=1 開過一次的瀏覽器（網站主人和 AI 自己）不計。
+(function(){
+  if (location.hostname !== 'juiyiteng.github.io') return;
+  var q = new URLSearchParams(location.search);
+  if (q.get('owner') === '1') { store('aiSiteOwner', '1'); return; }
+  if (store('aiSiteOwner')) return;
+  var src = (q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 30);
+  if (!src) {
+    var h = ''; try { h = new URL(document.referrer).hostname; } catch(e) {}
+    src = !h || h === location.hostname ? 'direct'
+      : /facebook|fb\.|messenger/.test(h) ? 'facebook'
+      : /instagram/.test(h) ? 'instagram'
+      : /threads/.test(h) ? 'threads'
+      : /google/.test(h) ? 'google'
+      : /line\.me|line\.naver/.test(h) ? 'line'
+      : /bing|yahoo|duckduckgo/.test(h) ? 'search'
+      : h.replace(/^www\./, '').slice(0, 30);
+  }
+  var post = document.querySelector('article.post');
+  var page = post && post.id ? post.id : (document.body.dataset.page || 'home');
+  api({type:'view', resource: page, source: src}).catch(function(){});
+})();
+function loadStats(){
+  if(!API) return;
+  fetch(API).then(function(r){ return r.json(); }).then(function(s){
+    document.querySelectorAll('.react').forEach(function(box){
+      var st = s[box.dataset.resource]; var n = box.querySelector('.n');
+      if(st && st.likes) n.textContent = st.likes;
+    });
+  }).catch(function(){});
+}
+document.querySelectorAll('.react').forEach(function(box){
+  var res = box.dataset.resource, like = box.querySelector('.like'), msg = box.nextElementSibling;
+  if(store('liked:'+res)) like.setAttribute('aria-pressed','true');
+  like.addEventListener('click', function(){
+    if(like.getAttribute('aria-pressed')==='true'){ msg.textContent='你已經按過讚了，謝謝！'; return; }
+    like.setAttribute('aria-pressed','true'); store('liked:'+res,'1');
+    var n = like.querySelector('.n'); n.textContent = (parseInt(n.textContent||'0',10)+1);
+    msg.textContent = '謝謝你的讚！';
+    api({type:'like', resource: res}).catch(function(){});
+  });
+  // 技能包分享它自己的網頁；網址帶 utm_source=share，才看得出分享帶來多少人。按一次分享也記一筆（share-資源名）。
+  var a = box.closest('article');
+  var url = (a && a.id && !a.classList.contains('post') ? location.origin + '/skills/' + a.id + '.html' : location.origin + location.pathname) + '?utm_source=share';
+  var title = box.dataset.title + '｜讓你的 AI 變好用';
+  var count = function(how){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource:'share-' + res, source:how}).catch(function(){}); };
+  box.querySelector('.share').addEventListener('click', function(){
+    count('click');
+    if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); return; }
+    var fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+    var done = function(){ msg.innerHTML = '連結已複製，可以貼給朋友。也可以 <a href="'+fbUrl+'" target="_blank" rel="noopener">分享到 Facebook</a>'; };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(url).then(done, done); } else { done(); }
+  });
+  // 傳到 LINE：直接打開 LINE 的分享畫面，選朋友或群組就能送出
+  var line = document.createElement('a');
+  line.className = 'pill line'; line.textContent = '傳到 LINE'; line.target = '_blank'; line.rel = 'noopener';
+  line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url);
+  line.addEventListener('click', function(){ count('line'); });
+  box.appendChild(line);
+});
+document.querySelectorAll('.fb-form').forEach(function(f){
+  var out = f.querySelector('.fb-msg');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var good = f.good.value.trim(), bad = f.bad.value.trim();
+    if(!good && !bad){ out.style.color='var(--muted)'; out.textContent='至少填一格再送出喔'; return; }
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; out.style.color=''; out.textContent='送出中…';
+    api({type:'feedback', resource:f.dataset.resource, good:good, bad:bad, name:f.name.value.trim()})
+      .then(function(){ f.reset(); out.textContent='收到了，謝謝你！'; })
+      .catch(function(){ out.style.color='var(--muted)'; out.textContent='送出失敗，請稍後再試一次'; })
+      .finally(function(){ btn.disabled = false; });
+  });
+});
+loadStats();
+// 下載／複製次數（2026-12-25）：記成 dl-技能包、copy-技能包；後端只回近 60 天，所以畫面照實寫「近 60 天」
+(function(){
+  var hit = function(kind, slug){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource: kind + '-' + slug, source:'click'}).catch(function(){}); };
+  document.querySelectorAll('[data-dl-btn]').forEach(function(b){ b.addEventListener('click', function(){ hit('dl', b.getAttribute('data-dl-btn')); }); });
+  document.querySelectorAll('[data-copy^="src-"]').forEach(function(b){ b.addEventListener('click', function(){ hit('copy', b.getAttribute('data-copy').slice(4)); }); });
+  var spots = document.querySelectorAll('[data-dl]'); if (!spots.length || !API) return;
+  fetch(API + '?views=1').then(function(r){ return r.json(); }).then(function(v){
+    var n = {}; v.forEach(function(x){ n[x.page] = (n[x.page] || 0) + x.n; });
+    spots.forEach(function(e){ var s = e.getAttribute('data-dl'), d = n['dl-' + s], c = n['copy-' + s], o = [];
+      if (d) o.push('下載 ' + d + ' 次'); if (c) o.push('複製 ' + c + ' 次');
+      if (o.length) e.textContent = '近 60 天' + o.join('，'); });
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

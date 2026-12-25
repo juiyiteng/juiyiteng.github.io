@@ -125,6 +125,7 @@ a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border
 .react-card{margin-top:40px}
 .more{display:grid;gap:4px;padding:8px 0}
 @media (min-width:700px){.more{grid-template-columns:1fr 1fr;gap:16px}}
+.ex{margin:18px 0}.ex img{display:block;width:100%;height:auto}.ex figcaption{font-size:16px;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
@@ -331,6 +332,19 @@ document.querySelectorAll('.fb-form').forEach(function(f){
   });
 });
 loadStats();
+// 下載／複製次數（2026-12-25）：記成 dl-技能包、copy-技能包；後端只回近 60 天，所以畫面照實寫「近 60 天」
+(function(){
+  var hit = function(kind, slug){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource: kind + '-' + slug, source:'click'}).catch(function(){}); };
+  document.querySelectorAll('[data-dl-btn]').forEach(function(b){ b.addEventListener('click', function(){ hit('dl', b.getAttribute('data-dl-btn')); }); });
+  document.querySelectorAll('[data-copy^="src-"]').forEach(function(b){ b.addEventListener('click', function(){ hit('copy', b.getAttribute('data-copy').slice(4)); }); });
+  var spots = document.querySelectorAll('[data-dl]'); if (!spots.length || !API) return;
+  fetch(API + '?views=1').then(function(r){ return r.json(); }).then(function(v){
+    var n = {}; v.forEach(function(x){ n[x.page] = (n[x.page] || 0) + x.n; });
+    spots.forEach(function(e){ var s = e.getAttribute('data-dl'), d = n['dl-' + s], c = n['copy-' + s], o = [];
+      if (d) o.push('下載 ' + d + ' 次'); if (c) o.push('複製 ' + c + ' 次');
+      if (o.length) e.textContent = '近 60 天' + o.join('，'); });
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>

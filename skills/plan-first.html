@@ -124,6 +124,7 @@ a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border
 .react-card{margin-top:40px}
 .more{display:grid;gap:4px;padding:8px 0}
 @media (min-width:700px){.more{grid-template-columns:1fr 1fr;gap:16px}}
+.ex{margin:18px 0}.ex img{display:block;width:100%;height:auto}.ex figcaption{font-size:16px;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body data-page="skill-plan-first">
@@ -158,7 +159,7 @@ a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border
           <li>打開裡面的「使用說明_先看這份」</li>
           <li>照著把技能包放進 Claude 桌面版</li>
         </ol>
-        <a class="btn ghost" href="../downloads/plan-first.zip">下載技能包（4 KB）</a>
+        <a class="btn ghost" data-dl-btn="plan-first" href="../downloads/plan-first.zip">下載技能包（4 KB）</a>
         <p class="note">需要 Claude 桌面版的 Code 分頁（付費方案）。</p>
       </div>
     </div>
@@ -167,6 +168,7 @@ a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border
       <button class="pill share" type="button">↗ 分享給朋友</button>
     </div>
     <p class="react-msg" aria-live="polite"></p>
+    <p class="note dl-count" data-dl="plan-first"></p>
     <details class="fb">
       <summary>用起來怎麼樣？告訴我</summary>
       <form class="fb-form" data-resource="plan-first">
@@ -320,7 +322,7 @@ a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border
 </div>
 <div class="card">
   <p style="font-weight:700;margin:0 0 6px">其他技能包</p>
-  <ul><li><a style="color:var(--accent)" href="web-design-help.html">幫網頁挑顏色、字和版面</a></li><li><a style="color:var(--accent)" href="short-video-script.html">短影片腳本一次寫好</a></li><li><a style="color:var(--accent)" href="ig-carousel.html">IG 輪播圖一次做好</a></li><li><a style="color:var(--accent)" href="plain-writing.html">讓 AI 寫的字不像 AI</a></li><li><a style="color:var(--accent)" href="travel-video.html">旅遊影片 AI 剪輯</a></li></ul>
+  <ul><li><a style="color:var(--accent)" href="make-ebook.html">電子書一次做好</a></li><li><a style="color:var(--accent)" href="make-website.html">個人網站一次做好</a></li><li><a style="color:var(--accent)" href="ig-carousel.html">IG 輪播圖一次做好</a></li><li><a style="color:var(--accent)" href="short-video-edit.html">短影片剪輯一次做好</a></li><li><a style="color:var(--accent)" href="online-course.html">線上課程一次做好</a></li><li><a style="color:var(--accent)" href="paper-check.html">找文獻、查文獻、每天討論一篇</a></li><li><a style="color:var(--accent)" href="web-design-help.html">幫網頁挑顏色、字和版面</a></li><li><a style="color:var(--accent)" href="short-video-script.html">短影片腳本一次寫好</a></li><li><a style="color:var(--accent)" href="plain-writing.html">讓 AI 寫的字不像 AI</a></li><li><a style="color:var(--accent)" href="travel-video.html">旅遊影片 AI 剪輯</a></li></ul>
   <p class="note">第一次用 AI？先看 <a style="color:var(--accent)" href="../articles/start.html">新手第一步</a>。</p>
 </div>
 
@@ -434,6 +436,19 @@ document.querySelectorAll('.fb-form').forEach(function(f){
   });
 });
 loadStats();
+// 下載／複製次數（2026-12-25）：記成 dl-技能包、copy-技能包；後端只回近 60 天，所以畫面照實寫「近 60 天」
+(function(){
+  var hit = function(kind, slug){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource: kind + '-' + slug, source:'click'}).catch(function(){}); };
+  document.querySelectorAll('[data-dl-btn]').forEach(function(b){ b.addEventListener('click', function(){ hit('dl', b.getAttribute('data-dl-btn')); }); });
+  document.querySelectorAll('[data-copy^="src-"]').forEach(function(b){ b.addEventListener('click', function(){ hit('copy', b.getAttribute('data-copy').slice(4)); }); });
+  var spots = document.querySelectorAll('[data-dl]'); if (!spots.length || !API) return;
+  fetch(API + '?views=1').then(function(r){ return r.json(); }).then(function(v){
+    var n = {}; v.forEach(function(x){ n[x.page] = (n[x.page] || 0) + x.n; });
+    spots.forEach(function(e){ var s = e.getAttribute('data-dl'), d = n['dl-' + s], c = n['copy-' + s], o = [];
+      if (d) o.push('下載 ' + d + ' 次'); if (c) o.push('複製 ' + c + ' 次');
+      if (o.length) e.textContent = '近 60 天' + o.join('，'); });
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
