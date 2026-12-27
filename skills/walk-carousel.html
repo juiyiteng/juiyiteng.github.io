@@ -15,56 +15,61 @@ nav{border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:28px;align-items:center;height:64px;font-size:18px}
 nav b{font-weight:900;font-size:20px;margin-right:auto}
 nav a:hover{color:var(--mint-ink)}
-.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;padding-top:48px;padding-bottom:80px;align-items:start}
-.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pages img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-.info{position:sticky;top:32px}
-h1{font-size:clamp(34px,4.2vw,46px);font-weight:900;line-height:1.25;margin:0 0 12px}
+.path{font-size:16px;color:var(--soft);padding-top:24px;padding-bottom:18px}.path span{margin:0 8px;color:#b5b5b5}.path a:hover{color:var(--mint-ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-top:0;padding-bottom:80px;align-items:start}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--mint-soft);border-radius:24px;padding:18px}
+.pages img{display:block;width:100%;height:auto;border-radius:14px}
+.info{position:sticky;top:24px;border:1px solid var(--line);border-radius:24px;padding:30px 28px 24px}
+.tag{display:inline-block;background:var(--mint);font-size:16px;font-weight:700;border-radius:99px;padding:2px 14px;margin-bottom:12px}
+h1{font-size:clamp(32px,3.6vw,40px);font-weight:900;line-height:1.25;margin:0 0 12px}
 .info>p{margin:0;color:var(--soft)}
-.count{display:flex;align-items:baseline;gap:8px;margin:24px 0 16px;color:var(--soft);font-size:18px}
-.count b{font-size:40px;font-weight:900;line-height:1;color:var(--mint-ink)}
-.btn{display:block;background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:21px;padding:16px}
+.count{display:flex;align-items:center;gap:8px;margin:16px 0 22px;color:var(--soft);font-size:18px}
+.count svg{width:24px;height:24px;color:var(--mint-ink)}
+.count b{font-size:28px;font-weight:900;line-height:1;color:var(--mint-ink)}
+.btn{display:block;background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:21px;padding:15px;border-radius:99px}
 .btn:hover{background:var(--mint-ink)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 ol{list-style:none;padding:0;margin:28px 0 0}
 li{display:grid;grid-template-columns:40px 1fr;padding:14px 0;border-top:1px solid var(--line)}
 li>b{font-size:24px;font-weight:900;line-height:1.4;color:var(--mint)}
-.say{display:block;background:var(--mint-soft);padding:10px 14px;margin-top:8px;font-weight:700}
+.say{display:block;background:var(--mint-soft);padding:10px 16px;border-radius:12px;margin-top:8px;font-weight:700}
 .info .src{font-size:16px;margin-top:16px}.src a{border-bottom:1px solid var(--mint)}
-.more{border-top:1px solid var(--line);padding:56px 0 72px}
-.more h2{font-size:32px;font-weight:900;margin:0 0 24px}
+.more{padding:0 0 72px}
+.more .top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px}.more h2{font-size:32px;font-weight:900;margin:0}.more .top a{font-size:18px;font-weight:700;color:var(--soft)}.more .top a:hover{color:var(--mint-ink)}
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.pack img{display:block;width:100%;height:auto}
+.pack img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .pack h3{font-size:20px;line-height:1.45;margin:12px 0 0}.pack:hover h3{color:var(--mint-ink)}
 .dl{font-size:17px;color:var(--mint-ink)}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--soft);font-size:17px}
 @media(max-width:820px){
 nav a:not(.keep){display:none}
-.main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px;padding-bottom:56px}
-.pages{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:0 max(5vw,18px)}
-.pages img{flex:0 0 76%;width:76%;scroll-snap-align:center;border-width:1px 0}
-.pages img:first-child{border-left-width:1px}.pages img:last-child{border-right-width:1px}
-.info{position:static}
+.main{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:0;padding-bottom:56px}
+.pages{display:flex;gap:0;border-radius:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:16px max(5vw,18px)}
+.pages img{flex:0 0 76%;width:76%;scroll-snap-align:center;border-radius:0}
+.pages img:first-child{border-radius:14px 0 0 14px}.pages img:last-child{border-radius:0 14px 14px 0}
+.info{position:static;padding:24px 20px 20px}
 .packs{grid-template-columns:1fr 1fr;gap:24px 14px}.packs .pack:nth-child(n+3){display:none}}
 </style></head>
 <body>
 <nav><div class="wrap"><b><a class="keep" href="/">人生研究室</a></b><a href="/#diary">實驗日記</a><a class="keep" href="/#packs">技能包</a><a href="/#about">關於丸子</a></div></nav>
+<div class="wrap path"><a href="/#packs">技能包</a><span>/</span>散步路線輪播版型</div>
 <main class="wrap main">
   <div class="pages"><img src="/img/examples/walk-carousel/1.jpg" width="720" height="960" alt="第 1 頁：以前我進永康街，只為了發傳單"><img src="/img/examples/walk-carousel/2.jpg" width="720" height="960" alt="第 2 頁：今天當了半日導遊"><img src="/img/examples/walk-carousel/3.jpg" width="720" height="960" alt="第 3 頁：先練完，再去吃"><img src="/img/examples/walk-carousel/4.jpg" width="720" height="960" alt="第 4 頁：吃完，到處晃"><img src="/img/examples/walk-carousel/5.jpg" width="720" height="960" alt="第 5 頁：訓練加上旅行，很完美的結合"><img src="/img/examples/walk-carousel/6.jpg" width="720" height="960" alt="第 6 頁：你最想去哪條街走走？"></div>
   <div class="info">
+    <span class="tag">免費</span>
     <h1>散步路線輪播版型</h1>
     <p>講你的故事，AI 幫你做成 6 張圖。</p>
-    <div class="count"><b id="n">–</b>次下載（近 60 天）</div>
+    <div class="count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><b id="n">–</b>次下載（近 60 天）</div>
     <a class="btn" id="get" href="/downloads/walk-carousel.zip">免費下載</a>
     <ol>
       <li><b>1</b><span>下載後，點兩下打開</span></li>
-      <li><b>2</b><span>用 Claude 桌面版或 Codex 開這個資料夾</span></li>
+      <li><b>2</b><span>用 Claude 桌面版或 Codex 打開</span></li>
       <li><b>3</b><span>跟它說：<span class="say">請照裡面的說明，幫我做輪播。</span></span></li>
     </ol>
     <p class="src">插圖：<a href="https://loosedrawing.com/terms/" target="_blank" rel="noopener">Loose Drawing</a>，不可單獨分享或販售</p>
   </div>
 </main>
-<section class="more"><div class="wrap"><h2>其他免費技能包</h2><div class="packs"><a class="pack" href="/skills/ig-carousel.html"><img src="/img/examples/ig-carousel.jpg" width="1200" height="800" alt="IG 輪播圖一次做好的範例" loading="lazy"><h3>IG 輪播圖一次做好</h3><span class="dl" data-dl="ig-carousel"></span></a><a class="pack" href="/skills/make-ebook.html"><img src="/img/examples/make-ebook.jpg" width="1200" height="800" alt="電子書一次做好的範例" loading="lazy"><h3>電子書一次做好</h3><span class="dl" data-dl="make-ebook"></span></a><a class="pack" href="/skills/make-website.html"><img src="/img/examples/make-website.jpg" width="1200" height="800" alt="個人網站一次做好的範例" loading="lazy"><h3>個人網站一次做好</h3><span class="dl" data-dl="make-website"></span></a></div></div></section>
+<section class="more"><div class="wrap"><div class="top"><h2>其他技能包</h2><a href="/#packs">看全部 →</a></div><div class="packs"><a class="pack" href="/skills/ig-carousel.html"><img src="/img/examples/ig-carousel.jpg" width="1200" height="800" alt="IG 輪播圖一次做好的範例" loading="lazy"><h3>IG 輪播圖一次做好</h3><span class="dl" data-dl="ig-carousel"></span></a><a class="pack" href="/skills/make-ebook.html"><img src="/img/examples/make-ebook.jpg" width="1200" height="800" alt="電子書一次做好的範例" loading="lazy"><h3>電子書一次做好</h3><span class="dl" data-dl="make-ebook"></span></a><a class="pack" href="/skills/make-website.html"><img src="/img/examples/make-website.jpg" width="1200" height="800" alt="個人網站一次做好的範例" loading="lazy"><h3>個人網站一次做好</h3><span class="dl" data-dl="make-website"></span></a></div></div></section>
 <footer><div class="wrap">人生研究室｜丸子</div></footer>
 <script>
 (function(){
