@@ -1053,6 +1053,6 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 </script>
 <!--PACKS_JS--><script>
 fetch("https://script.google.com/macros/s/AKfycbwMLUq48ZNEPlzWWwNbAV92mQNIG6Xg6tk-CS7udGBWaS5xW2L2_0vTMK5hBzTzhuG1/exec?views=1").then(r=>r.json()).then(v=>{const n={};v.forEach(x=>{if(x.page.startsWith("dl-"))n[x.page.slice(3)]=(n[x.page.slice(3)]||0)+x.n});
-document.querySelectorAll("[data-dl]").forEach(e=>{const c=n[e.dataset.dl];if(c)e.textContent="近 60 天下載 "+c+" 次"})}).catch(()=>{});
+document.querySelectorAll("[data-dl]").forEach(e=>{e.textContent="↓ "+(n[e.dataset.dl]||0)+" 次下載"})}).catch(()=>{});
 </script><!--/PACKS_JS-->
 </body></html>

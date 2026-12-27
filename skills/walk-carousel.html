@@ -1,299 +1,87 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>散步路線輪播版型：免費 IG 輪播圖版型｜人生研究室</title>
 <meta name="description" content="一條虛線從第 1 頁走到第 6 頁的 IG 輪播版型。下載後交給你的 AI，講你的故事給它聽，它幫你做成 6 張圖。">
-<meta property="og:title" content="散步路線輪播版型：免費 IG 輪播圖版型">
-<meta property="og:description" content="一條虛線從第 1 頁走到第 6 頁的 IG 輪播版型。下載後交給你的 AI，講你的故事給它聽，它幫你做成 6 張圖。">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="讓你的 AI 變好用">
-<meta property="og:url" content="https://juiyiteng.github.io/skills/walk-carousel.html">
-<meta property="og:image" content="https://juiyiteng.github.io/img/examples/walk-carousel.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://juiyiteng.github.io/skills/walk-carousel.html">
+<meta property="og:title" content="散步路線輪播版型｜免費下載"><meta property="og:description" content="一條虛線從第 1 頁走到第 6 頁的 IG 輪播版型。下載後交給你的 AI，講你的故事給它聽，它幫你做成 6 張圖。"><meta property="og:type" content="website"><meta property="og:url" content="https://juiyiteng.github.io/skills/walk-carousel.html"><meta property="og:image" content="https://juiyiteng.github.io/img/examples/walk-carousel.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://juiyiteng.github.io/skills/walk-carousel.html">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#FAF7F2; --card:#FFFFFF; --ink:#1F2328; --muted:#5A5F66; --line:#E6E0D6;
-  --accent:#3B4BC8; --accent-ink:#FFFFFF; --soft:#EEF0FB; --ok:#1E7A4C;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
-    --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#16181D; --card:#1F222A; --ink:#ECEDEF; --muted:#A7ABB3; --line:#2E323C;
-  --accent:#8C9BFF; --accent-ink:#11131A; --soft:#262B40; --ok:#5FD39A;
-}
+:root{--ink:#111;--soft:#5b5b5b;--line:#e3e3e3;--mint:#80CAC3;--mint-soft:#E8F5F3;--mint-ink:#1F6F68}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-  font-size:19px;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{padding:56px 0 28px}
-.brand{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:0 0 12px}
-h1{font-size:clamp(30px,6vw,42px);line-height:1.3;margin:0 0 16px;font-weight:800}
-.tagline{font-size:22px;font-weight:700;margin:-4px 0 16px}
-.lead{font-size:20px;color:var(--muted);margin:0}
-h2{font-size:26px;line-height:1.4;margin:0 0 8px}
-h3{font-size:21px;margin:28px 0 8px}
-section{padding:24px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;margin:16px 0}
-.tag{display:inline-block;font-size:15px;font-weight:700;background:var(--soft);color:var(--accent);
-  border-radius:999px;padding:2px 12px;margin:0 6px 10px 0}
-.card p{margin:8px 0}
-ul{padding-left:1.2em;margin:8px 0}
-li{margin:4px 0}
-.ways{display:grid;gap:16px;margin-top:20px}
-@media (min-width:700px){.ways{grid-template-columns:1fr 1fr}}
-.way{border:2px solid var(--line);border-radius:14px;padding:20px}
-.way.easy{border-color:var(--accent)}
-.way h4{font-size:20px;margin:0 0 4px}
-.way .who{font-size:16px;color:var(--muted);margin:0 0 12px}
-ol{padding-left:1.3em;margin:8px 0}
-ol li{margin:6px 0}
-.btn{display:block;width:100%;text-align:center;font-size:19px;font-weight:700;border-radius:12px;
-  padding:14px 16px;margin-top:14px;border:2px solid var(--accent);cursor:pointer;text-decoration:none;font-family:inherit}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.copied{color:var(--ok);font-weight:700;font-size:17px;text-align:center;min-height:1.6em;margin:8px 0 0}
-.note{font-size:17px;color:var(--muted)}
-details{border-top:1px solid var(--line);padding:14px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:19px}
-details p{margin:10px 0 0}
-kbd{font-family:inherit;font-size:16px;background:var(--soft);border-radius:6px;padding:1px 7px}
-footer{padding:40px 0 56px;font-size:16px;color:var(--muted)}
-footer p{margin:4px 0}
-.consult{border:2px solid var(--accent);background:var(--soft)}
-.consult .btn{max-width:360px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
-.svc h4{font-size:20px;margin:0 0 4px}
-.svc p{margin:0}
-.svc.fit{border:2px dashed var(--accent)}
-.react{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.pill{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:8px 18px;cursor:pointer}
-a.pill{text-decoration:none;display:inline-block;line-height:normal}
-.pill.like[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
-.pill:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.react-msg,.fb-msg{font-size:16px;color:var(--ok);font-weight:700;min-height:1.4em;margin:6px 0 0}
-details.fb{border:none;padding:4px 0 0}
-details.fb summary{font-size:18px;color:var(--accent)}
-.fb-form label{display:block;font-size:17px;font-weight:700;margin-top:14px}
-.fb-form textarea,.fb-form input{display:block;width:100%;margin-top:6px;font-family:inherit;font-size:17px;line-height:1.6;
-  border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink)}
-.fb-form textarea:focus,.fb-form input:focus{outline:none;border-color:var(--accent)}
-.fb-form .btn{max-width:260px}
-textarea.hidden-src{position:absolute;left:-9999px;width:1px;height:1px}
-textarea.shown-src{display:block;width:100%;height:220px;margin-top:12px;font-size:16px;line-height:1.6;
-  border:2px solid var(--accent);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);font-family:inherit}
-.jump{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
-.jump a{font-size:17px;font-weight:700;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:6px 16px}
-.start-card{border:2px solid var(--accent);background:var(--soft)}
-.start-card .btn{max-width:320px}
-a.post-link{display:block;text-decoration:none;color:inherit}
-a.post-link:hover h3,a.post-link:focus-visible h3{color:var(--accent)}
-a.post-link:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:18px}
-.post-link .card{padding:22px 24px}
-.post-link h3{margin:2px 0 6px;line-height:1.45}
-.post-link p{margin:0;color:var(--muted);font-size:17px}
-.post-link .date{font-size:15px;color:var(--muted);margin-left:4px}
-.top{padding:24px 0 0;font-size:17px}
-.top a{color:var(--accent);text-decoration:none;font-weight:700}
-.post-head{padding:24px 0 8px}
-.post-head h1{font-size:clamp(28px,5.5vw,38px);margin:6px 0 12px}
-.post-body h2{margin:40px 0 10px}
-.post-body h3{margin:28px 0 6px}
-.post-body p{margin:14px 0}
-.post-body blockquote{margin:20px 0;padding:14px 20px;border-left:5px solid var(--accent);background:var(--soft);border-radius:10px;font-weight:700}
-.post-body .sum{background:var(--soft);border-radius:12px;padding:16px 20px}
-.post-body pre.prompt{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:17px;line-height:1.7;
-  background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-.post-body figure{margin:18px 0}
-.post-body img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.post-body figcaption{font-size:16px;color:var(--muted);text-align:center;margin-top:8px}
-.post-body hr{border:none;border-top:1px solid var(--line);margin:32px 0}
-.post-body .video{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:20px 0}
-.post-body .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.react-card{margin-top:40px}
-.more{display:grid;gap:4px;padding:8px 0}
-@media (min-width:700px){.more{grid-template-columns:1fr 1fr;gap:16px}}
-.ex{margin:18px 0}.ex img{display:block;width:100%;height:auto}.ex figcaption{font-size:16px;color:var(--muted);margin-top:6px}
-</style>
-</head>
-<body data-page="skill-walk-carousel">
-<div class="wrap">
-<nav class="top"><a href="../index.html">← 讓你的 AI 變好用</a></nav>
-<p class="note" style="margin-top:12px">免費版型</p>
-
-  <article class="card" id="walk-carousel">
-    <h1 style="margin-top:4px;font-size:1.6em">散步路線輪播版型</h1>
-    <p>去了哪裡玩、今天發生什麼事，都可以做成這樣的 6 張圖。你講故事，AI 幫你排好。</p>
-<figure class="ex"><a href="/img/examples/walk-carousel-done.jpg"><img src="/img/examples/walk-carousel-done.jpg" alt="散步路線輪播做好的樣子，永康街散步的故事" loading="lazy"></a><figcaption>做好的樣子。這是我去永康街那天。</figcaption></figure>
-
-    <a class="btn primary" data-dl-btn="walk-carousel" href="../downloads/walk-carousel.zip">免費下載版型</a>
-    <h3>第一步：下載</h3>
-    <p>按上面的按鈕。下載好，點兩下打開，會出現一個資料夾。</p>
-    <h3>第二步：用你的 AI 打開這個資料夾</h3>
-    <p>在電腦上打開 Claude 桌面版（Code 分頁）或 Codex，選剛剛那個資料夾。</p>
-    <h3>第三步：跟它說這句話</h3>
-    <p style="margin:12px 0;padding:14px 20px;background:var(--soft);border-radius:12px;font-weight:700">請照裡面的說明，幫我做輪播。</p>
-    <p>它會問你的故事，再找小圖給你選。你選好，它就做成 6 張圖。</p>
-    <p class="note" style="margin-top:24px">小圖來自免費圖庫 <a href="https://loosedrawing.com/" target="_blank" rel="noopener" style="color:var(--accent)">Loose Drawing</a>，可以用在你自己的貼文，不能把插圖單獨拿去分享或販售。<a href="https://loosedrawing.com/terms/" target="_blank" rel="noopener" style="color:var(--accent)">看使用條款</a></p>
-    <div class="react" data-resource="walk-carousel" data-title="散步路線輪播版型">
-      <button class="pill like" type="button" aria-pressed="false">👍 有幫助 <span class="n"></span></button>
-      <button class="pill share" type="button">↗ 分享給朋友</button>
-    </div>
-    <p class="react-msg" aria-live="polite"></p>
-    <p class="note dl-count" data-dl="walk-carousel"></p>
-    <details class="fb">
-      <summary>用起來怎麼樣？告訴我</summary>
-      <form class="fb-form" data-resource="walk-carousel">
-        <label>好用的地方<textarea name="good" rows="3" maxlength="1000" placeholder="例如：換成我的故事，一下就做好了"></textarea></label>
-        <label>不好用的地方<textarea name="bad" rows="3" maxlength="1000" placeholder="例如：AI 找不到圖，或字太多擠在一起"></textarea></label>
-        <label>暱稱（可不填）<input name="name" maxlength="30"></label>
-        <button class="btn primary" type="submit">送出回饋</button>
-        <p class="note">不用留 Email，匿名也可以。你的回饋會用來改進版型。</p>
-        <p class="fb-msg" aria-live="polite"></p>
-      </form>
-    </details>
-  </article>
-
-<div class="card">
-  <p style="font-weight:700;margin:0 0 6px">其他技能包</p>
-  <ul><li><a style="color:var(--accent)" href="ig-carousel.html">IG 輪播圖一次做好</a></li><li><a style="color:var(--accent)" href="make-ebook.html">電子書一次做好</a></li><li><a style="color:var(--accent)" href="make-website.html">個人網站一次做好</a></li><li><a style="color:var(--accent)" href="short-video-edit.html">短影片剪輯一次做好</a></li><li><a style="color:var(--accent)" href="online-course.html">線上課程一次做好</a></li><li><a style="color:var(--accent)" href="paper-check.html">找文獻、查文獻、每天討論一篇</a></li><li><a style="color:var(--accent)" href="web-design-help.html">幫網頁挑顏色、字和版面</a></li><li><a style="color:var(--accent)" href="short-video-script.html">短影片腳本一次寫好</a></li><li><a style="color:var(--accent)" href="plain-writing.html">讓 AI 寫的字不像 AI</a></li><li><a style="color:var(--accent)" href="plan-first.html">動手前先想清楚</a></li><li><a style="color:var(--accent)" href="travel-video.html">旅遊影片 AI 剪輯</a></li></ul>
-  <p class="note">第一次用 AI？先看 <a style="color:var(--accent)" href="../articles/start.html">新手第一步</a>。</p>
-</div>
-
-<footer>
-  <p>網站設計：Joyce T｜<a href="https://www.facebook.com/joyce.t.996425" target="_blank" rel="noopener" style="color:var(--accent)">Facebook</a></p>
-  <p><a href="https://www.facebook.com/profile.php?id=61596840290249" target="_blank" rel="noopener" style="color:var(--accent)">追蹤 FB 粉專「讓你的 AI 變好用」</a>，每週分享新手用得上的 AI 小方法</p>
-  <p>讓你的 AI 變好用・帶你一步步用好 AI</p>
-</footer>
-</div>
+body{margin:0;background:#fff;color:var(--ink);font:400 20px/1.7 "Noto Sans TC","PingFang TC",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:28px;align-items:center;height:64px;font-size:18px}
+nav b{font-weight:900;font-size:20px;margin-right:auto}
+nav a:hover{color:var(--mint-ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;padding-top:48px;padding-bottom:80px;align-items:start}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pages img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.info{position:sticky;top:32px}
+h1{font-size:clamp(34px,4.2vw,46px);font-weight:900;line-height:1.25;margin:0 0 12px}
+.info>p{margin:0;color:var(--soft)}
+.count{display:flex;align-items:baseline;gap:8px;margin:24px 0 16px;color:var(--soft);font-size:18px}
+.count b{font-size:40px;font-weight:900;line-height:1;color:var(--mint-ink)}
+.btn{display:block;background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:21px;padding:16px}
+.btn:hover{background:var(--mint-ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+ol{list-style:none;padding:0;margin:28px 0 0}
+li{display:grid;grid-template-columns:40px 1fr;padding:14px 0;border-top:1px solid var(--line)}
+li>b{font-size:24px;font-weight:900;line-height:1.4;color:var(--mint)}
+.say{display:block;background:var(--mint-soft);padding:10px 14px;margin-top:8px;font-weight:700}
+.info .src{font-size:16px;margin-top:16px}.src a{border-bottom:1px solid var(--mint)}
+.more{border-top:1px solid var(--line);padding:56px 0 72px}
+.more h2{font-size:32px;font-weight:900;margin:0 0 24px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pack img{display:block;width:100%;height:auto}
+.pack h3{font-size:20px;line-height:1.45;margin:12px 0 0}.pack:hover h3{color:var(--mint-ink)}
+.dl{font-size:17px;color:var(--mint-ink)}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--soft);font-size:17px}
+@media(max-width:820px){
+nav a:not(.keep){display:none}
+.main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px;padding-bottom:56px}
+.pages{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:0 max(5vw,18px)}
+.pages img{flex:0 0 76%;width:76%;scroll-snap-align:center;border-width:1px 0}
+.pages img:first-child{border-left-width:1px}.pages img:last-child{border-right-width:1px}
+.info{position:static}
+.packs{grid-template-columns:1fr 1fr;gap:24px 14px}.packs .pack:nth-child(n+3){display:none}}
+</style></head>
+<body>
+<nav><div class="wrap"><b><a class="keep" href="/">人生研究室</a></b><a href="/#diary">實驗日記</a><a class="keep" href="/#packs">技能包</a><a href="/#about">關於丸子</a></div></nav>
+<main class="wrap main">
+  <div class="pages"><img src="/img/examples/walk-carousel/1.jpg" width="720" height="960" alt="第 1 頁：以前我進永康街，只為了發傳單"><img src="/img/examples/walk-carousel/2.jpg" width="720" height="960" alt="第 2 頁：今天當了半日導遊"><img src="/img/examples/walk-carousel/3.jpg" width="720" height="960" alt="第 3 頁：先練完，再去吃"><img src="/img/examples/walk-carousel/4.jpg" width="720" height="960" alt="第 4 頁：吃完，到處晃"><img src="/img/examples/walk-carousel/5.jpg" width="720" height="960" alt="第 5 頁：訓練加上旅行，很完美的結合"><img src="/img/examples/walk-carousel/6.jpg" width="720" height="960" alt="第 6 頁：你最想去哪條街走走？"></div>
+  <div class="info">
+    <h1>散步路線輪播版型</h1>
+    <p>講你的故事，AI 幫你做成 6 張圖。</p>
+    <div class="count"><b id="n">–</b>次下載（近 60 天）</div>
+    <a class="btn" id="get" href="/downloads/walk-carousel.zip">免費下載</a>
+    <ol>
+      <li><b>1</b><span>下載後，點兩下打開</span></li>
+      <li><b>2</b><span>用 Claude 桌面版或 Codex 開這個資料夾</span></li>
+      <li><b>3</b><span>跟它說：<span class="say">請照裡面的說明，幫我做輪播。</span></span></li>
+    </ol>
+    <p class="src">插圖：<a href="https://loosedrawing.com/terms/" target="_blank" rel="noopener">Loose Drawing</a>，不可單獨分享或販售</p>
+  </div>
+</main>
+<section class="more"><div class="wrap"><h2>其他免費技能包</h2><div class="packs"><a class="pack" href="/skills/ig-carousel.html"><img src="/img/examples/ig-carousel.jpg" width="1200" height="800" alt="IG 輪播圖一次做好的範例" loading="lazy"><h3>IG 輪播圖一次做好</h3><span class="dl" data-dl="ig-carousel"></span></a><a class="pack" href="/skills/make-ebook.html"><img src="/img/examples/make-ebook.jpg" width="1200" height="800" alt="電子書一次做好的範例" loading="lazy"><h3>電子書一次做好</h3><span class="dl" data-dl="make-ebook"></span></a><a class="pack" href="/skills/make-website.html"><img src="/img/examples/make-website.jpg" width="1200" height="800" alt="個人網站一次做好的範例" loading="lazy"><h3>個人網站一次做好</h3><span class="dl" data-dl="make-website"></span></a></div></div></section>
+<footer><div class="wrap">人生研究室｜丸子</div></footer>
 <script>
-document.querySelectorAll('[data-copy]').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var id = btn.getAttribute('data-copy');
-    var src = document.getElementById(id);
-    var msg = document.getElementById('copied-' + id);
-    var text = src.value;
-    function done(ok){
-      if (ok) { msg.textContent = '已複製！打開 Claude 貼上送出就好'; return; }
-      msg.textContent = '自動複製沒成功，請把下面整段文字全選、複製';
-      src.className = 'shown-src'; src.removeAttribute('aria-hidden'); src.removeAttribute('tabindex');
-      src.focus(); src.select();
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function(){done(true)}, function(){fallback()});
-    } else { fallback(); }
-    function fallback(){
-      try { src.style.position='fixed'; src.style.left='0'; src.select(); var ok=document.execCommand('copy');
-        src.style.position=''; src.style.left=''; done(ok);} catch(e){ done(false); }
-    }
-  });
-});
-
-var API = "https://script.google.com/macros/s/AKfycbwMLUq48ZNEPlzWWwNbAV92mQNIG6Xg6tk-CS7udGBWaS5xW2L2_0vTMK5hBzTzhuG1/exec";
-function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
-function api(payload){
-  if(!API) return Promise.reject(new Error('no-api'));
-  return fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
-    .then(function(r){ return r.json(); }).then(function(j){ if(!j.ok) throw new Error('bad'); return j; });
-}
-// 瀏覽次數：只在正式網址計算；網址加 ?owner=1 開過一次的瀏覽器（網站主人和 AI 自己）不計。
 (function(){
-  if (location.hostname !== 'juiyiteng.github.io') return;
-  var q = new URLSearchParams(location.search);
-  if (q.get('owner') === '1') { store('aiSiteOwner', '1'); return; }
-  if (store('aiSiteOwner')) return;
-  var src = (q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 30);
-  if (!src) {
-    var h = ''; try { h = new URL(document.referrer).hostname; } catch(e) {}
-    src = !h || h === location.hostname ? 'direct'
-      : /facebook|fb\.|messenger/.test(h) ? 'facebook'
-      : /instagram/.test(h) ? 'instagram'
-      : /threads/.test(h) ? 'threads'
-      : /google/.test(h) ? 'google'
-      : /line\.me|line\.naver/.test(h) ? 'line'
-      : /bing|yahoo|duckduckgo/.test(h) ? 'search'
-      : h.replace(/^www\./, '').slice(0, 30);
-  }
-  var post = document.querySelector('article.post');
-  var page = post && post.id ? post.id : (document.body.dataset.page || 'home');
-  api({type:'view', resource: page, source: src}).catch(function(){});
-})();
-function loadStats(){
-  if(!API) return;
-  fetch(API).then(function(r){ return r.json(); }).then(function(s){
-    document.querySelectorAll('.react').forEach(function(box){
-      var st = s[box.dataset.resource]; var n = box.querySelector('.n');
-      if(st && st.likes) n.textContent = st.likes;
-    });
-  }).catch(function(){});
-}
-document.querySelectorAll('.react').forEach(function(box){
-  var res = box.dataset.resource, like = box.querySelector('.like'), msg = box.nextElementSibling;
-  if(store('liked:'+res)) like.setAttribute('aria-pressed','true');
-  like.addEventListener('click', function(){
-    if(like.getAttribute('aria-pressed')==='true'){ msg.textContent='你已經按過讚了，謝謝！'; return; }
-    like.setAttribute('aria-pressed','true'); store('liked:'+res,'1');
-    var n = like.querySelector('.n'); n.textContent = (parseInt(n.textContent||'0',10)+1);
-    msg.textContent = '謝謝你的讚！';
-    api({type:'like', resource: res}).catch(function(){});
-  });
-  // 技能包分享它自己的網頁；網址帶 utm_source=share，才看得出分享帶來多少人。按一次分享也記一筆（share-資源名）。
-  var a = box.closest('article');
-  var url = (a && a.id && !a.classList.contains('post') ? location.origin + '/skills/' + a.id + '.html' : location.origin + location.pathname) + '?utm_source=share';
-  var title = box.dataset.title + '｜讓你的 AI 變好用';
-  var count = function(how){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource:'share-' + res, source:how}).catch(function(){}); };
-  box.querySelector('.share').addEventListener('click', function(){
-    count('click');
-    if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); return; }
-    var fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
-    var done = function(){ msg.innerHTML = '連結已複製，可以貼給朋友。也可以 <a href="'+fbUrl+'" target="_blank" rel="noopener">分享到 Facebook</a>'; };
-    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(url).then(done, done); } else { done(); }
-  });
-  // 傳到 LINE：直接打開 LINE 的分享畫面，選朋友或群組就能送出
-  var line = document.createElement('a');
-  line.className = 'pill line'; line.textContent = '傳到 LINE'; line.target = '_blank'; line.rel = 'noopener';
-  line.href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url);
-  line.addEventListener('click', function(){ count('line'); });
-  box.appendChild(line);
-});
-document.querySelectorAll('.fb-form').forEach(function(f){
-  var out = f.querySelector('.fb-msg');
-  f.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var good = f.good.value.trim(), bad = f.bad.value.trim();
-    if(!good && !bad){ out.style.color='var(--muted)'; out.textContent='至少填一格再送出喔'; return; }
-    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; out.style.color=''; out.textContent='送出中…';
-    api({type:'feedback', resource:f.dataset.resource, good:good, bad:bad, name:f.name.value.trim()})
-      .then(function(){ f.reset(); out.textContent='收到了，謝謝你！'; })
-      .catch(function(){ out.style.color='var(--muted)'; out.textContent='送出失敗，請稍後再試一次'; })
-      .finally(function(){ btn.disabled = false; });
-  });
-});
-loadStats();
-// 下載／複製次數（2026-12-25）：記成 dl-技能包、copy-技能包；後端只回近 60 天，所以畫面照實寫「近 60 天」
-(function(){
-  var hit = function(kind, slug){ if (location.hostname === 'juiyiteng.github.io' && !store('aiSiteOwner')) api({type:'view', resource: kind + '-' + slug, source:'click'}).catch(function(){}); };
-  document.querySelectorAll('[data-dl-btn]').forEach(function(b){ b.addEventListener('click', function(){ hit('dl', b.getAttribute('data-dl-btn')); }); });
-  document.querySelectorAll('[data-copy^="src-"]').forEach(function(b){ b.addEventListener('click', function(){ hit('copy', b.getAttribute('data-copy').slice(4)); }); });
-  var spots = document.querySelectorAll('[data-dl]'); if (!spots.length || !API) return;
-  fetch(API + '?views=1').then(function(r){ return r.json(); }).then(function(v){
-    var n = {}; v.forEach(function(x){ n[x.page] = (n[x.page] || 0) + x.n; });
-    spots.forEach(function(e){ var s = e.getAttribute('data-dl'), d = n['dl-' + s], c = n['copy-' + s], o = [];
-      if (d) o.push('下載 ' + d + ' 次'); if (c) o.push('複製 ' + c + ' 次');
-      if (o.length) e.textContent = '近 60 天' + o.join('，'); });
+  var API="https://script.google.com/macros/s/AKfycbwMLUq48ZNEPlzWWwNbAV92mQNIG6Xg6tk-CS7udGBWaS5xW2L2_0vTMK5hBzTzhuG1/exec",K="walk-carousel",live=location.hostname==="juiyiteng.github.io",q=new URLSearchParams(location.search),own=null,n=null;
+  try{ if(live&&q.get("owner")==="1") localStorage.setItem("aiSiteOwner","1"); own=localStorage.getItem("aiSiteOwner"); }catch(e){}
+  // 開過一次 ?owner=1 的瀏覽器（丸子和 AI 自己）不計次
+  function hit(r,s){ if(live&&!own) fetch(API,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"view",resource:r,source:s})}).catch(function(){}); }
+  var h=""; try{ h=new URL(document.referrer).hostname; }catch(e){}
+  var src=(q.get("utm_source")||"").toLowerCase().replace(/[^a-z0-9.-]/g,"").slice(0,30)||(!h||h===location.hostname?"direct":/facebook|fb\.|messenger/.test(h)?"facebook":/instagram/.test(h)?"instagram":/threads/.test(h)?"threads":/google/.test(h)?"google":/line\.me|line\.naver/.test(h)?"line":/bing|yahoo|duckduckgo/.test(h)?"search":h.replace(/^www\./,"").slice(0,30));
+  hit("skill-"+K,src);
+  var el=document.getElementById("n");
+  document.getElementById("get").addEventListener("click",function(){ hit("dl-"+K,"click"); if(live&&!own&&n!==null) el.textContent=++n; });
+  fetch(API+"?views=1").then(function(r){return r.json()}).then(function(v){
+    var c={}; v.forEach(function(x){ if(x.page.slice(0,3)==="dl-") c[x.page.slice(3)]=(c[x.page.slice(3)]||0)+x.n; });
+    n=c[K]||0; el.textContent=n;
+    document.querySelectorAll("[data-dl]").forEach(function(e){ e.textContent="↓ "+(c[e.dataset.dl]||0)+" 次下載"; });
   }).catch(function(){});
 })();
 </script>
-</body>
-</html>
+</body></html>
