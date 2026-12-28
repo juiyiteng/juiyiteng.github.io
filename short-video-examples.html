@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一個人講、兩個人聊，兩支把專業剪成短影片的範例。你負責講，AI 幫你剪。"><meta property="og:title" content="短影音範例｜人生研究室"><meta property="og:description" content="一個人講、兩個人聊，兩支把專業剪成短影片的範例。你負責講，AI 幫你剪。"><meta property="og:type" content="website"><meta property="og:url" content="https://juiyiteng.github.io/short-video-examples.html"><meta property="og:image" content="https://juiyiteng.github.io/img/examples/short-video-examples.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://juiyiteng.github.io/short-video-examples.html">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一個人講、兩個人聊，兩支把專業剪成短影片的範例。看完範例，複製指令就能自己做一支。"><meta property="og:title" content="短影音範例｜人生研究室"><meta property="og:description" content="一個人講、兩個人聊，兩支把專業剪成短影片的範例。看完範例，複製指令就能自己做一支。"><meta property="og:type" content="website"><meta property="og:url" content="https://juiyiteng.github.io/short-video-examples.html"><meta property="og:image" content="https://juiyiteng.github.io/img/examples/short-video-examples.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://juiyiteng.github.io/short-video-examples.html">
 <title>短影音範例｜人生研究室</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -20,18 +20,437 @@ video{display:block;width:100%;aspect-ratio:9/16;border-radius:22px;border:1px s
 .tag{display:inline-block;background:var(--hi);font-size:18px;font-weight:700;border-radius:99px;padding:2px 16px;margin:20px 0 8px}
 h2{font-size:28px;font-weight:900;line-height:1.4;margin:0 0 6px}
 .two p{margin:0;color:var(--soft)}
-a:focus-visible,video:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{display:inline-block;margin-top:14px;font-weight:700;border-bottom:4px solid var(--hi)}
+.make{background:#F7F7F5;padding:56px 0 60px}
+.make h2{font-size:clamp(30px,5vw,40px);margin:0 0 4px}
+.make .sub{margin:0;color:var(--soft)}
+ol{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+li b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--hi);font-size:22px;font-weight:900;margin-bottom:12px}
+button{font-family:inherit;font-weight:700;font-size:22px;line-height:1.4;color:#fff;background:var(--ink);border:0;border-radius:99px;padding:16px 44px;cursor:pointer}
+.ok{min-height:1.7em;margin:10px 0 0;font-weight:700}
+.note{margin:4px 0 0;font-size:18px;color:var(--soft)}
+#src{position:absolute;left:-9999px;width:1px;height:1px}
+#src.show{position:static;display:block;width:100%;height:240px;font-size:16px;margin-top:12px}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}summary{cursor:pointer;font-weight:700}
+label{display:block;margin-top:16px;font-weight:700}textarea.in,input{display:block;width:100%;font-family:inherit;font-size:18px;line-height:1.6;border:1px solid #BDBDBD;border-radius:12px;padding:10px 14px;margin-top:6px}
+form button{font-size:19px;padding:12px 32px;margin-top:18px}
+a:focus-visible,video:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--soft);font-size:18px}
-@media(max-width:680px){nav a:not(.keep){display:none}header{padding:36px 0 26px}.two{grid-template-columns:1fr;gap:48px}}
+@media(max-width:680px){nav a:not(.keep){display:none}header{padding:36px 0 26px}.two{grid-template-columns:1fr;gap:48px}ol{grid-template-columns:1fr}button{width:100%;padding:16px}}
 </style></head>
 <body>
 <nav><div class="wrap"><b><a class="keep" href="/">人生研究室</a></b><a href="/#diary">實驗日記</a><a class="keep" href="/#packs">技能包</a><a href="/#about">關於丸子</a></div></nav>
 <main class="wrap">
 <header><h1>把你的專業，<br><span>剪成一支短影片</span></h1><p>你負責講，AI 幫你剪。</p></header>
 <div class="two">
-<article><video controls playsinline preload="none" poster="/video/sample-solo.jpg" src="/video/sample-solo.mp4" aria-label="範例影片：怎麼讓爸媽願意開始動"></video><span class="tag">一個人講</span><h2>怎麼讓爸媽，願意開始動？</h2><p>回答一個大家常問的問題。23 秒。</p></article>
+<article><video controls playsinline preload="none" poster="/video/sample-solo.jpg" src="/video/sample-solo.mp4" aria-label="範例影片：怎麼讓爸媽願意開始動"></video><span class="tag">一個人講</span><h2>怎麼讓爸媽，願意開始動？</h2><p>回答一個大家常問的問題。23 秒。</p><a class="go" href="#make">換你做一支 ↓</a></article>
 <article><video controls playsinline preload="none" poster="/video/sample-duo.jpg" src="/video/sample-duo.mp4" aria-label="範例影片：一直拉筋，還是感覺緊"></video><span class="tag">兩個人聊</span><h2>一直拉筋，還是感覺緊</h2><p>訪問一位專家，誰講話誰變大。35 秒。</p><p>來賓：白白，物理治療師</p></article>
 </div>
 </main>
+<section class="make" id="make"><div class="wrap">
+<h2>換你做一支</h2><p class="sub">先從「一個人講」開始。</p>
+<ol><li><b>1</b>準備一支你對著鏡頭講話的影片，1 到 5 分鐘</li><li><b>2</b>打開 Claude 桌面版的 Code 分頁，或 Codex</li><li><b>3</b>按下面的按鈕複製，貼上送出，再回答它的問題</li></ol>
+<button type="button" id="copy">複製整段指令</button><p class="ok" id="ok" aria-live="polite"></p>
+<p class="note">影片在你的電腦裡剪，不用上傳到其他網站。</p><p class="note">第一次要安裝工具，下載約 700 MB，它會先問你。</p>
+<textarea id="src" readonly aria-hidden="true" tabindex="-1">請你照下面這份「一個人講話，剪成一支短影片」流程，幫我剪影片。先確認你能不能直接執行程式，再一件一件問我需要的資料。
+
+======== 流程開始 ========
+
+# 一個人講話，剪成一支短影片
+
+把一支自己對著鏡頭講話的影片，剪成 20 到 45 秒的直式短影片。開頭是直排標題，中間上面放字、下面放人，最後用兩句直排的字結束。適合教練、治療師、營養師這些要講專業的人。
+
+範例影片：https://juiyiteng.github.io/video/sample-solo.mp4
+
+## 畫面順序
+
+| 段落 | 畫面 | 字 |
+|:--|:--|:--|
+| 開頭約 2 秒 | 人在右邊講話，左邊留白 | 直排標題兩行，旁邊畫一條線，下面是名字和職稱 |
+| 中間 | 上面是字，下面是人；遠近交替 | 他講的話，一次兩行，重點詞下面畫線 |
+| 最後一段 | 回到人在右邊 | 直排兩行，整支影片的重點 |
+| 片尾約 2 秒 | 深色底 | 一句話，加上去哪裡找他 |
+
+全片只用一種明體。底色、字色、畫線各一個顏色。
+
+## 最重要的規則
+
+- 原始影片只讀不改，成品放在新的資料夾。
+- 影片留在使用者的電腦裡處理，不上傳到其他網站。
+- 要安裝或下載任何東西之前，先告訴使用者是什麼、多大、從哪裡來，他同意才做。
+- 畫面上的字只用他在影片裡講過的話。可以縮短，標題可以濃縮，意思不能變。片尾那兩句例外，照他要的寫。不加他沒說過的數字、經歷和效果。
+- 先給預覽圖，使用者說可以，才輸出整支。
+- 一次只問一件事，用白話，給 1、2、3 編號選項。使用者說「你決定」，就選一個合理的繼續做。
+
+## 第 1 步：確認能不能直接做
+
+先看你能不能執行指令、讀到使用者電腦裡的檔案。
+
+- 可以：照第 2 步往下做。
+- 不可以：請他把講話內容的逐字稿貼給你，你改成交一份剪映或 CapCut 的剪輯清單，照上面的「畫面順序」寫好每一段留哪幾句、畫面上放什麼字。告訴他：想要 AI 直接剪好，要用 Claude 桌面版的 Code 分頁或 Codex。
+
+## 第 2 步：問使用者四件事
+
+一次問一件。
+
+1. 影片放在哪裡？一個人對著鏡頭講話，1 到 5 分鐘，聲音清楚，直式橫式都可以。
+2. 影片裡有沒有別人、個案的資料或病歷入鏡？有的話，先請他確認對方同意，或換一支。
+3. 名字和職稱怎麼寫？職稱可以分兩行。
+4. 片尾想請大家去哪裡找你？例如 YouTube、IG、LINE 的名稱。
+
+## 第 3 步：準備
+
+電腦需要 Python 3.9 以上。建一個新資料夾，把最下面的程式存成 `solo_talk.py`，一個字都不要改寫。
+
+1. 安裝套件：`pip install opencv-python numpy pillow imageio-ffmpeg faster-whisper`
+2. 下載字型「源流明體」：https://github.com/ButTaiwan/genryu-font/releases/tag/v2.100 ，下載 `GenRyuMin2TW-otf.zip`（約 71 MB），解壓縮後拿 `GenRyuMin2TW-M.otf`，放進同一個資料夾。授權是 SIL Open Font License 1.1，可以免費用在商業影片。
+3. 執行 `python3 solo_talk.py look 影片檔名`（Windows 用 `python`）。第一次會下載約 480 MB 的聽寫模型，3 分鐘的影片大約要等 5 分鐘。
+
+做完會多一個 `work` 資料夾：
+
+- `look.jpg`：12 格畫面，上面有格線，每一格是 10%
+- `words.txt`：逐字稿，每個詞後面有開始和結束的秒數
+
+如果使用者已經有字幕檔，還是要跑這一步，用他的字幕檔校對錯字。
+
+## 第 4 步：選內容，先給使用者看
+
+1. 把 `words.txt` 從頭讀完。聽寫一定會有同音錯字，照前後文改正，例如把「激勵訓練」改成「肌力訓練」。不確定的詞，列出來問他。
+2. 找出一個大家常問的問題，放在開頭。第一段要從問題那句開始，至少 4 秒：前面約 2 秒配標題，後面配第一組字。
+3. 接著選 5 到 8 段，把問題回答完。每段 1 到 5 秒。招呼、日期、折扣、重複的話、「然後、就是說」都不要。
+4. 最後一段選一句可以帶走的話，至少 2 秒。
+5. 每一刀切在一句話講完的地方，不切在字的中間。前後有停頓的，開始秒往前留 0.05 秒，結束秒往後留 0.1 秒；話連在一起、沒有停頓的，就切在兩個詞中間，不要多留。兩段在原片是相連的，前一段的結束秒就寫後一段的開始秒，這樣聲音才不會重複。段落可以前後對調，但是接起來的意思要跟原本一樣。
+
+用表格給他看：標題三個版本、每一段的秒數和原話、結尾兩行字、片尾的字。請他選標題，確認內容。他說「你決定」，就告訴他你選哪一個，直接往下做。
+
+健康相關的內容，另外檢查：
+
+- 有「一定會好」「保證」「治療」這種說法，先指出來，問他要不要拿掉。
+- 剪短之後如果少了重要的提醒，例如什麼情況要先看醫師，要補回來，或寫進貼文。
+- 醫療人員發布前，請他自己確認工作單位和醫療廣告的規定。
+
+## 第 5 步：填字、出預覽
+
+他確認之後，只改程式最上面「只改這一區」。
+
+先執行 `python3 solo_talk.py frames 第一段開始秒 第一段結束秒`，會抽 24 格存成 `work/frames.jpg`，用來挑封面。其他段落也各抽一次，看臉的位置。
+
+- `NAME`、`JOB`、`CARD`：名字、職稱、片尾。`OUT` 是成品檔名。
+- `SAY_FIRST`、`SAY_LAST`：標題和結尾那兩段，他實際講的整句話，只放進字幕檔。
+
+- `TITLE`、`ENDING`：兩行，每行 2 到 6 個字，不放標點。
+- `FACE`：看 `look.jpg` 的格線，填臉的中心（左右、上下）和頭頂到下巴的高度，都是佔整張畫面的比例。例如臉的中心在左邊算起 57%、上面算起 51%，頭高佔 29%，就寫 `(.57, .51, .29)`。有一段的臉移動超過 3%，就在那一段後面單獨寫一組。
+- `CLIPS`：每一段的開始秒、結束秒、遠或近。遠近交替，畫面才會動。
+- `LINES`：一組兩行，每行 7 個字以內最好看，最多 10 個字，超過 7 個字會自動縮小。上行填那一段的開始秒，下行對到他講那個詞的秒數。第一組要等標題消失：第一段的開始秒加 2.2 秒以後。上行和下行一起停到下一組出現。每兩三組畫一條線就好。
+- `COVER_AT`：封面用的畫面，從第一段裡面挑，選眼睛張開、看鏡頭、嘴巴自然的一秒。
+- `PAPER`、`INK`、`LINE`：他有品牌色就換掉，畫線用品牌色，底色用很淺的顏色，字用很深的顏色。沒有就用原本的。
+
+執行 `python3 solo_talk.py preview`。程式會先檢查，有問題會列出要改的地方。接著出預覽圖，再把剪好的聲音聽寫一次，存成 `work/cut.txt`。
+
+打開 `preview.jpg` 自己先檢查：
+
+1. 臉有沒有被切到，大小在每一格差不多。偏了就改 `FACE`；某一段的人移動了，就在那一段後面單獨寫一組。
+2. 每一組字和他講的內容一樣，沒有錯字。
+3. 重點詞有畫到線，線沒有蓋到字。
+4. 封面的眼睛是張開的。
+5. 畫面裡沒有別人的臉、病歷、地址。
+6. 打開 `work/cut.txt`，每一句都完整，沒有少字，也沒有多出隔壁句的字。聽寫的秒數有時會差 0.1 到 0.5 秒，少字或多字就調整那一段的秒數，再預覽一次。
+
+沒問題再拿給使用者看，也請他聽一次 `work/cut.wav`。
+
+## 第 6 步：輸出
+
+使用者說可以，才執行 `python3 solo_talk.py`。大約要等 3 到 10 分鐘。
+
+完成後會有三個檔案：影片、封面圖、字幕檔。抽 5 個時間點看畫面，再告訴他檔案在哪裡。請他自己從頭聽一次，確認沒有字被切掉。影片由使用者自己發布。
+
+聲音被切到的話，把那一段的開始秒往前、或結束秒往後 0.1 秒，再輸出一次。
+
+## 程式
+
+```python
+# 一個人講話的影片 → 直式短影片：直排標題開頭 → 上面字、下面人 → 直排結尾 → 片尾卡
+# 需要：pip install opencv-python numpy pillow imageio-ffmpeg faster-whisper
+# 第 1 次：python3 solo_talk.py look 影片檔名    轉檔、抽畫面、產生逐字稿
+# 挑畫面：python3 solo_talk.py frames 開始秒 結束秒   抽 24 格，挑封面、看臉的位置
+# 第 2 次：python3 solo_talk.py preview          出預覽圖，並把剪好的聲音重聽一次
+# 第 3 次：python3 solo_talk.py                  輸出影片、封面、字幕檔
+import sys, os, re, wave, shutil, subprocess
+
+# ===== 只改這一區 =====（秒數都是原始影片的秒數，看 work/words.txt）
+NAME = '你的名字'
+JOB = ('職稱第一行', '職稱第二行')          # 不用兩行就把第二個留空 ''
+TITLE = ('怎麼讓爸媽', '願意開始動')        # 直排標題，兩行，每行 2 到 6 個字
+ENDING = ('陪著他', '一起開始')            # 直排結尾，兩行，每行 2 到 6 個字
+CARD = ('想陪爸媽開始練', 'YouTube 找「我的頻道」', '我的頻道')   # 片尾大字、小字、小字裡要畫線的詞
+FACE = (.50, .45, .30)                   # 臉的中心：左右、上下；頭頂到下巴的高度。都是佔畫面的比例，看 work/look.jpg
+CLIPS = [                                # 開始秒, 結束秒, '遠' 或 '近'；第一段配標題，最後一段配直排結尾
+    (0.0, 4.5, '遠'),
+    (6.0, 10.0, '近'),
+    (12.0, 15.0, '遠'),
+]                                        # 某一段的臉換了位置，就在後面多寫一組，例如 (6.0, 10.0, '近', (.55, .45, .30))
+LINES = [                                # 出現秒, 上行字, 上行畫線詞, 出現秒, 下行字, 下行畫線詞；不畫線就留空 ''
+    (2.4, '上行的字', '', 3.4, '下行的字', ''),
+    (6.0, '上行的字', '', 8.0, '下行的字', '下行'),
+]
+SAY_FIRST = '標題出現時，你正在講的那句話'    # 只放進字幕檔
+SAY_LAST = '最後一段，你正在講的那句話'       # 只放進字幕檔
+COVER_AT = 1.0                           # 封面用哪一秒的畫面：從第一段裡面挑，眼睛張開、看鏡頭
+PAPER, INK, LINE = '#FBF7F2', '#3A3A3A', '#FAC4CE'   # 底色、字色、畫線的顏色
+TITLE_SEC = 2.2                          # 標題停幾秒
+BRIGHT = 1.0                             # 臉太暗就 1.1，太亮就 .95
+FONT = 'GenRyuMin2TW-M.otf'
+OUT = '我的短影片'
+MODEL = 'small'                          # 逐字稿模型；錯字太多就改 'medium'
+# =====================
+
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
+W, H, FPS, SR = 1080, 1920, 30, 48000
+VIDEO, AUDIO = 'work/video.mp4', 'work/audio.wav'
+if sys.argv[1:2] == ['words']:             # 聽寫，由 look 和 preview 自動呼叫
+    from faster_whisper import WhisperModel
+    print('正在聽寫，第一次會先下載模型…', flush=True)
+    segs, _ = WhisperModel(MODEL, device='cpu', compute_type='int8').transcribe(sys.argv[2], language='zh', word_timestamps=True, initial_prompt='以下是繁體中文的逐字稿。', condition_on_previous_text=False)
+    with open(sys.argv[3], 'w', encoding='utf-8') as o:
+        for s in segs:
+            o.write('\n[%.2f - %.2f] %s\n' % (s.start, s.end, s.text.strip())); o.write(' '.join('%s@%.2f-%.2f' % (q.word.strip(), q.start, q.end) for q in s.words) + '\n')
+    sys.exit()
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+def ffmpeg():
+    p = shutil.which('ffmpeg')
+    if p: return p
+    import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+def clock(x): return '%02d:%02d:%02d,%03d' % (x//3600, x//60 % 60, x % 60, int(x*1000) % 1000)
+
+def hear(a, b): return subprocess.run([sys.executable, os.path.abspath(__file__), 'words', a, b]).returncode
+def sheet(ts, out):                      # 抽畫面，加上 10% 的格線
+    c = cv2.VideoCapture(VIDEO); w, h = int(c.get(3)), int(c.get(4)); th = int(h * 300 / w); cols = 4 if len(ts) &lt;= 12 else 6
+    S = Image.new('RGB', (cols*310, -(-len(ts)//cols)*(th + 40)), 'white'); d = ImageDraw.Draw(S)
+    for i, t in enumerate(ts):
+        c.set(1, int(t * 30)); ok, f = c.read()
+        if not ok: continue
+        x, y = i % cols * 310, i // cols * (th + 40) + 26
+        S.paste(Image.fromarray(cv2.resize(f, (300, th))[..., ::-1]), (x, y)); d.text((x + 4, y - 18), '%.2f s' % t, fill='black')
+        for j in range(1, 10):           # 每一格是 10%，中間線加粗
+            d.line([(x + 30*j, y), (x + 30*j, y + th)], fill='yellow', width=3 if j == 5 else 1); d.line([(x, y + th*j//10), (x + 300, y + th*j//10)], fill='yellow', width=3 if j == 5 else 1)
+    S.save(out, quality=90)
+
+def look(path):                          # 原始檔只讀，另外轉一份來用
+    if not os.path.exists(path): sys.exit('找不到影片：' + path)
+    os.makedirs('work', exist_ok=True); ff = ffmpeg()
+    info = subprocess.run([ff, '-hide_banner', '-i', path], capture_output=True).stderr.decode('utf-8', 'ignore')
+    size = "scale='if(gt(iw,ih),-2,min(1080,iw))':'if(gt(iw,ih),min(1080,ih),-2)'"
+    hdr = 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,'
+    tries = ([hdr] if re.search('arib-std-b67|smpte2084', info) else []) + ['']
+    for v in tries:                      # iPhone 的 HDR 影片先轉成一般顏色
+        r = subprocess.run([ff, '-y', '-loglevel', 'error', '-i', path, '-map', '0:v:0', '-vf', v + size + ',fps=30,format=yuv420p',
+            '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-g', '15', VIDEO])
+        if r.returncode == 0: break
+    else: sys.exit('影片轉檔失敗')
+    if subprocess.run([ff, '-y', '-loglevel', 'error', '-i', path, '-map', '0:a:0', '-ac', '1', '-ar', str(SR), AUDIO]).returncode: sys.exit('這支影片沒有聲音')
+    c = cv2.VideoCapture(VIDEO); n = int(c.get(7)) / 30; w, h = int(c.get(3)), int(c.get(4)); sheet([n*(i + .5)/12 for i in range(12)], 'work/look.jpg')
+    print('畫面：work/look.jpg，影片 %d×%d，%.1f 秒' % (w, h, n))
+    if hear(AUDIO, 'work/words.txt'): sys.exit('聽寫沒有成功，畫面已經抽好了')
+    print('逐字稿：work/words.txt')
+
+if len(sys.argv) &gt; 2 and sys.argv[1] == 'look': look(sys.argv[2]); sys.exit()
+if not os.path.exists(VIDEO): sys.exit('先執行：python3 solo_talk.py look 影片檔名')
+if sys.argv[1:2] == ['frames']:
+    a, b = float(sys.argv[2]), float(sys.argv[3]); sheet([a + (b - a)*i/23 for i in range(24)], 'work/frames.jpg'); sys.exit(print('畫面：work/frames.jpg'))
+if not os.path.exists(FONT): sys.exit('找不到字型：' + FONT)
+
+# ---- 時間 ----
+cap = cv2.VideoCapture(VIDEO); VW, VH, VN = int(cap.get(3)), int(cap.get(4)), int(cap.get(7)); bad = []
+S, t = [], 0
+for c in CLIPS:
+    a, b, z = c[:3]; S.append((t, t + b - a, a, z, c[3] if len(c) &gt; 3 else FACE)); t += b - a
+    if not 0 &lt;= a &lt; b &lt;= VN / 30 + .05: bad.append(f'這一段超出影片長度：{a}–{b}')
+    if b - a &lt; .5: bad.append(f'這一段太短：{a}–{b}')
+    if z not in ('遠', '近'): bad.append(f'只能寫「遠」或「近」：{z}')
+for p, q in zip(CLIPS, CLIPS[1:]):
+    if q[0] &lt; p[1] &lt;= q[1] and p[0] &lt; q[0]: bad.append(f'{p[0]}–{p[1]} 和 {q[0]}–{q[1]} 重疊，同一段聲音會播兩次；把前一段的結束改成 {q[0]}')
+TALK, DUR, HOOK, TE = t, t + 2.4, TITLE_SEC, S[-1][0]
+if len(S) &lt; 2: bad.append('CLIPS 至少要兩段')
+if S[0][1] &lt; HOOK: bad.append(f'第一段要比標題長，至少 {HOOK} 秒')
+if TALK - TE &lt; 1.6: bad.append('最後一段至少要 1.6 秒，結尾的字才來得及出現')
+def at(x):                               # 原始秒數 → 成片秒數
+    for a, b, s, *_ in S:
+        if s - .01 &lt;= x &lt;= s + b - a + .01: return a + x - s
+    bad.append(f'LINES 的 {x} 秒不在任何一段 CLIPS 裡面'); return 0
+def snap(x):                             # 一組字離段落開頭很近，就跟著畫面一起換
+    x = at(x); return next((q[0] for q in S[1:] if 0 &lt; x - q[0] &lt; .35), x)
+G = [(snap(a), s, k, at(b), s2, k2) for a, s, k, b, s2, k2 in LINES]
+for q in G:
+    for s, k in ((q[1], q[2]), (q[4], q[5])):
+        if len(s) &gt; 10: bad.append(f'字太多，一行最多 10 個字：{s}')
+        if k and k not in s: bad.append(f'畫線的詞「{k}」不在「{s}」裡')
+GE = [q[0] for q in G[1:]] + [TE]
+for q, e in zip(G, GE):
+    if not q[0] &lt;= q[3] &lt; e: bad.append(f'「{q[1]}」「{q[4]}」的時間順序不對')
+if G and G[0][0] &lt; HOOK - .01: bad.append(f'第一組字要在標題消失後才出現（第一段開始後 {HOOK} 秒）')
+for s in TITLE + ENDING:
+    if not 2 &lt;= len(s) &lt;= 6: bad.append(f'直排的字每行 2 到 6 個：{s}')
+if CARD[2] and CARD[2] not in CARD[1]: bad.append('CARD 第三格要是第二格裡面的字')
+MF = {}
+def M(s): s = int(s); return MF.setdefault(s, ImageFont.truetype(FONT, s))
+def shape(c): return bytes(M(40).getmask(c))
+for c in sorted(set(''.join([NAME, *JOB, *TITLE, *ENDING, *CARD] + [q[1] + q[4] for q in G]))):
+    if c.strip() and shape(c) == shape('\U0010FFFF'): bad.append(f'字型裡沒有這個字：{c}')
+if bad: sys.exit('先改這些地方：\n- ' + '\n- '.join(dict.fromkeys(bad)))
+
+# ---- 聲音 ----
+wv = wave.open(AUDIO); au = np.frombuffer(wv.readframes(-1), np.int16) / 32768; L = []
+for a, b, s, *_ in S:
+    x = au[int(s*SR):int((s + b - a)*SR)].copy(); n = int(.012*SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); L.append(x)
+mix = np.concatenate(L); loud = mix[np.abs(mix) &gt; .1 * np.percentile(np.abs(mix), 99)]
+mix = np.tanh(mix * 10**(-17/20) / np.sqrt((loud**2).mean()) / .95) * .9; mix = np.concatenate([mix, np.zeros(int((DUR - TALK)*SR) + SR)])
+env = np.array([np.sqrt((mix[max(0, int((i/60 - .02)*SR)):int((i/60 + .02)*SR) + 1]**2).mean()) for i in range(int(DUR*60) + 60)])
+env = np.clip(env / np.percentile(env, 95), 0, 1.1)**.6 * (env &gt; .012)
+
+def save_mix(path, sec):
+    o = wave.open(path, 'wb'); o.setparams((1, 2, SR, 0, 'NONE', '')); o.writeframes((mix[:int(sec*SR)]*32767).astype(np.int16).tobytes()); o.close()
+
+# ---- 畫圖 ----
+rgb = lambda s: tuple(int(s[i:i+2], 16) for i in (1, 3, 5))
+BG, FG, PK = rgb(PAPER), rgb(INK), rgb(LINE); SUB = tuple(int(a + (b - a)*.2) for a, b in zip(FG, BG))
+ez = lambda x: (lambda x: x*x*(3 - 2*x))(min(1, max(0, x)))
+eo = lambda x: 1 - (1 - min(1, max(0, x)))**3
+mx = lambda a, b, k: tuple(p + (q - p)*k for p, q in zip(a, b))
+col = lambda c, q, b: tuple(int(v) for v in mx(b, c, min(1, max(0, q))))
+now = {'n': -1, 'f': None}
+def src(x):
+    n = min(VN - 1, max(0, int(round(x * 30))))
+    if n &lt; now['n'] or n &gt; now['n'] + 30: cap.set(1, n); now['n'] = n - 1
+    while now['n'] &lt; n:
+        ok, f = cap.read()
+        if not ok: break
+        now['f'] = f; now['n'] += 1
+    return now['f']
+def layout(kind, face):                  # 照頭的大小算放大多少、臉放哪裡
+    fx, fy, fh = face[0]*VW, face[1]*VH, face[2]*VH
+    (x, y, w, h), head, px, py = {'直排': ((420, 230, 660, 1330), 700, .44, .455), '遠': ((0, 790, 1080, 1130), 600, .57, .31), '近': ((0, 790, 1080, 1130), 820, .5, .39)}[kind]
+    s = min(head / fh, w / 420); return (x, y, w, h, s, fx - (px - .5)*w/s, fy - (py - .5)*h/s)
+def photo(im, f, R, z=1., dx=0.):
+    x, y, w, h, s, cx, cy = R; w, h = int(round(w)), int(round(h)); s = max(s*z, w/VW + 1e-3, h/VH + 1e-3)
+    cx = min(VW - w/2/s, max(w/2/s, cx)); cy = min(VH - h/2/s, max(h/2/s, cy))
+    g = cv2.warpAffine(f, np.float32([[s, 0, w/2 - s*cx], [0, s, h/2 - s*cy]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    g = 255 * (g / 255)**(1 / BRIGHT); m = g.mean(2, keepdims=True); g = np.clip(m + (g - m)*.9, 0, 255)
+    im.paste(Image.fromarray(g.astype(np.uint8)[..., ::-1]), (int(round(x + dx)), int(round(y))))
+def wide(s, sz, tr): return sum(M(sz).getlength(k) for k in s) + tr*(len(s) - 1)
+def fit(s, sz, tr, most):
+    while sz &gt; 18 and wide(s, sz, tr) &gt; most: sz -= 1
+    return sz
+def tx(d, s, x, y, sz, c, tr=8, al='l', q=1., step=0., t=0., b=None):   # 橫排，回傳每個字的左右位置
+    P = []; f = M(sz); x = x - wide(s, sz, tr) if al == 'r' else x
+    for i, k in enumerate(s):
+        r = q * (eo((t - i*step)/.3) if step else 1)
+        if r &gt; .01: d.text((x, y + (1 - r)*14), k, font=f, fill=col(c, r, b or BG), anchor='lm')
+        P.append((x, x + f.getlength(k))); x += f.getlength(k) + tr
+    return P
+def vt(d, s, x, y, st, q=1., step=0., t=0.):                            # 直排
+    for i, k in enumerate(s):
+        r = q * eo((t - i*step)/.3)
+        if r &gt; .01: d.text((x, y + st/2 + (1 - r)*14), k, font=M(st*.88), fill=col(FG, r, BG), anchor='mm')
+        y += st
+def hand(im, p, q, k, vert=False, op=1., b=None):                       # 手繪線，一筆畫過去
+    if k &lt;= 0 or op &lt;= 0: return
+    d = ImageDraw.Draw(im); n = max(8, int(400*k)); c = col(PK, op, b or BG)
+    for i in range(n):
+        u = k*i/(n - 1); o = 4.5*np.sin(u*5 + .4) - 6*u; r = 7 + 2.5*np.sin(np.pi*u)
+        x = p[0] + (q[0] - p[0])*u + (o if vert else 0); y = p[1] + (q[1] - p[1])*u + (0 if vert else o); d.ellipse([x - r, y - r, x + r, y + r], fill=c)
+def card(t):
+    dark = FG if sum(FG) &lt; 380 else (40, 40, 40); w = (255,)*3; im = Image.new('RGB', (W, H), dark); d = ImageDraw.Draw(im); u = t - TALK - .26
+    tx(d, CARD[0], 70, 880, fit(CARD[0], 120, 8, 940), w, step=.03, t=u, b=dark); sz = fit(CARD[1], 66, 0, 940)
+    P = tx(d, CARD[1], 1010, 1050, sz, w, 0, 'r', eo((u - .15)/.3), b=dark)
+    if CARD[2]: i = CARD[1].index(CARD[2]); hand(im, (P[i][0], 1050 + sz*.76), (P[i + len(CARD[2]) - 1][1], 1050 + sz*.76), ez((u - .35)/.45), b=dark)
+    return (np.array(im) * (1 - ez((t - DUR + .3)/.26))).astype(np.uint8)
+def frame(t, cover=False):
+    dk = ez((t - TALK + .08)/.36)
+    if dk &gt;= 1: return card(t)
+    im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im); tt = min(t, TALK - .04)
+    i = next((i for i, q in enumerate(S) if tt &lt; q[1]), len(S) - 1); a, b, s, z, face = S[i]
+    o = 0. if cover else ez((t - HOOK + .1)/.5) * (1 - ez((t - TE + .06)/.5))        # 0 是直排，1 是上面字、下面人
+    N, O = layout('直排', face), layout(z, face); i1 = 1. if cover else eo((t + .12)/.5)
+    photo(im, src(COVER_AT if cover else s + tt - a), mx(N, O, o), 1 + .035*(tt - a)/max(1.5, b - a), (1 - i1)*660)
+    n = max(0, 1 - o*2.5)
+    if n &gt; 0:
+        if t &lt; HOOK + 1 or cover:
+            T = 9 if cover else t; st = min(140, 700 / max(map(len, TITLE))); y2 = 250 + st*2.2; e = y2 + st*len(TITLE[1])
+            vt(d, TITLE[0], 312, 250, st, n, .05, T + .05); vt(d, TITLE[1], 140, y2, st, n, .05, T - .25); hand(im, (222, y2 + 10), (222, e), ez((T - .75)/.6), True, n)
+            q = n * ez((T - .5)/.35); tx(d, NAME, 72, 1400, fit(NAME, 46, 4, 330), FG, 4, q=q)
+            for j, w in enumerate(JOB): tx(d, w, 72, 1464 + 48*j, fit(w, 34, 2, 330), SUB, 2, q=q)
+        elif t &gt; TE:
+            u = t - TE; st = min(165, 700 / max(map(len, ENDING))); y2 = 300 + st*1.55; e = y2 + st*len(ENDING[1])
+            vt(d, ENDING[0], 312, 300, st, n, .09, u - .1); vt(d, ENDING[1], 132, y2, st, n, .09, u - .5); hand(im, (228, y2 + 15), (228, e - 10), ez((u - .85)/.6), True, n)
+    p = max(0, o*2 - 1)
+    if p &gt; 0:
+        P = tx(d, NAME, 74, 268, fit(NAME, 42, 4, 300), FG, 4, q=p); w = ''.join(JOB); x = P[-1][1] + 26; tx(d, w, x, 270, fit(w, 34, 2, 780 - x), SUB, 2, q=p)
+        for j in range(17):
+            u = t - (16 - j)*.03; h = max(2.5, min(34, env[int(max(0, u)*60)]*32)); x = 806 + j*13; d.line([(x, 268 - h), (x, 268 + h)], fill=col(FG, p*(.3 + .6*j/16), BG), width=4)
+        for g, e in zip(G, GE):
+            if g[0] - .04 &lt;= t &lt; e - .04:
+                for (tm, w, k), (x, y, al) in zip((g[:3], g[3:]), ((66, 430, 'l'), (1014, 612, 'r'))):
+                    if not w: continue
+                    sz = fit(w, 132, 6, 940); P = tx(d, w, x, y, sz, FG, 6, al, p, .035, t - tm + .12)
+                    if k: c = w.index(k); hand(im, (P[c][0], y + sz*.64), (P[c + len(k) - 1][1], y + sz*.64), ez((t - tm - .3)/.45), op=p)
+    if dk &gt; 0: dark = FG if sum(FG) &lt; 380 else (40, 40, 40); return (np.array(im)*(1 - dk) + np.float32(dark)*dk).astype(np.uint8)
+    return np.array(im)
+
+if 'preview' in sys.argv:                # 封面、標題、每一組字、結尾、片尾各一格
+    ts = [.3, HOOK - .5] + [min(g[3] + .9, e - .1) for g, e in zip(G, GE)] + [TALK - .15, DUR - .6]
+    ims = [frame(0, True)] + [frame(t) for t in ts]; cols = 6; rows = -(-len(ims)//cols)
+    Q = Image.new('RGB', (cols*306, rows*540), '#777')
+    for k, f in enumerate(ims): Q.paste(Image.fromarray(f).resize((300, 533), Image.LANCZOS), (k % cols*306, k//cols*540))
+    Q.save('preview.jpg', quality=92); print(f'預覽圖：preview.jpg（第一格是封面），成片 {DUR:.1f} 秒', flush=True)
+    save_mix('work/cut.wav', TALK); hear('work/cut.wav', 'work/cut.txt'); print('剪好的聲音：work/cut.wav，重聽一次的文字：work/cut.txt')
+else:
+    Image.fromarray(frame(0, True)).save(OUT + '_封面.png'); N = int(DUR*FPS)
+    save_mix('work/mix.wav', N / FPS)
+    vw = cv2.VideoWriter('work/raw.avi', cv2.VideoWriter_fourcc(*'MJPG'), FPS, (W, H)); vw.set(cv2.VIDEOWRITER_PROP_QUALITY, 98)
+    for n in range(N):
+        vw.write(frame(n / FPS)[..., ::-1])
+        if n % 150 == 0: print(f'{n}/{N}', flush=True)
+    vw.release()
+    r = subprocess.run([ffmpeg(), '-y', '-loglevel', 'error', '-i', 'work/raw.avi', '-i', 'work/mix.wav',
+        '-vf', 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+        '-af', 'volume=3.6dB,alimiter=limit=0.84:level=false', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', OUT + '.mp4'])
+    if r.returncode: sys.exit('輸出失敗')
+    R = [(0, HOOK, SAY_FIRST)] + [r for g, e in zip(G, GE) for r in ((g[0], g[3], g[1]), (g[3], e, g[4])) if r[2] and r[1] &gt; r[0]] + [(TE, TALK, SAY_LAST)]
+    open(OUT + '.srt', 'w', encoding='utf-8').write('\n'.join(f'{i}\n{clock(a)} --&gt; {clock(b)}\n{s}\n' for i, (a, b, s) in enumerate(R, 1)))
+    print(f'完成：{OUT}.mp4，{DUR:.1f} 秒；封面 {OUT}_封面.png；字幕 {OUT}.srt')
+```
+
+======== 流程結束 ========
+</textarea>
+<details><summary>做完了？告訴我哪裡看不懂</summary><form id="fb">
+<label>做得順的地方<textarea class="in" name="good" rows="3" maxlength="1000"></textarea></label>
+<label>看不懂或做不出來的地方<textarea class="in" name="bad" rows="3" maxlength="1000"></textarea></label>
+<label>暱稱（可不填）<input name="name" maxlength="30"></label>
+<button type="submit">送出</button><p class="ok" id="fbok" aria-live="polite"></p></form></details>
+</div></section>
 <footer><div class="wrap">人生研究室｜丸子</div></footer>
+<script>
+(function(){
+  var API="https://script.google.com/macros/s/AKfycbwMLUq48ZNEPlzWWwNbAV92mQNIG6Xg6tk-CS7udGBWaS5xW2L2_0vTMK5hBzTzhuG1/exec",live=location.hostname==="juiyiteng.github.io",own=null,$=function(i){return document.getElementById(i)};
+  try{if(live&&new URLSearchParams(location.search).get("owner")==="1")localStorage.setItem("aiSiteOwner","1");own=localStorage.getItem("aiSiteOwner")}catch(e){}
+  function post(o){return fetch(API,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})}
+  function hit(r,s){if(live&&!own)post({type:"view",resource:r,source:s}).catch(function(){})}
+  hit("short-video-examples","page");
+  $("copy").addEventListener("click",function(){
+    var s=$("src");hit("copy-solo-talk","click");
+    function ok(){$("ok").textContent="已複製！貼給你的 AI，送出就好"}
+    function no(){s.className="show";s.removeAttribute("aria-hidden");s.focus();s.select();$("ok").textContent="沒有複製成功，請把下面整段文字全選、複製"}
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s.value).then(ok,no);else no();
+  });
+  $("fb").addEventListener("submit",function(e){
+    e.preventDefault();var f=this,g=f.elements.good.value.trim(),b=f.elements.bad.value.trim(),m=$("fbok"),t=f.querySelector("button");
+    if(!g&&!b){m.textContent="至少填一格再送出";return}
+    if(!live){m.textContent="預覽頁不會真的送出";return}
+    t.disabled=true;m.textContent="送出中…";
+    post({type:"feedback",resource:"solo-talk",good:g,bad:b,name:f.elements.name.value.trim()}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;f.reset();m.textContent="收到了，謝謝你！"}).catch(function(){m.textContent="沒有送出成功，請再試一次"}).finally(function(){t.disabled=false});
+  });
+})();
+</script>
 </body></html>
